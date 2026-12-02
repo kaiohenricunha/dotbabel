@@ -20,7 +20,8 @@
 #              sets the scope, the expiry, and whether merges are in it. A PermissionRequest
 #              "allow" also clears a dialog from a `permissions.ask` rule and
 #              from a PreToolUse "ask", so the denylist re-runs
-#              guard-destructive-git.sh itself. It never returns
+#              guard-destructive-git.sh itself (a branch deletion goes to
+#              branch_delete_denied instead). It never returns
 #              updatedPermissions: nothing outlives the grant.
 # prompt       Shows the owner a live grant at each prompt, or warns of a
 #              grant file that no typed /yolo backs.
@@ -172,7 +173,7 @@ grant() {
 
   local yes=no
   [ "$merge" = true ] && yes=yes
-  context "YOLO GRANT ACTIVE for session $SID until $(iso "$expires") ($((seconds / 60)) minutes). Grant file: $file. merge: $yes. Scope: $scope. While it lives, the PermissionRequest hook approves each permission dialog in this session except the denylist (force push, reset --hard, branch or repository deletion (except the head branch of a pull request merged in the scope), rm -r outside the worktree, terraform/tofu destroy, production deploys and releases, edits under docs/specs/, changes to settings files, hooks, ~/.claude, or a grant, and gh pr merge when merge is no)."
+  context "YOLO GRANT ACTIVE for session $SID until $(iso "$expires") ($((seconds / 60)) minutes). Grant file: $file. merge: $yes. Scope: $scope. While it lives, the PermissionRequest hook approves each permission dialog in this session except the denylist (force push, reset --hard, deletion of main, master, or the default branch, a branch deletion whose target is not plain text, repository deletion, rm -r outside the worktree, terraform/tofu destroy, production deploys and releases, edits under docs/specs/, changes to settings files, hooks, ~/.claude, or a grant, and gh pr merge when merge is no)."
 }
 
 # ---------------- the typed /yolo ----------------
@@ -276,8 +277,7 @@ GIT="${B}([^[:space:];&|]*/)?git[[:space:]]([^;&|]*[[:space:]])?"
 REST='([^;&|]*[[:space:]])?'
 END='([[:space:]]|$)'
 DENY_BASH=(
-  "${GIT}branch[[:space:]]${REST}(-[a-zA-Z]*[dD][a-zA-Z]*|--delete)${END}"
-  "${GIT}push[[:space:]]${REST}(-d|--delete|--mirror|--prune|:[^[:space:]]+|\+[^[:space:]]+)${END}"
+  "${GIT}push[[:space:]]${REST}(--mirror|--prune|\+[^[:space:]]+)${END}"
   "${B}gh[[:space:]]+repo[[:space:]]+delete${END}"
   "${B}gh[[:space:]]+api[[:space:]]${REST}(-X|--method)[[:space:]=]*DELETE${END}"
   "${B}(terraform|tofu|terragrunt)[[:space:]]${REST}-?destroy${END}"
@@ -291,6 +291,95 @@ DENY_BASH=(
 # the scope: deleting the merged pull request's own head branch is part of the
 # merge (/merge-pr always passes it), and GitHub can restore it from the PR.
 MERGE_RX="${B}gh[[:space:]]+pr[[:space:]]+merge${END}"
+
+# A git call that may delete a branch: `branch` with -d, -D, or --delete, or
+# `push` with -d, --delete, or a `:<ref>` refspec. The boundary also accepts a
+# quote, so a wrapper such as `bash -c "git branch -D x"` is seen too.
+QB="(^|[[:space:];&|(\`\"'])"
+QGIT="${QB}([^[:space:];&|\"']*/)?git[[:space:]]([^;&|]*[[:space:]])?"
+BRANCH_DELETE_RX=(
+  "${QGIT}branch[[:space:]]${REST}(-[a-zA-Z]*[dD][a-zA-Z]*|--delete)${END}"
+  "${QGIT}push[[:space:]]${REST}(-[a-zA-Z]*d[a-zA-Z]*|--delete|:[^[:space:]]+)${END}"
+)
+
+# protected_branches CWD: main, master, and the default branch of origin.
+protected_branches() {
+  local head
+  printf '%s\n' main master
+  head=$(git -C "${1:-/nonexistent}" symbolic-ref --quiet --short refs/remotes/origin/HEAD 2>/dev/null) &&
+    printf '%s\n' "${head#origin/}"
+}
+
+# branch_delete_denied COMMAND CWD: true when the command deletes a branch,
+# local or remote, that must keep its dialog. A feature branch passes. Every
+# doubt counts as protected: main, master, or the default branch as a target
+# (also as `<remote>/<name>` or `refs/heads/<name>`), a quote, a variable, a
+# substitution, a glob, a brace, a backslash, a deletion with no target, a
+# deletion that is not the plain command of its segment (xargs, eval, a
+# wrapper, a subshell), a `cd`, or a git global option that points at another
+# repository.
+branch_delete_denied() {
+  local cmd=$1 seg w verb target p rx hit=0 del i n remote
+  local -a words=() targets=() protected=()
+  for rx in "${BRANCH_DELETE_RX[@]}"; do
+    printf '%s' "$cmd" | grep -qE -- "$rx" && hit=1
+  done
+  [ "$hit" = 1 ] || return 1
+  [[ $cmd == *[\"\'\`\$\\\{\}\*\?\[\]~]* ]] && return 0
+  [[ $cmd =~ ${B}(cd|pushd)[[:space:]] ]] && return 0
+  mapfile -t protected < <(protected_branches "$2")
+  cmd=${cmd//&&/$'\n'}
+  cmd=${cmd//||/$'\n'}
+  cmd=${cmd//[;|&]/$'\n'}
+  while IFS= read -r seg; do
+    hit=0
+    for rx in "${BRANCH_DELETE_RX[@]}"; do
+      printf '%s' "$seg" | grep -qE -- "$rx" && hit=1
+    done
+    [ "$hit" = 1 ] || continue
+    read -r -a words <<<"$seg"
+    n=${#words[@]}
+    i=0
+    while [ "$i" -lt "$n" ] && [[ ${words[$i]} =~ ^[A-Za-z_][A-Za-z0-9_]*= ]]; do
+      i=$((i + 1))
+    done
+    [ "${words[$i]:-}" = git ] || [[ ${words[$i]:-} == */git ]] || return 0
+    i=$((i + 1))
+    while [ "$i" -lt "$n" ]; do
+      case "${words[$i]}" in
+        -C | --git-dir | --git-dir=* | --work-tree | --work-tree=*) return 0 ;;
+        -c | --namespace | --config-env | --super-prefix | --attr-source) i=$((i + 2)) ;;
+        -*) i=$((i + 1)) ;;
+        *) break ;;
+      esac
+    done
+    verb=${words[$i]:-}
+    del=0
+    targets=()
+    remote=0
+    [ "$verb" = push ] && remote=1
+    for w in "${words[@]:$((i + 1))}"; do
+      case "$w" in
+        --delete) del=1 ;;
+        --*) ;;
+        -*) [[ $w =~ ^-[a-zA-Z]*[dD] ]] && del=1 ;;
+        :*) del=1 && targets+=("${w#:}") ;;
+        # The first plain word after `push` names the remote, not a branch.
+        *) if [ "$remote" = 1 ]; then remote=0; else targets+=("$w"); fi ;;
+      esac
+    done
+    [ "$verb" = branch ] || [ "$verb" = push ] || return 0
+    [ "$del" = 1 ] || return 0
+    [ "${#targets[@]}" -gt 0 ] || return 0
+    for target in "${targets[@]}"; do
+      for p in "${protected[@]}"; do
+        [ -n "$p" ] || continue
+        [[ $target == "$p" || $target == */"$p" ]] && return 0
+      done
+    done
+  done <<<"$cmd"
+  return 1
+}
 
 # rm_outside COMMAND CWD: true when a recursive rm may reach outside the
 # worktree. Every doubt counts as outside: a variable, a glob, a quote, `..`,
@@ -363,15 +452,20 @@ surface() {
 
 # bash_denied MERGE: true when the Bash call must keep its dialog.
 bash_denied() {
-  local cmd norm out rx
+  local cmd norm out rx guarded
   cmd=$(printf '%s' "$INPUT" | jq -r '.tool_input.command // empty' 2>/dev/null) || return 0
   [ -f "$HERE/guard-destructive-git.sh" ] || return 0
-  # The guard's per-call bypass covers the guard alone, never this grant.
-  out=$(jq -cn --arg c "${cmd//BYPASS_DESTRUCTIVE_GIT=1/}" '{tool_name: "Bash", tool_input: {command: $c}}' |
-    env -u BYPASS_DESTRUCTIVE_GIT bash "$HERE/guard-destructive-git.sh" 2>/dev/null) || return 0
-  [ -z "$out" ] || return 0
   norm=${cmd//$'\\\n'/ }
   norm=$(printf '%s' "$norm" | tr '\t' ' ' | tr -s ' ')
+  # The guard's per-call bypass covers the guard alone, never this grant.
+  # branch_delete_denied below judges a branch deletion, so the guard sees each
+  # `branch -D` as `branch -d`, which it does not ask for. Every other pattern
+  # of the guard still runs on the command.
+  guarded=$(printf '%s' "${norm//BYPASS_DESTRUCTIVE_GIT=1/}" | sed -E 's/(branch[[:space:]]+)-D([^[:alnum:]_-]|$)/\1-d\2/g')
+  out=$(jq -cn --arg c "$guarded" '{tool_name: "Bash", tool_input: {command: $c}}' |
+    env -u BYPASS_DESTRUCTIVE_GIT bash "$HERE/guard-destructive-git.sh" 2>/dev/null) || return 0
+  [ -z "$out" ] || return 0
+  branch_delete_denied "$norm" "$(field .cwd)" && return 0
   # The skill ends the grant with `rm -f <grant file>`; any other command that
   # names the permission surface keeps its dialog.
   if [[ $norm == *.claude/settings* || $norm == *.claude/hooks* || $norm == *"$STATE"* ||

@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:73998800a589a48f93bb8d604446664550095597433bef212fc87ca8e9115151 source=skills/yolo/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:84528e202cc64654207652665b5cf02e743af99029e6a39d31422d957b16ab49 source=skills/yolo/SKILL.md — do not edit directly
 argument-hint: "--for <duration> [--merge|--no-merge] [scope] | off"
 description: |
   Start temporary autonomy for the current task or an explicit scope with a required --for expiry. Codex permits scoped pushes, merges, deploys, and releases after strict testing and validation; Full access is a separate runtime setting. Claude Code uses a session permission hook with a protected-action denylist.
@@ -100,8 +100,9 @@ each of these:
 
 1. A force push, `git reset --hard`, or any other command
    `guard-destructive-git.sh` asks for.
-2. A deletion of a branch or a repository, except the head branch of a pull
-   request you merge in the scope.
+2. A deletion of a repository, or of `main`, `master`, or the default branch,
+   local or remote. You may delete other branches, local or remote, when the
+   scope needs it. Name each branch as plain text in the command.
 3. An `rm -r` outside your worktree.
 4. `terraform destroy`, `tofu destroy`, or `apply -destroy`.
 5. A production deploy or a release.

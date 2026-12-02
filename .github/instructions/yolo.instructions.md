@@ -102,8 +102,9 @@ each of these:
 
 1. A force push, `git reset --hard`, or any other command
    `guard-destructive-git.sh` asks for.
-2. A deletion of a branch or a repository, except the head branch of a pull
-   request you merge in the scope.
+2. A deletion of a repository, or of `main`, `master`, or the default branch,
+   local or remote. You may delete other branches, local or remote, when the
+   scope needs it. Name each branch as plain text in the command.
 3. An `rm -r` outside your worktree.
 4. `terraform destroy`, `tofu destroy`, or `apply -destroy`.
 5. A production deploy or a release.

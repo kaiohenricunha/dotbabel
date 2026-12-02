@@ -15,6 +15,10 @@ preserved verbatim because they describe state at the time of release.
 - Prefer Antigravity CLI for new Google runtime installations. New project fan-out defaults
   exclude Gemini CLI, which remains supported through explicit configuration. Existing explicit
   lists, Gemini artifacts, bootstrap detection, and Model Intelligence activation remain unchanged.
+- Let a live `/yolo` grant approve a branch deletion, local or remote. The dialog stays for
+  `main`, `master`, the default branch of `origin`, and a deletion whose target the text does not
+  show plainly. The gate now also sees a deletion inside a quoted wrapper such as `bash -c`,
+  which it approved before. Skill `yolo` 1.6.0.
 
 ## [4.4.0](https://github.com/kaiohenricunha/dotbabel/compare/v4.3.0...v4.4.0) (2026-10-23)
 
