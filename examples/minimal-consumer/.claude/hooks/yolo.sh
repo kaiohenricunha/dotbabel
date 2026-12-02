@@ -173,7 +173,7 @@ grant() {
 
   local yes=no
   [ "$merge" = true ] && yes=yes
-  context "YOLO GRANT ACTIVE for session $SID until $(iso "$expires") ($((seconds / 60)) minutes). Grant file: $file. merge: $yes. Scope: $scope. While it lives, the PermissionRequest hook approves each permission dialog in this session except the denylist (force push, reset --hard, deletion of main, master, or the default branch, a branch deletion whose target is not plain text, repository deletion, rm -r outside the worktree, terraform/tofu destroy, production deploys and releases, edits under docs/specs/, changes to settings files, hooks, ~/.claude, or a grant, and gh pr merge when merge is no)."
+  context "YOLO GRANT ACTIVE for session $SID until $(iso "$expires") ($((seconds / 60)) minutes). Grant file: $file. merge: $yes. Scope: $scope. While it lives, the PermissionRequest hook approves each permission dialog in this session except the denylist (force push, reset --hard, deletion of main, master, or the default branch, a branch deletion whose target is not plain text, remote tag or non-branch ref deletion, repository deletion, rm -r outside the worktree, terraform/tofu destroy, production deploys and releases, edits under docs/specs/, changes to settings files, hooks, ~/.claude, or a grant, and gh pr merge when merge is no)."
 }
 
 # ---------------- the typed /yolo ----------------
@@ -313,7 +313,8 @@ protected_branches() {
 # branch_delete_denied COMMAND CWD: true when the command deletes a branch,
 # local or remote, that must keep its dialog. A feature branch passes. Every
 # doubt counts as protected: main, master, or the default branch as a target
-# (also as `<remote>/<name>` or `refs/heads/<name>`), a quote, a variable, a
+# (also as `<remote>/<name>` or `refs/heads/<name>`), a push that deletes a
+# ref outside `refs/heads/` or a name a local tag holds, a quote, a variable, a
 # substitution, a glob, a brace, a backslash, a deletion with no target, a
 # deletion that is not the plain command of its segment (xargs, eval, a
 # wrapper, a subshell), a `cd`, or a git global option that points at another
@@ -372,6 +373,13 @@ branch_delete_denied() {
     [ "$del" = 1 ] || return 0
     [ "${#targets[@]}" -gt 0 ] || return 0
     for target in "${targets[@]}"; do
+      # A push can delete any ref, not only a branch: a tag, a note, or a
+      # name that a local tag also holds keeps its dialog.
+      if [ "$verb" = push ]; then
+        [ "$target" = tag ] && return 0
+        [[ $target == refs/* && $target != refs/heads/* ]] && return 0
+        git -C "${2:-/nonexistent}" show-ref --verify --quiet "refs/tags/$target" 2>/dev/null && return 0
+      fi
       for p in "${protected[@]}"; do
         [ -n "$p" ] || continue
         [[ $target == "$p" || $target == */"$p" ]] && return 0

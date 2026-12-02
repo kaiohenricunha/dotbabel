@@ -459,6 +459,27 @@ assert_declines() {
   done
 }
 
+@test "permission: a remote tag or other non-branch ref deletion keeps its dialog" {
+  git -C "$REPO" -c user.name=t -c user.email=t@example.com commit -q --allow-empty -m init
+  git -C "$REPO" tag v1.2.3
+  grant_file "$SID" 3600
+  local cmd
+  for cmd in \
+    "git push origin --delete v1.2.3" \
+    "git push origin :v1.2.3" \
+    "git push origin :refs/tags/v1.2.3" \
+    "git push origin --delete refs/tags/v9" \
+    "git push origin --delete tag v9" \
+    "git push origin :refs/notes/commits" \
+    "git push origin --delete feat/x v1.2.3"; do
+    ask_bash "$cmd"
+    [ -z "$output" ] || {
+      echo "approved a non-branch ref deletion: $cmd"
+      return 1
+    }
+  done
+}
+
 @test "permission: a branch deletion does not unlock a guarded call beside it" {
   grant_file "$SID" 3600
   local cmd

@@ -309,6 +309,8 @@ prefix does not reach the gate.
   (`git branch -d`, `-D`, `--delete`) or remote (`git push --delete`,
   `git push <remote> :<ref>`), also spelled `<remote>/<name>` or
   `refs/heads/<name>`. A deletion of any other branch passes under the grant.
+- A push that deletes a ref outside `refs/heads/` (a tag, a note), a name
+  that a local tag holds, or uses the `tag` keyword.
 - A branch deletion whose target the text does not show plainly: a quote, a
   variable, a substitution, a glob, a brace, a backslash, no target, a `cd`,
   `git -C` or `--git-dir`/`--work-tree`, or a deletion that is not the plain

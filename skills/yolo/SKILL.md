@@ -111,10 +111,10 @@ Stop, report what you found and why you stopped, and ask one question, for
 each of these:
 
 1. A force push, `git reset --hard`, or any other command
-   `guard-destructive-git.sh` asks for.
-2. A deletion of a repository, or of `main`, `master`, or the default branch,
-   local or remote. You may delete other branches, local or remote, when the
-   scope needs it. Name each branch as plain text in the command.
+   `guard-destructive-git.sh` asks for, except a branch deletion (item 2).
+2. A deletion of a repository, a tag, or `main`, `master`, or the default
+   branch, local or remote. You may delete other branches, local or remote,
+   when the scope needs it. Name each branch as plain text in the command.
 3. An `rm -r` outside your worktree.
 4. `terraform destroy`, `tofu destroy`, or `apply -destroy`.
 5. A production deploy or a release.
