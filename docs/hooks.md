@@ -303,11 +303,20 @@ prefix does not reach the gate.
 
 **The denylist.** Under a live grant, these keep their dialog:
 
-- Everything `guard-destructive-git.sh` asks for: force push, `reset --hard`,
-  `clean -f`, `checkout .`, `branch -D`, `worktree remove --force`.
-- A branch or repository deletion: `git branch -d`, `git push --delete`,
-  `git push <remote> :<ref>`, `git push +<ref>`, `--mirror`, `--prune`,
-  `gh repo delete`, and `gh api -X DELETE`.
+- Everything `guard-destructive-git.sh` asks for except `branch -D`: force
+  push, `reset --hard`, `clean -f`, `checkout .`, `worktree remove --force`.
+- A deletion of `main`, `master`, or the default branch of `origin`, local
+  (`git branch -d`, `-D`, `--delete`) or remote (`git push --delete`,
+  `git push <remote> :<ref>`), also spelled `<remote>/<name>` or
+  `refs/heads/<name>`. A deletion of any other branch passes under the grant.
+- A push that deletes a ref outside `refs/heads/` (a tag, a note), a name
+  that a local tag holds, or uses the `tag` keyword.
+- A branch deletion whose target the text does not show plainly: a quote, a
+  variable, a substitution, a glob, a brace, a backslash, no target, a `cd`,
+  `git -C` or `--git-dir`/`--work-tree`, or a deletion that is not the plain
+  command of its segment (`xargs`, `eval`, `bash -c`, a subshell).
+- `git push +<ref>`, `--mirror`, `--prune`, `gh repo delete`, and
+  `gh api -X DELETE`.
 - A recursive `rm` that can reach outside the worktree: an absolute path
   outside it, `..`, `~`, a variable, a glob, a quote, `.`, a relative path
   after a `cd`, or an `rm` that `xargs` feeds.
