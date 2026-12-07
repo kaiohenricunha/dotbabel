@@ -557,6 +557,15 @@ when the token frees itself. A shared file (a lockfile, `CHANGELOG.md`, or a
 `shared` glob) is never claimed, and an edit of one is denied while another
 session holds the token.
 
+A `dotbabel local-attest` that has to wait for a [CPU lane](#cpu-lanes) gives
+the token back for the wait, so other sessions can merge during it. It takes
+the token again when it has a lane. A queue reservation does not block it. When
+a peer holds the token by then, the command does not start: it exits 75, and
+the session goes to the head of the queue. This applies only to a token that
+attests alone took. A token that a rebase, a `gh pr merge`, or `token take`
+used stays with its holder during the wait, because the holder counts on an
+unmoved base.
+
 The token is free again when:
 
 - the holder's `gh pr merge` is recorded (see the [event feed](#event-feed)),

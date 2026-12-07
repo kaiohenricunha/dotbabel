@@ -27,7 +27,7 @@ export const TOKEN_SCHEMA = 2;
 
 /**
  * A holder that ran no token command for this long loses the token. It is
- * long enough for one local-attest that first waits for a CPU lane.
+ * long enough for a holder that rebased to wait for a CPU lane and attest.
  */
 export const DEFAULT_TOKEN_IDLE_MS = 60 * 60_000;
 
@@ -138,18 +138,24 @@ export function tokenHolder(token, { now, idleMs = DEFAULT_TOKEN_IDLE_MS, isAliv
  * @param {number} [args.idleMs]
  * @param {(owner: object) => boolean} [args.isAlive]
  * @param {number} [args.lockWaitMs]
+ * @param {boolean} [args.resume] take back a parked token: a reservation does
+ *   not block it, and a refusal puts the owner at the head of the queue
  * @returns {{taken: true, token: object}|{taken: false, holder: object}}
  */
-export function takeToken(dir, { repoKey, owner, branch, kind, now = Date.now(), idleMs, isAlive = isOwnerAlive, lockWaitMs, tasks = [] }) {
+export function takeToken(dir, { repoKey, owner, branch, kind, now = Date.now(), idleMs, isAlive = isOwnerAlive, lockWaitMs, tasks = [], resume = false }) {
   return withLock(
     dir,
     () => {
       const previous = readToken(dir);
       const holder = tokenHolder(previous, { now, idleMs, isAlive });
       let queue = queueEnabled(dir) ? reserveQueue(previous?.queue ?? [], { now, held: !!holder, isAlive, tasks }) : [];
-      if ((holder && holder.owner.key !== owner.key) || (!holder && queue.length && queue[0].owner.key !== owner.key)) {
+      const reserved = !holder && !resume && queue.length > 0 && queue[0].owner.key !== owner.key;
+      if ((holder && holder.owner.key !== owner.key) || reserved) {
         if (queueEnabled(dir) && !queue.some((e) => e.owner.key === owner.key)) {
-          queue.push({ owner, branch: branch ?? null, joinedAt: new Date(now).toISOString(), reservedUntil: null });
+          // A parked session had its turn already, so it arrives before the others.
+          const joined = resume && queue.length ? Date.parse(queue[0].joinedAt) - 1 : now;
+          const entry = { owner, branch: branch ?? null, joinedAt: new Date(joined).toISOString(), reservedUntil: null };
+          queue = resume ? [entry, ...queue] : [...queue, entry];
           queue = reserveQueue(queue, { now, held: !!holder, isAlive, tasks });
         }
         writeAtomic(tokenPath(dir), { ...previous, schema: TOKEN_SCHEMA, owner: holder?.owner ?? null, queue });
@@ -162,6 +168,8 @@ export function takeToken(dir, { repoKey, owner, branch, kind, now = Date.now(),
         owner,
         branch: branch ?? null,
         kind,
+        // True while only local-attests took this token: see parkToken.
+        attestOnly: kind === "attest" && (holder ? holder.attestOnly === true : true),
         takenAt: holder?.takenAt ?? at,
         touchedAt: at,
         queue: queue.filter((e) => e.owner.key !== owner.key).map((e) => ({ ...e, reservedUntil: null })),
@@ -208,6 +216,23 @@ export function releaseToken(dir, ownerKey, { now = Date.now(), isAlive = isOwne
     else fs.rmSync(tokenPath(dir), { force: true });
     return true;
   });
+}
+
+/**
+ * Give the token back while the holder's local-attest waits for a CPU lane, so
+ * that the wait does not block the merges of other sessions. A token that a
+ * rebase, a merge, or `token take` used stays with its owner, because the
+ * owner counts on an unmoved base.
+ *
+ * @param {string} dir
+ * @param {string} ownerKey
+ * @param {{now?: number, isAlive?: (owner: object) => boolean}} [opts]
+ * @returns {boolean} true when the token was parked
+ */
+export function parkToken(dir, ownerKey, opts = {}) {
+  const token = readToken(dir);
+  if (token?.owner?.key !== ownerKey || token.attestOnly !== true) return false;
+  return releaseToken(dir, ownerKey, opts);
 }
 
 function queueEnabled(dir) {

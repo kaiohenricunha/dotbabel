@@ -19,6 +19,7 @@ import {
   touchToken,
   leaveTokenQueue,
   tokenQueue,
+  parkToken,
 } from "../src/fleet/token.mjs";
 
 const T0 = Date.parse("2026-09-26T12:00:00.000Z");
@@ -304,5 +305,57 @@ describe("token text", () => {
     expect(formatTokenStatus({ repoKey: REPO, holder: null, now: T0, idleMs: DEFAULT_TOKEN_IDLE_MS })).toBe(
       "Merge token for github.com/acme/widget: free.",
     );
+  });
+});
+
+describe("a local-attest that waits for a CPU lane", () => {
+  const C = { ...B, key: "300-3", pid: 300, name: "pane-c" };
+  const attest = (dir, owner, overrides = {}) => take(dir, owner, { kind: "attest", ...overrides });
+  const park = (dir, owner) => parkToken(dir, owner.key, { now: T0, isAlive });
+
+  it("parks a token that only attests took, and reserves the queue head", () => {
+    const dir = makeTempDir("fleet-park-");
+    attest(dir, A);
+    take(dir, B);
+    expect(park(dir, A)).toBe(true);
+    expect(tokenHolder(readToken(dir), { now: T0, isAlive })).toBeNull();
+    expect(readToken(dir).queue[0].owner.key).toBe(B.key);
+  });
+
+  it("keeps a token that a rebase took, also after a later attest", () => {
+    const dir = makeTempDir("fleet-park-");
+    take(dir, A);
+    attest(dir, A);
+    expect(park(dir, A)).toBe(false);
+    expect(readToken(dir).owner.key).toBe(A.key);
+  });
+
+  it("parks nothing for a session that holds no token", () => {
+    const dir = makeTempDir("fleet-park-");
+    attest(dir, A);
+    expect(park(dir, B)).toBe(false);
+    expect(readToken(dir).owner.key).toBe(A.key);
+  });
+
+  it("resumes past a reservation, and keeps the reserved session queued", () => {
+    const dir = makeTempDir("fleet-park-");
+    attest(dir, A);
+    take(dir, B);
+    park(dir, A);
+    expect(attest(dir, A, { resume: true }).taken).toBe(true);
+    expect(readToken(dir).queue.map((q) => q.owner.key)).toEqual([B.key]);
+  });
+
+  it("does not resume while a peer holds the token, and goes to the head of the queue", () => {
+    const dir = makeTempDir("fleet-park-");
+    attest(dir, A);
+    take(dir, B);
+    park(dir, A);
+    take(dir, B);
+    take(dir, C);
+    const denied = attest(dir, A, { resume: true });
+    expect(denied.taken).toBe(false);
+    expect(denied.position).toBe(1);
+    expect(readToken(dir).queue.map((q) => q.owner.key)).toEqual([A.key, C.key]);
   });
 });

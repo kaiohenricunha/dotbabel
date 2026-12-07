@@ -940,6 +940,8 @@ how the event feed reports merges, and [hooks.md](./hooks.md) for the hooks.
 | `token take`           | Take the merge token for this session                            |
 | `token release`        | Give this session's merge token back                             |
 | `token leave`          | Remove this session's queue reservation                          |
+| `token park`           | Lane wrapper: give the token back during a `local-attest` wait   |
+| `token resume`         | Lane wrapper: take a parked token again                          |
 
 | Flag             | Default        |                                                            |
 | ---------------- | -------------- | ---------------------------------------------------------- |
