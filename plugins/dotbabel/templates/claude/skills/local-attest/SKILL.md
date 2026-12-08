@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:0cfaf00c3ea3a66307b08eda9528d692a0396fd3eb0d43395dfebc2257f9937a source=skills/local-attest/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:f329e96957b1520a464aa9962ee2c5579a46773a7a6dec87a0d9f159f3d9894c source=skills/local-attest/SKILL.md — do not edit directly
 argument-hint: "[--pr <N>] [--no-push] [--dry-run] [--fail-fast] [--only <leg>] [--from <leg>] [--config <path>]"
 description: |
   Run the configured CI matrix locally and, on a clean pass, post a SHA-pinned OWNER-authored PR comment that gates downstream GitHub Actions jobs off for that exact commit. Skips the redundant remote run after a maintainer has already verified locally, saving runner minutes without weakening the gate. A new push changes the head SHA, the attestation stops matching, CI runs again. Side-effectful (posts a PR comment, applies a label, optionally pushes) and slow — minutes to tens of minutes, whatever the configured matrix costs. Diagnostic modes (--only, --from) run subsets for the fix-retry loop and can never attest; --fail-fast works in both modes. Invoke only on explicit request.
@@ -17,9 +17,7 @@ read the marker and skip themselves for that exact commit.
 > **This skill is side-effectful and slow.** It runs every leg of your CI
 > matrix — serially within a lane, lanes in parallel; minutes to tens of
 > minutes, whatever the configured matrix costs — posts a PR comment, applies
-> a label, and pushes the current branch. Invoke only when you've decided to attest a specific PR. For runs
-> expected to take more than 3 minutes, invoke the Bash tool with `run_in_background: true` and wait for the completion
-> notification instead of polling with `sleep` loops. For the
+> a label, and pushes the current branch. Invoke only when you've decided to attest a specific PR. For the
 > fix-retry loop, use the diagnostic modes below instead: they run subsets,
 > tolerate a dirty tree, and are structurally unable to attest.
 

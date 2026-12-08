@@ -159,14 +159,14 @@ In `.dotbabel.json`:
 
 Environment variables take precedence:
 
-| Variable                             | Effect                                                    |
-| ------------------------------------ | --------------------------------------------------------- |
-| `DOTBABEL_FLEET_MODE=off`            | Turns the hooks off for every repository                  |
-| `DOTBABEL_FLEET_ESCALATE_MINUTES`    | Overrides `escalate_after_minutes`                        |
-| `DOTBABEL_FLEET_TOKEN_IDLE_MINUTES`  | Overrides `token_idle_minutes`                            |
-| `DOTBABEL_FLEET_MERGE_IDLE_MINUTES`  | Overrides `merge_idle_minutes`                            |
-| `DOTBABEL_FLEET_STATE_DIR`           | Ledger root (default `$XDG_STATE_HOME/dotbabel/fleet`)    |
-| `CLAUDE_CONFIG_DIR`                  | Where Claude Code keeps `sessions/` (default `~/.claude`) |
+| Variable                            | Effect                                                    |
+| ----------------------------------- | --------------------------------------------------------- |
+| `DOTBABEL_FLEET_MODE=off`           | Turns the hooks off for every repository                  |
+| `DOTBABEL_FLEET_ESCALATE_MINUTES`   | Overrides `escalate_after_minutes`                        |
+| `DOTBABEL_FLEET_TOKEN_IDLE_MINUTES` | Overrides `token_idle_minutes`                            |
+| `DOTBABEL_FLEET_MERGE_IDLE_MINUTES` | Overrides `merge_idle_minutes`                            |
+| `DOTBABEL_FLEET_STATE_DIR`          | Ledger root (default `$XDG_STATE_HOME/dotbabel/fleet`)    |
+| `CLAUDE_CONFIG_DIR`                 | Where Claude Code keeps `sessions/` (default `~/.claude`) |
 
 ## Host adapters
 
