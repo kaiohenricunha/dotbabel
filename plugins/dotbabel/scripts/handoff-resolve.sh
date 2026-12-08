@@ -107,7 +107,9 @@ SHORT_UUID_RE='^[0-9a-f]{8}$'
 # format string, dumps multi-line default output, and exits 0 — a runtime
 # fallback chain can't detect this. Probe once and take a single deterministic path.
 _STAT_FLAVOR=posix
-if stat --version 2>&1 | grep -q GNU; then
+# "gnu" means `find -printf` works, which gives sub-second mtimes. Probe that,
+# not the stat vendor: Ubuntu 26.04 has uutils stat next to GNU find.
+if find -L / -maxdepth 0 -printf '%T@' >/dev/null 2>&1; then
   _STAT_FLAVOR=gnu
 elif stat -f '%m' "$0" 2>/dev/null | grep -qE '^[0-9]+$'; then
   _STAT_FLAVOR=bsd

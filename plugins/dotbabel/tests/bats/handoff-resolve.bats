@@ -104,6 +104,23 @@ teardown() {
   [[ "$stderr" == *"matched-value=latest"* ]]
 }
 
+@test "resolve claude latest keeps sub-second order when stat is not GNU" {
+  # Ubuntu 26.04 ships uutils stat, whose --version does not say GNU.
+  local shim="$BATS_TEST_TMPDIR/shim" real
+  real=$(command -v stat)
+  mkdir -p "$shim"
+  cat > "$shim/stat" <<SHIM
+#!/usr/bin/env bash
+if [[ "\$1" == --version ]]; then echo "stat (uutils coreutils) 0.10.0"; exit 0; fi
+if [[ "\$1" == -f ]]; then exit 1; fi
+exec "$real" "\$@"
+SHIM
+  chmod +x "$shim/stat"
+  PATH="$shim:$PATH" run --separate-stderr "$RESOLVE" claude latest
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"cccc1111-1111-1111-1111-111111111111.jsonl" ]]
+}
+
 @test "resolve claude miss exits 2 with structured error" {
   run "$RESOLVE" claude 00000000-0000-0000-0000-000000000000
   [ "$status" -eq 2 ]
