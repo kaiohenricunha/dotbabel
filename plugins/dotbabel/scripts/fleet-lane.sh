@@ -32,6 +32,10 @@
 # "npm test"), the Claude Code session name, and the working directory. It
 # never records the command line, because commands can carry secrets.
 #
+# A "dotbabel local-attest" that has to wait gives the repo's merge token back
+# for the wait, when only attests took it, and takes it again once it has a
+# lane. When a peer holds the token by then, the command does not start.
+#
 # The command runs directly, with no lane, when:
 #   - DOTBABEL_LANE is set (this is already inside a lane),
 #   - DOTBABEL_FLEET_LANES=off, or the kill-switch file <state>/lanes.off exists,
@@ -46,7 +50,8 @@
 #   DOTBABEL_FLEET_NCPU        the CPU count for the automatic layout (default: online CPUs)
 #   DOTBABEL_FLEET_STATE_DIR   the state root (default $XDG_STATE_HOME/dotbabel/fleet)
 #
-# Exit: the command's status (128+N when signal N ends it); 64 on bad usage.
+# Exit: the command's status (128+N when signal N ends it); 64 on bad usage;
+# 75 when a local-attest cannot take the merge token back after its wait.
 
 set -u
 
@@ -200,6 +205,12 @@ trap 'cleanup; exit 130' INT
 trap 'cleanup; exit 143' TERM
 trap 'cleanup; exit 129' HUP
 
+self_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)
+parked=0
+
+# fleet_token <park|resume>: this session's merge token in this repository.
+fleet_token() { node "$self_dir/../bin/dotbabel-fleet.mjs" token "$1"; }
+
 announce() {
   local busy="" i label sess f
   for ((i = 1; i <= ${#lanes[@]}; i++)); do
@@ -210,6 +221,11 @@ announce() {
     busy+="${busy:+; }lane $i: ${label:-?}${sess:+ ($sess)}"
   done
   echo "dotbabel fleet: \"$name\" waits for a free CPU lane (${#lanes[@]} in all${busy:+; busy now: $busy})." >&2
+  # Before the waiter record, so a waiter in `fleet lanes` has parked already.
+  if [ "$name" = "dotbabel local-attest" ] && fleet_token park >/dev/null 2>&1; then
+    parked=1
+    echo "dotbabel fleet: other sessions can use the merge token during this wait." >&2
+  fi
   write_info "$waiter"
   waiting=1
 }
@@ -326,6 +342,12 @@ fi
 flock -u "$queue"
 exec {queue}>&-
 rm -f "$waiter"
+
+# The exit frees the lanes this script locked.
+if [ "$parked" = 1 ] && ! fleet_token resume >/dev/null; then
+  echo "dotbabel fleet: \"$name\" did not start. Run it again when the merge token is free." >&2
+  exit 75
+fi
 
 parts=()
 for i in "${held[@]}"; do parts+=("${lanes[$i]}"); done

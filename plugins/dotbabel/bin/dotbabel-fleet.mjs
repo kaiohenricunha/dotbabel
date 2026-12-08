@@ -125,6 +125,7 @@ import {
   touchToken,
   tokenQueue,
   leaveTokenQueue,
+  parkToken,
 } from "../src/fleet/token.mjs";
 import { listCloneTasks } from "../src/task-state.mjs";
 
@@ -144,7 +145,8 @@ const selfOwner = (entry) => ({ ...ownerFromEntry(entry), host: HOST.host });
 const SELF_PATH = fileURLToPath(import.meta.url);
 const LANE_SCRIPT = path.resolve(path.dirname(SELF_PATH), "../scripts/fleet-lane.sh");
 const SUBCOMMANDS = new Set(["board", "claim", "release", "prune", "hook", "lane", "lanes", "events", "event", "token", "cpu-share", "setup", "ask", "requests", "reply"]);
-const TOKEN_ACTIONS = new Set(["status", "take", "release", "leave"]);
+// park and resume are for scripts/fleet-lane.sh, around a local-attest's wait.
+const TOKEN_ACTIONS = new Set(["status", "take", "release", "leave", "park", "resume"]);
 const TOKEN_ACTION_TEXT = { rebase: "rebase onto the base", attest: "local-attest", merge: "gh pr merge" };
 const PR_FIELDS = "number,title,state,mergeCommit,baseRefName,headRefName,files,url";
 const EDIT_TOOLS = new Set(["Edit", "Write", "MultiEdit", "NotebookEdit"]);
@@ -917,10 +919,10 @@ function cmdEvent(args) {
 
 // --------------------------------------------------------------- token ----
 
-/** `token [status | take | release] [--json]`: this repo's merge token. */
+/** `token [status | take | release | leave | park | resume] [--json]`: this repo's merge token. */
 function cmdToken(args) {
   const action = args.positional[0] ?? "status";
-  if (!TOKEN_ACTIONS.has(action)) throw new UsageError(`token takes status, take, release, or leave, not "${action}"`);
+  if (!TOKEN_ACTIONS.has(action)) throw new UsageError(`token takes status, take, release, leave, park, or resume, not "${action}"`);
   const repo = requireRepo();
   const dir = repoDir(stateRoot(), repo.key);
   const now = Date.now();
@@ -945,9 +947,16 @@ function cmdToken(args) {
     process.stdout.write(released ? `Released the merge token for ${repo.key}.\n` : `This session holds no merge token for ${repo.key}.\n`);
     return released ? EXIT_CODES.OK : EXIT_CODES.VALIDATION;
   }
-  const result = takeToken(dir, { repoKey: repo.key, owner: self, branch: repo.branch, kind: "manual", now, idleMs, tasks: tokenTasks(repo) });
+  if (action === "park") {
+    const parked = parkToken(dir, self.key, { now });
+    process.stdout.write(parked ? `Parked the merge token for ${repo.key}.\n` : `This session has no merge token to park for ${repo.key}.\n`);
+    return parked ? EXIT_CODES.OK : EXIT_CODES.VALIDATION;
+  }
+  const resume = action === "resume";
+  const result = takeToken(dir, { repoKey: repo.key, owner: self, branch: repo.branch, kind: resume ? "attest" : "manual", resume, now, idleMs, tasks: tokenTasks(repo) });
   if (!result.taken) {
-    process.stderr.write(`${formatTokenDeny({ repoKey: repo.key, ...result, action: "token take", cli: cliCommand(), now, idleMs })}\n`);
+    const blocked = resume ? TOKEN_ACTION_TEXT.attest : "token take";
+    process.stderr.write(`${formatTokenDeny({ repoKey: repo.key, ...result, action: blocked, cli: cliCommand(), now, idleMs })}\n`);
     return EXIT_CODES.VALIDATION;
   }
   process.stdout.write(`This session holds the merge token for ${repo.key}.\n`);
