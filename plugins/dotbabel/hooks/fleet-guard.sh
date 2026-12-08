@@ -47,7 +47,7 @@ case "${1:-}" in
     LC_ALL=C # glob order and [[ > ]] must match node's byte order
     state="${DOTBABEL_FLEET_STATE_DIR:-${XDG_STATE_HOME:-${HOME:-}/.local/state}/dotbabel/fleet}"
     work=0
-    if [ "$1" = post-tool ] && [[ $input =~ \"tool_name\"[[:space:]]*:[[:space:]]*\"Bash\" ]] && [[ $input == *"gh pr merge"* || $input == *local-attest* ]]; then
+    if [ "$1" = post-tool ] && [[ $input =~ \"tool_name\"[[:space:]]*:[[:space:]]*\"Bash\" ]] && [[ $input == *"gh pr merge"* || $input == *local-attest* || $input == *"run attest"* || $input == *"yarn attest"* ]]; then
       work=1
     elif [[ $input =~ \"session_id\"[[:space:]]*:[[:space:]]*\"([A-Za-z0-9_-]+)\" ]]; then
       sid=${BASH_REMATCH[1]}

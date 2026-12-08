@@ -627,11 +627,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/local-attest/SKILL.md": {
-      "projectionId": "sha256:f329e96957b1520a464aa9962ee2c5579a46773a7a6dec87a0d9f159f3d9894c",
+      "projectionId": "sha256:0cfaf00c3ea3a66307b08eda9528d692a0396fd3eb0d43395dfebc2257f9937a",
       "sourcePath": "skills/local-attest/SKILL.md",
-      "sourceHash": "sha256:9296c936c3f39e38d61bbe5311fc9e7682b8b84867c45ec2264731a7a86deed3",
-      "inputsHash": "sha256:5644a4638eef9c44da7c2dc7cb0b80ed8805d13ce51e0246539c0eaa94c2019a",
-      "outputHash": "sha256:92a4ab0824349bd762d6c476254767033c6c35bcc327b9ab984685253b38eb9b",
+      "sourceHash": "sha256:e1781c04173942f59e5517e92d237f173bbc557cdc12e66554ddc1df4dd2bf7a",
+      "inputsHash": "sha256:ef3c59ad8b431b52422c2ad00c92f6779305075146195de6377a53526143a1d7",
+      "outputHash": "sha256:66d74acad05d1d7417fac488bb7f9ba7efd5c9c624da03d87cbf32430c6a53c7",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",

@@ -35,7 +35,9 @@ read the marker and skip themselves for that exact commit.
 > **This skill is side-effectful and slow.** It runs every leg of your CI
 > matrix — serially within a lane, lanes in parallel; minutes to tens of
 > minutes, whatever the configured matrix costs — posts a PR comment, applies
-> a label, and pushes the current branch. Invoke only when you've decided to attest a specific PR. For the
+> a label, and pushes the current branch. Invoke only when you've decided to attest a specific PR. For runs
+> expected to take more than 3 minutes, invoke the Bash tool with `run_in_background: true` and wait for the completion
+> notification instead of polling with `sleep` loops. For the
 > fix-retry loop, use the diagnostic modes below instead: they run subsets,
 > tolerate a dirty tree, and are structurally unable to attest.
 

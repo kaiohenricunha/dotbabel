@@ -59,10 +59,15 @@ state="${DOTBABEL_FLEET_STATE_DIR:-${XDG_STATE_HOME:-${HOME:-}/.local/state}/dot
 
 name=""
 layout_only=0
+priority=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --layout)
       layout_only=1
+      shift
+      ;;
+    --priority)
+      priority=1
       shift
       ;;
     --name)
@@ -197,7 +202,13 @@ write_info() {
   } >"$tmp" 2>/dev/null && mv -f "$tmp" "$1" 2>/dev/null
 }
 
-waiter="$dir/wait-$$.info"
+if [ "$priority" = 1 ]; then
+  waiter="$dir/prio-wait-$$.info"
+  queue_file="$dir/prio-queue.lock"
+else
+  waiter="$dir/wait-$$.info"
+  queue_file="$dir/queue.lock"
+fi
 holders=()
 waiting=0
 cleanup() { rm -f "$waiter" "${holders[@]}"; }
@@ -207,12 +218,21 @@ trap 'cleanup; exit 129' HUP
 
 self_dir=$(cd "$(dirname "${BASH_SOURCE[0]}")" 2>/dev/null && pwd)
 parked=0
+park_rebase=0
+park_event=""
 
-# fleet_token <park|resume>: this session's merge token in this repository.
-fleet_token() { node "$self_dir/../bin/dotbabel-fleet.mjs" token "$1"; }
+# fleet_token <park|resume> [args...]: this session's merge token in this repository.
+fleet_token() { node "$self_dir/../bin/dotbabel-fleet.mjs" token "$@"; }
+
+is_attest_label() {
+  case "$name" in
+    "dotbabel local-attest" | "npm run attest" | "pnpm run attest" | "yarn attest" | "yarn run attest" | "bun run attest") return 0 ;;
+    *) return 1 ;;
+  esac
+}
 
 announce() {
-  local busy="" i label sess f
+  local busy="" i label sess f park_out=""
   for ((i = 1; i <= ${#lanes[@]}; i++)); do
     f="$dir/lane-$i.holder"
     [ -r "$f" ] || continue
@@ -222,15 +242,17 @@ announce() {
   done
   echo "dotbabel fleet: \"$name\" waits for a free CPU lane (${#lanes[@]} in all${busy:+; busy now: $busy})." >&2
   # Before the waiter record, so a waiter in `fleet lanes` has parked already.
-  if [ "$name" = "dotbabel local-attest" ] && fleet_token park >/dev/null 2>&1; then
+  if is_attest_label && park_out=$(fleet_token park 2>/dev/null); then
     parked=1
+    park_rebase=$(printf '%s' "$park_out" | sed -n 's/.*had_rebase=\([01]\).*/\1/p')
+    park_event=$(printf '%s' "$park_out" | sed -n 's/.*event=\([^[:space:]]*\).*/\1/p')
     echo "dotbabel fleet: other sessions can use the merge token during this wait." >&2
   fi
   write_info "$waiter"
   waiting=1
 }
 
-exec {queue}>>"$dir/queue.lock" || direct "$@"
+exec {queue}>>"$queue_file" || direct "$@"
 if ! flock -n "$queue"; then
   announce
   # Wait in the background, so a signal can still end this script at once.
@@ -261,7 +283,21 @@ take_lane() {
 # that still runs with the same start time.
 others_wait() {
   local f pid start now
-  for f in "$dir"/wait-*.info; do
+  for f in "$dir"/wait-*.info "$dir"/prio-wait-*.info; do
+    [ -e "$f" ] && [ "$f" != "$waiter" ] || continue
+    pid=$(sed -n 's/^pid=//p' "$f")
+    start=$(sed -n 's/^procstart=//p' "$f")
+    [[ $pid =~ ^[0-9]+$ ]] || continue
+    now=$(awk '{ sub(/.*\) /, ""); print $20 }' "/proc/$pid/stat" 2>/dev/null) || continue
+    [ -n "$now" ] && [ "$now" = "$start" ] && return 0
+  done
+  return 1
+}
+
+# True when a live priority command waits for a lane.
+priority_waits() {
+  local f pid start now
+  for f in "$dir"/prio-wait-*.info; do
     [ -e "$f" ] && [ "$f" != "$waiter" ] || continue
     pid=$(sed -n 's/^pid=//p' "$f")
     start=$(sed -n 's/^procstart=//p' "$f")
@@ -288,6 +324,11 @@ other_busy() {
 }
 
 while [ "${#held[@]}" -eq 0 ]; do
+  if [ "$priority" = 0 ] && priority_waits; then
+    [ "$waiting" = 1 ] || announce
+    sleep 0.5
+    continue
+  fi
   for ((i = 0; i < ${#lanes[@]}; i++)); do
     take_lane "$i" && break
   done
@@ -344,9 +385,13 @@ exec {queue}>&-
 rm -f "$waiter"
 
 # The exit frees the lanes this script locked.
-if [ "$parked" = 1 ] && ! fleet_token resume >/dev/null; then
-  echo "dotbabel fleet: \"$name\" did not start. Run it again when the merge token is free." >&2
-  exit 75
+if [ "$parked" = 1 ]; then
+  resume_args=(resume)
+  [ "${park_rebase:-0}" = 1 ] && [ -n "${park_event:-}" ] && resume_args+=(--since "$park_event")
+  if ! fleet_token "${resume_args[@]}" >/dev/null; then
+    echo "dotbabel fleet: \"$name\" did not start. Run it again when the merge token is free (or rebase if the base moved)." >&2
+    exit 75
+  fi
 fi
 
 parts=()

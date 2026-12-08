@@ -153,18 +153,20 @@ In `.dotbabel.json`:
 | `mode`                   | on      | `"off"` turns the hooks off for the repository      |
 | `shared`                 | `[]`    | Extra globs that are never claimed                  |
 | `escalate_after_minutes` | `15`    | Minutes of blocks before `ask`; `0` means never ask |
-| `token_idle_minutes`     | `60`    | Minutes before an unused merge token is free        |
+| `token_idle_minutes`     | `20`    | Minutes before an unused merge token is free        |
+| `merge_idle_minutes`     | `5`     | Minutes before a post-attest or merge token is free |
 | `heavy`                  | `[]`    | More commands that run in a CPU lane (see below)    |
 
 Environment variables take precedence:
 
-| Variable                            | Effect                                                    |
-| ----------------------------------- | --------------------------------------------------------- |
-| `DOTBABEL_FLEET_MODE=off`           | Turns the hooks off for every repository                  |
-| `DOTBABEL_FLEET_ESCALATE_MINUTES`   | Overrides `escalate_after_minutes`                        |
-| `DOTBABEL_FLEET_TOKEN_IDLE_MINUTES` | Overrides `token_idle_minutes`                            |
-| `DOTBABEL_FLEET_STATE_DIR`          | Ledger root (default `$XDG_STATE_HOME/dotbabel/fleet`)    |
-| `CLAUDE_CONFIG_DIR`                 | Where Claude Code keeps `sessions/` (default `~/.claude`) |
+| Variable                             | Effect                                                    |
+| ------------------------------------ | --------------------------------------------------------- |
+| `DOTBABEL_FLEET_MODE=off`            | Turns the hooks off for every repository                  |
+| `DOTBABEL_FLEET_ESCALATE_MINUTES`    | Overrides `escalate_after_minutes`                        |
+| `DOTBABEL_FLEET_TOKEN_IDLE_MINUTES`  | Overrides `token_idle_minutes`                            |
+| `DOTBABEL_FLEET_MERGE_IDLE_MINUTES`  | Overrides `merge_idle_minutes`                            |
+| `DOTBABEL_FLEET_STATE_DIR`           | Ledger root (default `$XDG_STATE_HOME/dotbabel/fleet`)    |
+| `CLAUDE_CONFIG_DIR`                  | Where Claude Code keeps `sessions/` (default `~/.claude`) |
 
 ## Host adapters
 
@@ -280,8 +282,13 @@ fewer than 6 CPUs keeps no CPU free. The
 lanes of 7-8 against 3 lanes of 5 on a 16-CPU machine.
 
 A heavy test command waits in a queue until a lane is free, then runs pinned
-to that lane with `taskset`. The first command to wait is the first to get a
-lane. Tools that count the CPUs they may use then start one worker per lane
+to that lane with `taskset`. Attestation commands (`dotbabel local-attest`,
+`npm run attest`, `pnpm run attest`, `yarn attest`, `bun run attest`) join a
+priority queue ahead of normal test runs, so a merging session does not wait
+behind routine dev suites. Single-file, single-process `pytest <file>.py` runs
+(without `-n` > 1 or `--cov`) and targeted single-package `go test <pkg> -run
+<name>` runs (without `./...` or `-tags=integration`) run directly outside the
+lanes under systemd fair-share CPU weights. Tools that count the CPUs they may use then start one worker per lane
 CPU: Node's `os.availableParallelism()` (vitest, jest), Go's `GOMAXPROCS`, and
 `nproc`. pytest-xdist counts CPUs with psutil, which ignores the pinning, so
 the lane also sets `PYTEST_XDIST_AUTO_NUM_WORKERS`. The lane is free the
@@ -557,22 +564,26 @@ when the token frees itself. A shared file (a lockfile, `CHANGELOG.md`, or a
 `shared` glob) is never claimed, and an edit of one is denied while another
 session holds the token.
 
-A `dotbabel local-attest` that has to wait for a [CPU lane](#cpu-lanes) gives
-the token back for the wait, so other sessions can merge during it. It takes
-the token again when it has a lane. A queue reservation does not block it. When
-a peer holds the token by then, the command does not start: it exits 75, and
-the session goes to the head of the queue. This applies only to a token that
-attests alone took. A token that a rebase, a `gh pr merge`, or `token take`
-used stays with its holder during the wait, because the holder counts on an
-unmoved base.
+A `dotbabel local-attest` or `npm run attest` that has to wait for a
+[CPU lane](#cpu-lanes) gives the token back for the wait, so other sessions can
+merge during it. It takes the token again when it has a lane. A queue
+reservation does not block it. When a peer holds the token by then — or when
+the holder had rebased before parking and a peer merged into the same
+repository during the wait — the command does not start: it exits 75, and the
+session rebases or retries at the head of the queue. Explicit `token take`
+(`manual`) tokens stay sticky across lane waits.
 
 The token is free again when:
 
 - the holder's `gh pr merge` is recorded (see the [event feed](#event-feed)),
 - the holder's process exits,
-- the holder runs no token command for 60 minutes (`token_idle_minutes`); the
-  end of a holder's `local-attest` counts as use, or
+- the holder runs no token command for 20 minutes (`token_idle_minutes`), or
+  for 5 minutes (`merge_idle_minutes`) after an attest finishes or `gh pr merge`
+  starts, or
 - the holder runs `dotbabel fleet token release`.
+
+Before taking the token or prompting, `pre-bash` also rejects a `gh pr merge`
+with a literal short or non-40-hex `--match-head-commit` value.
 
 ### Set up the merge token
 

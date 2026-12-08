@@ -215,6 +215,24 @@ describe.skipIf(!HAS_PROC)("merge token: pre-bash hook", () => {
     expect(w.bash("sess-self", "git rebase origin/main")).toBeNull();
     expect(w.bash("sess-peer", "gh pr merge 5 --squash").permissionDecision).toBe("deny");
   });
+
+  it("denies a malformed --match-head-commit before taking the token", () => {
+    const w = world();
+    const out = w.bash("sess-self", "gh pr merge 427 --squash --match-head-commit b6f8e5160");
+    expect(out.permissionDecision).toBe("deny");
+    expect(out.permissionDecisionReason).toContain("40-character");
+    expect(w.token()).toBeNull();
+  });
+
+  it("caps the token TTL to merge_idle_minutes after local-attest or npm run attest ends", () => {
+    const w = world({ viaGuard: true });
+    w.bash("sess-self", "git rebase origin/main");
+    const longExpiry = Date.parse(w.token().expiresAt);
+    w.ran("sess-self", "npm run attest -- --pr 5");
+    const shortExpiry = Date.parse(w.token().expiresAt);
+    expect(shortExpiry).toBeLessThan(longExpiry);
+    expect(shortExpiry - Date.parse(w.token().touchedAt)).toBe(5 * 60_000);
+  });
 });
 
 describe.skipIf(!HAS_PROC)("merge token: shared files", () => {
@@ -337,14 +355,38 @@ describe.skipIf(!HAS_PROC || !HAS_LANE_TOOLS)("merge token and CPU lanes", () =>
     expect(w.heldWhenRun()).toBe("self-pane");
   });
 
-  it.each([
-    ["a token from a rebase", "git rebase origin/main", "dotbabel local-attest"],
-    ["the wait of another command", "dotbabel local-attest --pr 5", "npm test"],
-  ])("keeps %s during the lane wait", async (_name, tokenCommand, label) => {
+  it("parks a rebase token during a lane wait, resumes if base did not move, and refuses if a peer merged", async () => {
     const w = laneWorld();
     const busy = await w.occupy();
-    w.bash("sess-self", tokenCommand);
-    const job = await w.queue(label);
+    w.bash("sess-self", "git rebase origin/main");
+    const attest = await w.queue("dotbabel local-attest");
+    expect(w.holder()).toBeNull();
+    w.free();
+    expect((await attest.done).status).toBe(0);
+    await busy.done;
+    expect(w.heldWhenRun()).toBe("self-pane");
+
+    const w2 = laneWorld();
+    const busy2 = await w2.occupy();
+    w2.bash("sess-self", "git rebase origin/main");
+    const attest2 = await w2.queue("dotbabel local-attest");
+    expect(w2.holder()).toBeNull();
+    expect(w2.bash("sess-peer", "gh pr merge 426 --squash")).toBeNull();
+    w2.ran("sess-peer", "gh pr merge 426 --squash");
+    expect(w2.holder()).toBeNull();
+    w2.free();
+    const res2 = await attest2.done;
+    await busy2.done;
+    expect(res2.status).toBe(75);
+    expect(res2.stderr).toContain("base moved");
+    expect(w2.heldWhenRun()).toBe("did not run");
+  });
+
+  it("keeps the token during the wait of a non-attest command", async () => {
+    const w = laneWorld();
+    const busy = await w.occupy();
+    w.bash("sess-self", "dotbabel local-attest --pr 5");
+    const job = await w.queue("npm test");
     expect(w.holder()).toBe("self-pane");
     w.free();
     expect((await job.done).status).toBe(0);
