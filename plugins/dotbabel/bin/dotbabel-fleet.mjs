@@ -43,7 +43,8 @@
  * Environment:
  *   DOTBABEL_FLEET_MODE=off               turn the hooks off
  *   DOTBABEL_FLEET_ESCALATE_MINUTES=<n>   ask the user after n minutes of blocks (default 15, 0 = never)
- *   DOTBABEL_FLEET_TOKEN_IDLE_MINUTES=<n> free an unused merge token after n minutes (default 60)
+ *   DOTBABEL_FLEET_TOKEN_IDLE_MINUTES=<n> free an unused merge token after n minutes (default 20)
+ *   DOTBABEL_FLEET_MERGE_IDLE_MINUTES=<n> free a post-attest or merge token after n minutes (default 5)
  *   DOTBABEL_FLEET_CPU_WEIGHT=<n|off>     CPU weight of each session scope (default 100)
  *   DOTBABEL_FLEET_STATE_DIR=<dir>        ledger root (default $XDG_STATE_HOME/dotbabel/fleet)
  *   CLAUDE_CONFIG_DIR                     where Claude Code keeps sessions/ (default ~/.claude)
@@ -114,10 +115,12 @@ import {
 import { deliver } from "../src/peer/transport.mjs";
 import { platformAdapter, describePlatformAdapter } from "../src/fleet/platform-adapter.mjs";
 import {
+  DEFAULT_MERGE_IDLE_MS,
   DEFAULT_TOKEN_IDLE_MS,
   findTokenCommand,
   formatTokenDeny,
   formatTokenStatus,
+  isAttestCommand,
   readToken,
   releaseToken,
   takeToken,
@@ -126,6 +129,7 @@ import {
   tokenQueue,
   leaveTokenQueue,
   parkToken,
+  validateMergeCommand,
 } from "../src/fleet/token.mjs";
 import { listCloneTasks } from "../src/task-state.mjs";
 
@@ -275,6 +279,12 @@ function tokenIdleMs(repo) {
   const raw = process.env.DOTBABEL_FLEET_TOKEN_IDLE_MINUTES ?? repo?.config?.token_idle_minutes;
   const minutes = raw === undefined || raw === "" ? NaN : Number(raw);
   return Number.isFinite(minutes) && minutes >= 0 ? minutes * 60_000 : DEFAULT_TOKEN_IDLE_MS;
+}
+
+function mergeIdleMs(repo) {
+  const raw = process.env.DOTBABEL_FLEET_MERGE_IDLE_MINUTES ?? repo?.config?.merge_idle_minutes;
+  const minutes = raw === undefined || raw === "" ? NaN : Number(raw);
+  return Number.isFinite(minutes) && minutes >= 0 ? minutes * 60_000 : DEFAULT_MERGE_IDLE_MS;
 }
 
 /** The base branch names a rebase must name to need the merge token. */
@@ -517,8 +527,21 @@ function preBash(input, now) {
   const selfEntry = findSelf({ entries: readRegistry(sessionsDir()).entries, sessionId: input.session_id, startPid: process.ppid });
   if (!selfEntry) return null;
   const self = selfOwner(selfEntry);
+  if (found.kind === "merge") {
+    const check = validateMergeCommand(input.tool_input?.command);
+    if (!check.ok) return denyOutput(check.reason);
+  }
   const idleMs = tokenIdleMs(repo);
-  const result = takeToken(repoDir(stateRoot(), repo.key), { repoKey: repo.key, owner: self, branch: repo.branch, kind: found.kind, now, idleMs, tasks: tokenTasks(repo) });
+  const result = takeToken(repoDir(stateRoot(), repo.key), {
+    repoKey: repo.key,
+    owner: self,
+    branch: repo.branch,
+    kind: found.kind,
+    now,
+    idleMs,
+    mergeIdleMs: mergeIdleMs(repo),
+    tasks: tokenTasks(repo),
+  });
   if (result.taken) return null;
   const action = TOKEN_ACTION_TEXT[found.kind];
   return denyOutput(formatTokenDeny({ repoKey: repo.key, ...result, action, cli: cliCommand(), now, idleMs }));
@@ -854,10 +877,21 @@ function eventHook(input, event) {
     const merge = parseMergeCommand(input.tool_input?.command);
     const pr = merge ? ghPrView(merge.target, merge.repo, input.cwd || process.cwd()) : null;
     if (pr) recordMergeBy(pr, self);
-    // A holder's rebase or local-attest that just ended used the token.
-    const found = self && !merge ? findTokenCommand(input.tool_input?.command) : null;
-    const repo = found ? tokenRepo(found, input.cwd || process.cwd()) : null;
-    if (repo?.key) touchToken(repoDir(stateRoot(), repo.key), self.key);
+    // A holder's rebase or attest that just ended used the token. Once an
+    // attest finishes, cap the remaining lease to mergeIdleMs so an unattended
+    // merge prompt cannot block the repo for the full token window.
+    const cmd = input.tool_input?.command;
+    const found = self && !merge ? findTokenCommand(cmd) : null;
+    const attestEnded = Boolean(self && !merge && (found?.kind === "attest" || isAttestCommand(cmd)));
+    const repo = found
+      ? tokenRepo(found, input.cwd || process.cwd())
+      : attestEnded
+        ? resolveRepo(input.cwd || process.cwd())
+        : null;
+    if (repo?.key) {
+      const expiresInMs = attestEnded ? mergeIdleMs(repo) : tokenIdleMs(repo);
+      touchToken(repoDir(stateRoot(), repo.key), self.key, { expiresInMs });
+    }
   }
   const root = stateRoot();
   // An unidentified session still advances its marker, so the shell fast path stays fast.
@@ -948,12 +982,41 @@ function cmdToken(args) {
     return released ? EXIT_CODES.OK : EXIT_CODES.VALIDATION;
   }
   if (action === "park") {
+    const before = readToken(dir);
+    const hadRebase = before?.owner?.key === self.key && before.attestOnly !== true;
+    const names = listEventNames(stateRoot());
+    const latestEvent = names[names.length - 1] ?? "none";
     const parked = parkToken(dir, self.key, { now });
-    process.stdout.write(parked ? `Parked the merge token for ${repo.key}.\n` : `This session has no merge token to park for ${repo.key}.\n`);
+    process.stdout.write(
+      parked
+        ? `Parked the merge token for ${repo.key}. had_rebase=${hadRebase ? 1 : 0} event=${latestEvent}\n`
+        : `This session has no merge token to park for ${repo.key}.\n`,
+    );
     return parked ? EXIT_CODES.OK : EXIT_CODES.VALIDATION;
   }
   const resume = action === "resume";
-  const result = takeToken(dir, { repoKey: repo.key, owner: self, branch: repo.branch, kind: resume ? "attest" : "manual", resume, now, idleMs, tasks: tokenTasks(repo) });
+  if (resume && typeof args.flags.since === "string" && args.flags.since !== "") {
+    const since = args.flags.since;
+    const newer = listEventNames(stateRoot()).filter((n) => since === "none" || n > since);
+    const moved = readEvents(stateRoot(), newer).find((e) => e.event.repo === repo.key);
+    if (moved) {
+      process.stderr.write(
+        `dotbabel fleet: base moved in ${repo.key} while waiting for a CPU lane (PR #${moved.event.pr} merged). Rebase onto the base branch and retry.\n`,
+      );
+      return EXIT_CODES.VALIDATION;
+    }
+  }
+  const result = takeToken(dir, {
+    repoKey: repo.key,
+    owner: self,
+    branch: repo.branch,
+    kind: resume ? "attest" : "manual",
+    resume,
+    now,
+    idleMs,
+    mergeIdleMs: mergeIdleMs(repo),
+    tasks: tokenTasks(repo),
+  });
   if (!result.taken) {
     const blocked = resume ? TOKEN_ACTION_TEXT.attest : "token take";
     process.stderr.write(`${formatTokenDeny({ repoKey: repo.key, ...result, action: blocked, cli: cliCommand(), now, idleMs })}\n`);
@@ -1044,8 +1107,14 @@ function cmdCpuShare(args) {
  */
 function cmdLane(argv) {
   let name = null;
+  let priority = false;
   let i = 0;
   while (i < argv.length && argv[i] !== "--") {
+    if (argv[i] === "--priority") {
+      priority = true;
+      i += 1;
+      continue;
+    }
     if (argv[i] !== "--name") break;
     if (argv[i + 1] === undefined) throw new UsageError("--name needs a value");
     name = argv[i + 1];
@@ -1061,7 +1130,7 @@ function cmdLane(argv) {
     if (self?.name) env.DOTBABEL_LANE_SESSION = self.name;
   }
   const pin = platformAdapter().lanes;
-  const args = pin ? [LANE_SCRIPT, ...(name ? ["--name", name] : []), "--", ...command] : command.slice(1);
+  const args = pin ? [LANE_SCRIPT, ...(priority ? ["--priority"] : []), ...(name ? ["--name", name] : []), "--", ...command] : command.slice(1);
   return new Promise((resolve) => {
     const child = spawn(pin ? "bash" : command[0], args, { stdio: "inherit", env });
     const ignoreInt = () => {};
@@ -1137,6 +1206,7 @@ function main(argv) {
       status: { type: "boolean" },
       harness: { type: "string" },
       message: { type: "string" },
+      since: { type: "string" },
     });
   } catch (err) {
     process.stderr.write(`${TOOL}: ${/** @type {Error} */ (err).message}\n${USAGE}\n`);

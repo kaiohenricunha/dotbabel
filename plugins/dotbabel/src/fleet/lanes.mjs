@@ -96,11 +96,17 @@ export function readLaneState(dir, layout, procOpts = {}) {
   }
   let names = [];
   try {
-    names = fs.readdirSync(dir).filter((n) => /^wait-\d+\.info$/.test(n));
+    names = fs.readdirSync(dir).filter((n) => /^(?:prio-)?wait-\d+\.info$/.test(n));
   } catch {
     // No lane has run on this machine yet.
   }
-  const waiters = names.map((n) => readInfo(path.join(dir, n), procOpts)).filter(Boolean);
+  const waiters = names
+    .map((n) => {
+      const info = readInfo(path.join(dir, n), procOpts);
+      return info ? { ...info, priority: n.startsWith("prio-") } : null;
+    })
+    .filter(Boolean)
+    .sort((a, b) => Number(b.priority) - Number(a.priority) || Number(a.started ?? 0) - Number(b.started ?? 0));
   return { holders, waiters };
 }
 
@@ -149,7 +155,10 @@ export function formatLanes({ layout, holders, waiters, now }) {
   }
   if (waiters.length > 0) {
     lines.push(waiters.length === 1 ? "1 command waits for a lane:" : `${waiters.length} commands wait for a lane:`);
-    for (const w of waiters) lines.push(`  ${w.label}  ${w.session || "-"}  ${age(w.started)}`);
+    for (const w of waiters) {
+      const tag = w.priority ? " [priority]" : "";
+      lines.push(`  ${w.label}${tag}  ${w.session || "-"}  ${age(w.started)}`);
+    }
   }
   return lines.join("\n");
 }
