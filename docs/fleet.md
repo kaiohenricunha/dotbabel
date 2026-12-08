@@ -620,7 +620,9 @@ Task dependencies order the queue before arrival time. Unrelated sessions keep
 their arrival order. A transitive dependency also orders sessions, through each
 task's recorded branch. A session with no matching task uses arrival order.
 The current holder keeps its token. When it releases or exits, only the queue
-head can take the free token. A head that does not retry loses its reservation
+head can take the free token. The one exception is a `local-attest` that
+comes back from a [lane wait](#merge-token): it passes a reservation, and a
+refusal puts it ahead of the queue, also ahead of an earlier refused one. A head that does not retry loses its reservation
 after ten minutes. It rejoins at the end on its next retry. Dead owners leave
 the queue, and `token leave` removes a session without releasing another
 session's token. Nothing waits inside a hook.
