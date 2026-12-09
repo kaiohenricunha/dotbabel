@@ -478,6 +478,24 @@ describe("checkMergeGate — attestation evidence ladder messages", () => {
     expect(reason.detail).toBe(`fetch ${"f".repeat(8)} and re-run`);
   });
 
+  it("reports ATTESTATION_BASE_UNREADABLE with the whole branch ref when the base branch tip is missing", () => {
+    const r = checkMergeGate(attestInput({ attestationBaseUnreadable: "origin/main" }));
+    const reason = r.reasons.find((x) => x.code === "ATTESTATION_BASE_UNREADABLE");
+    expect(reason.message).toBe("the base commit is not in this clone, so the attestation policy could not be read");
+    expect(reason.detail).toBe("fetch origin/main and re-run");
+  });
+
+  it("warns, and keeps the state off, when the base branch tip could not be read in a repo that does not enforce", () => {
+    const r = checkMergeGate({ body: "## Summary\n- x\n\n## Test plan\n- [x] y\n", attestationTipUnreadable: "origin/main" });
+    expect(r.ok).toBe(true);
+    expect(r.attestation.state).toBe("off");
+    const w = r.warnings.find((x) => x.code === "ATTESTATION_TIP_UNREADABLE");
+    expect(w.message).toBe(
+      "the base branch tip is not in this clone, so an attestation policy added to the base since this pull request's base commit could not be read",
+    );
+    expect(w.detail).toBe("fetch origin/main and re-run");
+  });
+
   it("reports ATTESTATION_INVALID, with its own detail, when the comment list is unreadable", () => {
     const r = checkMergeGate(attestInput({ attestationComments: null }));
     const reason = r.reasons.find((x) => x.code === "ATTESTATION_INVALID");
