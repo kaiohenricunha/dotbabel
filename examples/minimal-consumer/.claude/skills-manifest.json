@@ -5,350 +5,350 @@
     {
       "name": "agents-search",
       "path": ".claude/skills/agents-search/SKILL.md",
-      "checksum": "sha256:012cab7fb511a6fefc62f0211fd7406b18b2975a5c6788d4e6cb6f01f28e5c43",
+      "checksum": "sha256:258a9bb99b984d0764b6568c83272cc53f65afe1aa854d223435bf5ca4e2f8d4",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "audit-and-fix",
       "path": ".claude/skills/audit-and-fix/SKILL.md",
-      "checksum": "sha256:a0b2cc3b59b9e5a147501cdf75ec27627fc890fe9f755053d80c146361f61a85",
+      "checksum": "sha256:e5cfa347642ccdd2b3d5bab439c3bd02f9bb4b7d8b6f6daf67fc148fb74c2af5",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "aws-specialist",
       "path": ".claude/skills/aws-specialist/SKILL.md",
-      "checksum": "sha256:775aa1874d7a062566f5f69b79092003a48c680b230e641f52e2c5203cfa29b9",
+      "checksum": "sha256:a3c4b222534c3d628815dd27734bf688680a78f9566537db952668cbd956d86e",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "azure-specialist",
       "path": ".claude/skills/azure-specialist/SKILL.md",
-      "checksum": "sha256:ee54ed478ee38d89419a1993b324569c93523860836f1d386d42a10d0d88ceb2",
+      "checksum": "sha256:64be809c8e9d969460c7af1b7d7d3ea26e57dd93d95c16311682c30ae3216dc2",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "changelog",
       "path": ".claude/commands/changelog.md",
-      "checksum": "sha256:dd191f29e40908401c2d30865e02eccf41f30047c7910cd82e6baf70fb4c2977",
+      "checksum": "sha256:557c695e5920ee69d8971d87e97e8b876a9a33eaaf1b00e92ed81d62c53332e6",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "code-simplifier",
       "path": ".claude/skills/code-simplifier/SKILL.md",
-      "checksum": "sha256:45bae83241b6b31176d89241790fb57b76ca98fdf0be9bf3d5fb8dd7f3e207f4",
+      "checksum": "sha256:6ec5aaf0ff6e6a089d8a04a7592e67b92f9c841688e0b052287ea269fc494b8d",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "create-assessment",
       "path": ".claude/skills/create-assessment/SKILL.md",
-      "checksum": "sha256:c57a09cc805995b353637b286ad1a7e7cc9a086c162ef2c6ba9aca5bdb34d327",
+      "checksum": "sha256:8b20120fd0a89a852c2eaaf2169e19d51e2f3ce99f0c446d4c36bc1231bd6207",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "create-audit",
       "path": ".claude/skills/create-audit/SKILL.md",
-      "checksum": "sha256:acfdae102bf850b45cb84c91add12ddaaa98cee02ba06026b438962ccf425722",
+      "checksum": "sha256:f4276f46536bc98b79e06d8edb65303c3d7018da2810081725b1a7e491b2c7ba",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "create-experiment",
       "path": ".claude/skills/create-experiment/SKILL.md",
-      "checksum": "sha256:4a14f4edd792dda6dc32498f52675d4bf8b15928b795a8d6ae4550d33d6d147e",
+      "checksum": "sha256:e577fa3e7f65d92520f7c9e4f8409183f611947c5947a7a7bc7eef1fe1e000e0",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "create-inspection",
       "path": ".claude/skills/create-inspection/SKILL.md",
-      "checksum": "sha256:be861ade5d349b0c663bcb0ec13dec80e8083000abc2284eb6a71151c66fb7aa",
+      "checksum": "sha256:0395211c3354de8b48696ef0fe391629bcf648de409352b8d540032842ddb574",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "crossplane-specialist",
       "path": ".claude/skills/crossplane-specialist/SKILL.md",
-      "checksum": "sha256:8dcac3a62324daf5187aa69a648fc67cbbd2112d3480622d08000795d0e2c5db",
+      "checksum": "sha256:10ab0706c55de66933e0d9588a69d951658b180e34758f5daa3a81ca5f3d16d3",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "deliver",
       "path": ".claude/skills/deliver/SKILL.md",
-      "checksum": "sha256:7560dbd16b627917bd8ced7563b341029c7caa45321fb474bc206c3a631c95d3",
+      "checksum": "sha256:2cd77b255a7af89a1a42e7f6ea5d27ceed3e196ecce193adcf00f6ec29c212ef",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "dependabot-sweep",
       "path": ".claude/commands/dependabot-sweep.md",
-      "checksum": "sha256:b17df35e9983463ba0415048f349ad607e7f16d3daf544fa50be1989790b70b7",
+      "checksum": "sha256:c1797b8a588688df4a37b9b900f4a39f236f12f0a16d598ee26538a362c4a66e",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "deploy-status",
       "path": ".claude/skills/deploy-status/SKILL.md",
-      "checksum": "sha256:50bf7b8bc2e738864183edb6c9f694e03eab06f73742b9135aae06f526ccb794",
+      "checksum": "sha256:dca58eec3b8a2246370fad813c974647d81160d409bc2fba947eea32f500aaf6",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "detect-flaky",
       "path": ".claude/skills/detect-flaky/SKILL.md",
-      "checksum": "sha256:ac0da6c7bc3528250abf069a7e2d2854a087ee6cfdefeeb82b8ac0e2f3ffae63",
+      "checksum": "sha256:b0121340b5ec83935d076b3c5ed4c09eae30ad65074ee570e6d1c3be68693dc0",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "fix-with-evidence",
       "path": ".claude/skills/fix-with-evidence/SKILL.md",
-      "checksum": "sha256:edbc5b0515fff9de2c1295e3c2d4d0bfff2a47edfdbb8d0a13800d5da5c0c907",
+      "checksum": "sha256:f17bad09f97a8a9e2e615e19fc8aac335390ab62ed6e70c3d337d04e73ea1163",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "flyctl",
       "path": ".claude/skills/flyctl/SKILL.md",
-      "checksum": "sha256:31287b3861ac0d403e65fd6fdffc5f14681a54f3a81dee0ec6a020c3324ac652",
+      "checksum": "sha256:6dad89fbe0f8d70c57f225fb681da346b7b25733cd9de19da1469162f6ceae8c",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "gcp-specialist",
       "path": ".claude/skills/gcp-specialist/SKILL.md",
-      "checksum": "sha256:c49273d667afe0029614f7b8acdf1cc20d8597de99c9c70db5c1112a9ebd3c5f",
+      "checksum": "sha256:ae5e2e5946305184dfa034c7223364c5d68f782b50b359288cc7a83311feadc6",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "git",
       "path": ".claude/skills/git/SKILL.md",
-      "checksum": "sha256:d89bcb77464ca140a610f0dbc94910abf2819c7d37ac32acd24fb6351a9db228",
+      "checksum": "sha256:8b68ed85b0d0f7a33021acf8422cdae93829272c9c63dcc2673d147092a1e535",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "ground-first",
       "path": ".claude/skills/ground-first/SKILL.md",
-      "checksum": "sha256:5fe06d2d39621626c5186002cb9773347c0b5f051d4406741df4c9cd10efd08b",
+      "checksum": "sha256:6595e3db522570475cd0f8463ac2df652cce30fd5171081fc26f253e7f027425",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "handoff",
       "path": ".claude/skills/handoff/SKILL.md",
-      "checksum": "sha256:5707b1a58bac504ea2aae0407eb5e6e305204034e093360174c13f7bdf393fcb",
+      "checksum": "sha256:02cfc86a203b44488f4dafd0cba5aeb3e8ce7a54f1d8ca5665f301c085aeeb15",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "kubernetes-specialist",
       "path": ".claude/skills/kubernetes-specialist/SKILL.md",
-      "checksum": "sha256:f4d4235ed34a67737bf49ee8f2bc3fba8f1b6c645548bae5ff12311ae277e45c",
+      "checksum": "sha256:8ee3b51cd3f23711da459e8838e64cfded8212febdb3da9acf7df4e81b1b113f",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "language-review",
       "path": ".claude/skills/language-review/SKILL.md",
-      "checksum": "sha256:13f4dafc02b3929e33b142682fed5593e5d6fd15c313e7c2ed6c80aaeb9ee122",
+      "checksum": "sha256:a59f08776df0f6e8b562aec51d1aef9fa02f5fa6a14e7db9a10cf34b5f9abded",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "local-attest",
       "path": ".claude/skills/local-attest/SKILL.md",
-      "checksum": "sha256:29cfcc37086ce428a712aaa64de12c4629582166b6d9955257e3fe55a31d3c15",
+      "checksum": "sha256:129339040eeef82563bfd4ed4e22ab21b1dc777cfeaadd9eeedbaeb8ffec348c",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "markdown",
       "path": ".claude/commands/markdown.md",
-      "checksum": "sha256:35d36267e62bd9d7300486050264d9464cb2474405f2069e54226500b3119483",
+      "checksum": "sha256:db00460863c390358d96c29a3a436e86174870ac1b5c3d6d63382298cc7f366c",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "merge-pr",
       "path": ".claude/commands/merge-pr.md",
-      "checksum": "sha256:1efab0dfdc60282562e184aa7a2b825b6b558f9371f79801bca028d8bb75115a",
+      "checksum": "sha256:ec89275144ad869a0d4753581f29bc89901cd0afbd35f794a74dea9fee6f3c21",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "peer",
       "path": ".claude/skills/peer/SKILL.md",
-      "checksum": "sha256:157f9088c427287228ad9f3b0c106afd3e08071bf33ee822aacbf7d25ff4e5b9",
+      "checksum": "sha256:ff9c0a8be38a6f6335dbce651264857e3453847bf584e75b40dd51bf2c9de7fc",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "plan-grader",
       "path": ".claude/skills/plan-grader/SKILL.md",
-      "checksum": "sha256:e82040e18372ad36b82bac809433df7199e450affdad5e9c7962c7db4ecbc6eb",
+      "checksum": "sha256:12bb82f8f90bc8d3b69ffc326289ef2824a54542cb6e6b6908cb4b2cd07a6446",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "post-pr-review",
       "path": ".claude/skills/post-pr-review/SKILL.md",
-      "checksum": "sha256:32b845bca9f1657faabacc3e43d709cd6311570e519666f1724fcaf57011722d",
+      "checksum": "sha256:0178e1024e3fef479f6d452104da65ac264717f5e51a36831c1832f04fb7827a",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "pr-conductor",
       "path": ".claude/skills/pr-conductor/SKILL.md",
-      "checksum": "sha256:ec2884fe607e6f16be24b0e710d3bcc0f8c68784e9918ffa0bfdb4f6c143b7d1",
+      "checksum": "sha256:19f9bcac4962af6d6d352d015a5a213b5bf7781979170dc5ee15629890f24a89",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "pr-tldr",
       "path": ".claude/commands/pr-tldr.md",
-      "checksum": "sha256:c2ae668fa3c40d0ba2b48061a6206cbe185862f96e7a0921dcdd0665e4a666e2",
+      "checksum": "sha256:bc1d940af47e1fada8c23261215aff9d21bc5321889d6279efa919ac265a49d3",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "pre-pr",
       "path": ".claude/commands/pre-pr.md",
-      "checksum": "sha256:39d5c6d8f9389022b276067ed3bcd639da42d722fa30870f0ecbf8a10941687c",
+      "checksum": "sha256:92671d787f44072b71c31d732cc40096999a89190c6676a082b63e4a544c3aa8",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "project-sync",
       "path": ".claude/skills/project-sync/SKILL.md",
-      "checksum": "sha256:f1086186f9e46ef7932b5dc091f8b5dd210f083c4ed4b865ccd4ec88a5d110f6",
+      "checksum": "sha256:300b1e098567aa5a20c73d7a3c582dfd0f40b61aa3c149ef86cf23c8eaa223ae",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "pulumi-specialist",
       "path": ".claude/skills/pulumi-specialist/SKILL.md",
-      "checksum": "sha256:327c3513449fa964848d0192dc9b1262a10b05592d19f2f0999520a3e31bde38",
+      "checksum": "sha256:f0ac6da3899dfd4202f22db258dcec1bf20d3bf629c604b117f575121191dbd2",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "quality-review",
       "path": ".claude/skills/quality-review/SKILL.md",
-      "checksum": "sha256:533de0f625c1cb9e220d1d5a5407be576c0fd2fe36b018df6aa36306d7c259b5",
+      "checksum": "sha256:7fb5810d8beee22f2768f750082eae8985d6bfc12739059b9a6611705f44fe97",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "release-conductor",
       "path": ".claude/skills/release-conductor/SKILL.md",
-      "checksum": "sha256:9bac4840c97c6e7dddbbc1f73f795bc3660f8ad99c811f132269244e8f3c1ff4",
+      "checksum": "sha256:ff1f1d369ffaabe509df7bec637a6b684a3ba051e96ab9e7dff0f7ce1cfdd423",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "reproduce-bug",
       "path": ".claude/skills/reproduce-bug/SKILL.md",
-      "checksum": "sha256:a421fc48d283d9b4fcec19a4d5cdba9b418975dcccfbe4742acf2b2e8533c933",
+      "checksum": "sha256:f2efaaec2b1fa90619fbf699c1ce814fb12a4d1cac2355d24e0204ffb18dcd64",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "review-pr",
       "path": ".claude/skills/review-pr/SKILL.md",
-      "checksum": "sha256:00641b11ecc1c1acfe7cbaea6109e9eccbf8e7d8c23cfe1c7c51594fe0d44b82",
+      "checksum": "sha256:3741af7097471d3d3aab66d88df4e57d5ed00950be345d144438c82f18415a30",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "review-prs",
       "path": ".claude/skills/review-prs/SKILL.md",
-      "checksum": "sha256:9bdb75af296c45af0ea7ea90abe1d5c8cab005030d6946652024c12fb3e111f9",
+      "checksum": "sha256:b4db7cbdf1d68d40e5f8c5d352838cb16d733670e90db26911a94b5ac5cd3e80",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "rollback-prod",
       "path": ".claude/skills/rollback-prod/SKILL.md",
-      "checksum": "sha256:40c25d7419afb12bdbe57bf7ab3f7683c3b17d7a20e19256c7127ec82cccf8d5",
+      "checksum": "sha256:af1a325a9ec23c661385f703329d640dcdf1985f8df3e035e15c438d4f538223",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "security-audit",
       "path": ".claude/skills/security-audit/SKILL.md",
-      "checksum": "sha256:80267261dafff47d18bf4db2eee414e0db4877195ada93a7b13a44a1a1d9f134",
+      "checksum": "sha256:2af42824296e2e818d52f43ae88b062d7103ca545798cbc7b23d645753cd3a00",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "security-review",
       "path": ".claude/skills/security-review/SKILL.md",
-      "checksum": "sha256:970dc32014036f5cf5307ce30199e6db6ee1b5923913b684d471cc21ba15172d",
+      "checksum": "sha256:2104531ac6b0d38e2d578e336ab40499342938a351b752cfaf74cebae7892c19",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "smoke-test",
       "path": ".claude/skills/smoke-test/SKILL.md",
-      "checksum": "sha256:366d19f9bc1a29209c0b5437b81599d163e939b83501a2e1636f7993a5093f1c",
+      "checksum": "sha256:52ea167b5d8f739dc6721bd9bf17b243831dc7434069ea7e0f2b86e5055de737",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "spec",
       "path": ".claude/skills/spec/SKILL.md",
-      "checksum": "sha256:31a82c66c7ab481e51a3eedcd4dc0cc9d8843d79d77d1b975465294049f4e343",
+      "checksum": "sha256:d972f53051493301db4f6d05cf79a5d73861e6defad780eb4b07b372651d7d87",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "terraform-specialist",
       "path": ".claude/skills/terraform-specialist/SKILL.md",
-      "checksum": "sha256:d5e7b4a7ea99407264d6e99f57bfd6c10dc70f525f548efc4b5ba040fa69e25b",
+      "checksum": "sha256:8e1719bfaab2696f6ed5f70bd3f802dc8287bf686e5febaf6c9eef3ea07d22c5",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "terragrunt-specialist",
       "path": ".claude/skills/terragrunt-specialist/SKILL.md",
-      "checksum": "sha256:95a5972541ed44ee6995cc6024d7ea15833c7ef023f4d81c091e9da754dc3e9f",
+      "checksum": "sha256:7dcd1de1e08fc0e6b31fee031376c50f6756817704fb65a02beb4401dfa0343b",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "tldr",
       "path": ".claude/commands/tldr.md",
-      "checksum": "sha256:a032a04638ba7ef0c686bcb6a8058e6fff3e7ba582b2bb450ceda30aa08a9d7e",
+      "checksum": "sha256:86dd472242f60d25a47554e42f326a95dcc3f23f76e6f443ee077a7d14850220",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "validate-spec",
       "path": ".claude/skills/validate-spec/SKILL.md",
-      "checksum": "sha256:3f26b6f95ae0ddc64c74775d45b5521ab4e8a92cfd90854104629e20b0557608",
+      "checksum": "sha256:1e30c5b1841b596b0ba29a2ba15799329d656f319d29e922769329bb71de4b56",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "veracity-audit",
       "path": ".claude/skills/veracity-audit/SKILL.md",
-      "checksum": "sha256:240f0c21f8b068acd30cfc219fff8e0ed7007000e93485d6b62faecd22c90f7c",
+      "checksum": "sha256:4a146ca273cef44a6777f76e8f4d26c3e94a56527e5f8e5d84f4680982f19d47",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     },
     {
       "name": "yolo",
       "path": ".claude/skills/yolo/SKILL.md",
-      "checksum": "sha256:d2b53f8437906c8399e97636500a0e1840e7cd9b5168c62bcb126041caa2a5ce",
+      "checksum": "sha256:39b2e81362270449593afcedbad5d2f243abd530d281d4a1f126a579aa0f19a1",
       "dependencies": [],
       "lastValidated": "2026-12-09"
     }

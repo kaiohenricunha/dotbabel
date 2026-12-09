@@ -20,6 +20,19 @@ preserved verbatim because they describe state at the time of release.
   show plainly. The gate now also sees a deletion inside a quoted wrapper such as `bash -c`,
   which it approved before. Skill `yolo` 1.6.0.
 
+## [4.6.0](https://github.com/kaiohenricunha/dotbabel/compare/v4.5.0...v4.6.0) (2026-12-09)
+
+
+### Added
+
+* **yolo:** let a live grant delete feature branches ([#584](https://github.com/kaiohenricunha/dotbabel/issues/584)) ([41eeb9d](https://github.com/kaiohenricunha/dotbabel/commit/41eeb9d43246ccc2797070bb98dccb7ceea5ea70))
+
+
+### Fixed
+
+* **pr-stack:** read the attestation policy at the base branch tip too ([#595](https://github.com/kaiohenricunha/dotbabel/issues/595)) ([ef96e3b](https://github.com/kaiohenricunha/dotbabel/commit/ef96e3b0b29dc7473aa4564633835f0e66a472e6))
+* **yolo:** keep the grant until /yolo off or its expiry, and show when it ends ([#593](https://github.com/kaiohenricunha/dotbabel/issues/593)) ([cac86aa](https://github.com/kaiohenricunha/dotbabel/commit/cac86aa2b9ce3ba251f36c597e09eaebf0d6c09c))
+
 ## [4.5.0](https://github.com/kaiohenricunha/dotbabel/compare/v4.4.0...v4.5.0) (2026-12-08)
 
 

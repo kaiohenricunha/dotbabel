@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:b1d17b89028705a57d64fddbcd25416317d2b6091112dd1465c0e080fa903f6e source=skills/git/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:f180846aad425ec7d4234fa80f51166363cf2b8fe06e5112de6f2d0e8fba5d98 source=skills/git/SKILL.md — do not edit directly
 argument-hint: "[subcommand]"
 description: |
   Project-aware git workflow: conventional commits, PR creation, safe pushes, PR merges, and branch naming suggestions. Triggers on: "conventional commit", "create PR", "push changes".

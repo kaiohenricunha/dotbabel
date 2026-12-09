@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:a0ed83d76a54be1710d4c6d655c9ca24d3c21d84874c77f03bcd12a3fcb407cb source=skills/review-pr/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:bfe0d8e900e2398fac90fd674bb5442841bb8ce295875679241fbe93bb28e3fc source=skills/review-pr/SKILL.md — do not edit directly
 argument-hint: "[PR#] [--conductor]"
 description: |
   Review a pull request: fetch comments, validate, apply fixes, resolve conflicts, and close out all threads. Triggers on: "review PR", "review pull request", "check PR".

@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:757d9933623d6260bfa8cc1cc8fcf0e46c88007c889dca1fe26f6a971325b6f1 source=skills/deploy-status/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:88b42c372d15b7fa485ccee5e3ae0c506e4892703dc5132b07f839c32802c88d source=skills/deploy-status/SKILL.md — do not edit directly
 allowed-tools: Read Grep Glob Bash
 argument-hint: "[--dry-run] [--no-fetch]"
 description: |

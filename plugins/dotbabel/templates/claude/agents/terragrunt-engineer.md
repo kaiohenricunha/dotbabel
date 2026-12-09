@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:0548c4c583540e2f8afe37f688c315fd519f7069e74a45d5bab226b7c5a06ee0 source=agents/terragrunt-engineer.md — do not edit directly
+# dotbabel:generated projection=sha256:421a96d062493cd40ee7052e01f6045c64fcc4ea5d25e0ae9da505c7c4f528ce source=agents/terragrunt-engineer.md — do not edit directly
 description: |
   Use when working with Terragrunt configurations, DRY Terraform patterns, or multi-environment root-module hierarchies. Triggers on: "Terragrunt", "terragrunt.hcl", "run-all", "DRY Terraform", "dependency block", "env hierarchy", "root module", "terragrunt hooks", "generate block". Uses sonnet — Terragrunt DRY patterns are well-specified; sonnet handles the reasoning without over-provisioning cost.
 model: sonnet

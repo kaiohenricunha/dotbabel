@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:08750baee393e7ebd71308b0687c7d7ca3d7ef1e1e9ccd1c16b6850fa66bf470 source=skills/create-assessment/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:5c3bd01df0c398185c0a0e6fed7aa715760a83f2719263e74c043724586ae47b source=skills/create-assessment/SKILL.md — do not edit directly
 allowed-tools: Read Grep Glob Bash Write
 argument-hint: "[target]"
 description: |

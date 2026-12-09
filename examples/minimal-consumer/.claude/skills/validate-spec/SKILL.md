@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:c84d9b0c4f2c8923ad10108d0342467bfefe07c2893e9c23de29fd4ab48ad4b1 source=skills/validate-spec/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:32b0df628a3236fe17004f54daee5525f5911372daec14ef1bcc3ef92b9b1598 source=skills/validate-spec/SKILL.md — do not edit directly
 allowed-tools: Read Grep Glob Bash
 argument-hint: "[spec-id] [--no-run]"
 description: |

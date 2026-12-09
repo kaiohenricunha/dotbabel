@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:2b0aa6e232496ecbe89648505b27a93ca6143652691d0cc63f1a96ac7c76e96e source=skills/terraform-specialist/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:02a09554fe8207321304a1c3191ee3de5ce27ad1d905572d6705ff90b226a385 source=skills/terraform-specialist/SKILL.md — do not edit directly
 allowed-tools: Read Grep Glob Bash
 argument-hint: <module path, workspace, or problem description>
 description: |

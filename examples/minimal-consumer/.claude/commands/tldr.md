@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:9c53cf6608c095ccb914348025a7adeef01b6aded74d24459c62d6f6babc5cde source=commands/tldr.md — do not edit directly
+# dotbabel:generated projection=sha256:84b25a6e56ee8593e3e9eefc9036b8a8043cf820a4b8eaf1417bb7211f8352ff source=commands/tldr.md — do not edit directly
 argument-hint: "[PR number | branch | path | URL | topic] (default: current branch vs origin/main)"
 description: |
   Explain anything in 2-3 plain-language lines: a PR, a file, a directory, a URL, or a concept.

@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:7266d96fbc1b31b18388532bcfefcc238aecdd5eb90720a9bdd9a35c0f88e9a2 source=agents/frontend-developer.md — do not edit directly
+# dotbabel:generated projection=sha256:569388c3867d50ab2006f6c9590d82c77bd979c073b56eb146aed1e8fb6b220a source=agents/frontend-developer.md — do not edit directly
 description: |
   Use when building or modifying client-side code: UI components, pages, forms, state management, or client-side data fetching. Triggers on: "build UI", "React component", "frontend", "CSS", "accessibility", "form validation", "client-side", "Next.js page", "Tailwind". Uses sonnet — everyday frontend implementation benefits from balanced capability and response speed.
 model: sonnet

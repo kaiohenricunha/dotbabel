@@ -1,5 +1,5 @@
 # Generated runtime configuration.
-# dotbabel:generated projection=sha256:a38503c001abe1cedafb7ba99ac5cd639f99924351eafa1cbac4fe0b048362fd source=plugins/dotbabel/src/model-intelligence/workflows/ai-review.source.yml — do not edit directly
+# dotbabel:generated projection=sha256:3eaebc45e6717fbf7af9fe198a45a83f8ec883abc7e924472b61a2efe59aff9f source=plugins/dotbabel/src/model-intelligence/workflows/ai-review.source.yml — do not edit directly
 # Always-on AI PR review via Claude-headless.
 #
 # Phase 5 of the SDD & Harness Hardening plan chose this path over Vercel Agent

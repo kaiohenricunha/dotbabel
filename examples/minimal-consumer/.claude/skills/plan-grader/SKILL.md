@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:d835e77cd27b8fa6099e1af8d4c5f7d77b5fdfc5430bacfe9fdf1731332bbbf4 source=skills/plan-grader/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:ca5630c943999f4c8cdd9c0b1bfb6a87a85db587ceb1a1433279b93d95892808 source=skills/plan-grader/SKILL.md — do not edit directly
 allowed-tools: Read Grep Glob Bash
 argument-hint: '[--json] [--blind] <plan-path | file:<path> | text:"plan" | "plan" | latest <agent> plan>'
 description: |

@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:9393c6b9b74a256d36fa630a1fa04ec34f93b2af81bafd6cce925ce018f30dd8 source=agents/aws-engineer.md — do not edit directly
+# dotbabel:generated projection=sha256:ad6a21b4c3ed27abac2efa52207a0d7de629fb279b1c729776615bc3c099c758 source=agents/aws-engineer.md — do not edit directly
 description: |
   Use when designing, debugging, or reviewing AWS workloads and service integrations. Triggers on: "AWS", "EC2", "ECS", "EKS", "Lambda", "S3", "IAM role", "VPC", "RDS", "DynamoDB", "CloudFront", "ALB", "Route53", "CloudFormation", "CDK", "API Gateway", "EventBridge", "SQS", "SNS". Uses opus — AWS architecture spans IAM trust, multi-service interactions, and compliance tradeoffs that benefit from deep analysis.
 model: opus

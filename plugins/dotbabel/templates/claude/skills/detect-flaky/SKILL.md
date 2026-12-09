@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:085f8755e812521a94496abb3d2fdd420a79cb3c6751f76e7810ce52595442fb source=skills/detect-flaky/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:eca6277ee7dea1fb1083eb715f28472db6cadca91c2c0e0dd7d560126281dc48 source=skills/detect-flaky/SKILL.md — do not edit directly
 argument-hint: "[test-command]"
 description: |
   Detect, diagnose, and fix flaky tests in Python, Go, or JavaScript/TypeScript codebases by repeated execution + root-cause analysis. Triggers on: "detect flaky tests", "find flaky tests", "diagnose flaky tests".

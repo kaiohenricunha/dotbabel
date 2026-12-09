@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:3f1bcc7a1629a6b67eecf71b58870e3279dc278657b565fb4b58c815f73d3924 source=skills/azure-specialist/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:9da957b4d1bd41f083d827bbeaee8f7c1968469cc844a794db365a5024058f83 source=skills/azure-specialist/SKILL.md — do not edit directly
 allowed-tools: Read Grep Glob Bash
 argument-hint: <subscription context, service, or problem description>
 description: |

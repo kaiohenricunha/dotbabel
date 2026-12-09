@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:459fe4cce9172e3def9fb3e010525231ca8048faa044dd0046883ad9703c5ae8 source=skills/security-audit/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:9aee2b5cafaefce87613c96d9f705f3aead0c19bcb7782ef3ffad80a244c4c50 source=skills/security-audit/SKILL.md — do not edit directly
 argument-hint: "[scope path | subsystem | <base>..<head>] [--profile quick|standard|deep]"
 description: |
   Whole-repository security audit with independent verification of every finding, vendored from cloudflare/security-audit-skill. Guidance by default; runs the full six-phase audit (parallel hunters, verifiers that did not hunt, coverage ledger, schema-validated findings.json) only on an explicit audit or pen-test request. Triggers on: "security audit", "audit this codebase", "pen test the code", "full security review", "end-to-end security review", "security audit report".

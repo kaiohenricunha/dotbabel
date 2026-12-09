@@ -1,6 +1,6 @@
 # Architecture
 
-_Last updated: v4.5.0_
+_Last updated: v4.6.0_
 
 ## Layers
 

@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:cfab9fb8b1b54f559cf2e912f7746aa6d7e0b1db22253f0964fd15773fa36166 source=skills/kubernetes-specialist/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:3e2eea30b7b393eefbf5f0aa3f39d433e596a6dcebd6a65bf069e1fce09e6f2b source=skills/kubernetes-specialist/SKILL.md — do not edit directly
 allowed-tools: Read Grep Glob Bash
 argument-hint: <cluster context, namespace, or problem description>
 description: |

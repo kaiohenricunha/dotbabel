@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:4e4927033afd6e9a479a8858e76abbbb703a8ad135785b3ccc12c6120fbcc2c2 source=agents/iac-engineer.md — do not edit directly
+# dotbabel:generated projection=sha256:1341aeed032c3d05e403ee5772fdb7d4b9411147070eb892aa77e29d0a83c38d source=agents/iac-engineer.md — do not edit directly
 description: |
   Use when writing, reviewing, or refactoring infrastructure-as-code modules, managing state, or handling drift detection. Triggers on: "Terraform", "Pulumi", "OpenTofu", "infrastructure as code", "IaC module", "state file", "drift detection", "resource graph", "provider", "workspace", "remote state". Uses sonnet — IaC authoring is structured and pattern-driven; sonnet covers the depth needed without excess cost.
 model: sonnet
