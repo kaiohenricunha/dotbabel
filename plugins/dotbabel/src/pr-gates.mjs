@@ -618,12 +618,15 @@ function evaluateAttestation(input) {
   // REL-21: an unreadable base commit is not "the trunk declares no policy".
   // The gather probes for it and says so, because conflating the two is what
   // turns a missing fetch into a silently disabled gate.
+  // The value is a base SHA, or `origin/<branch>` when the base branch tip
+  // is missing; only a SHA is shortened.
   if (typeof input.attestationBaseUnreadable === "string") {
+    const missing = input.attestationBaseUnreadable;
     return [
       {
         code: "ATTESTATION_BASE_UNREADABLE",
         message: "the base commit is not in this clone, so the attestation policy could not be read",
-        detail: `fetch ${input.attestationBaseUnreadable.slice(0, 8)} and re-run`,
+        detail: `fetch ${/^[0-9a-f]{40}$/i.test(missing) ? missing.slice(0, 8) : missing} and re-run`,
       },
     ];
   }

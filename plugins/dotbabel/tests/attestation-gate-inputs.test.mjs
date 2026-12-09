@@ -6,6 +6,7 @@ import { hashGovernanceFiles } from "../src/attestation.mjs";
 const HEAD = "a".repeat(40);
 const BASE = "b".repeat(40);
 const MB = "c".repeat(40);
+const TIP = "d".repeat(40);
 
 const POLICY = {
   attestation: {
@@ -21,12 +22,26 @@ const POLICY = {
  * a test can assert that nothing reached a shell and that reads came from the
  * base ref rather than the head.
  */
-function makeDeps({ policy = POLICY, files = {}, catFile = 0, mergeBase = MB, touched = "", diffStatus = 0 } = {}) {
+function makeDeps({
+  policy = POLICY,
+  files = {},
+  catFile = 0,
+  mergeBase = MB,
+  touched = "",
+  diffStatus = 0,
+  tip = TIP,
+  tipPolicy = undefined,
+} = {}) {
   const calls = [];
   const run = (argv) => {
     calls.push(argv);
     const [, sub] = argv;
     if (sub === "cat-file") return { status: catFile, stdout: "", stderr: "" };
+    if (sub === "rev-parse") {
+      return tip === null
+        ? { status: 1, stdout: "", stderr: "" }
+        : { status: 0, stdout: `${tip}\n`, stderr: "" };
+    }
     if (sub === "diff") return { status: diffStatus, stdout: touched, stderr: "" };
     if (sub === "merge-base") {
       return mergeBase === null
@@ -34,11 +49,14 @@ function makeDeps({ policy = POLICY, files = {}, catFile = 0, mergeBase = MB, to
         : { status: 0, stdout: `${mergeBase}\n`, stderr: "" };
     }
     if (sub === "show") {
-      const [, path] = String(argv[2]).split(":");
+      const [rev, path] = String(argv[2]).split(":");
+      // The base-branch tip answers with tipPolicy when a test sets one; any
+      // other revision answers with the PR base's policy.
+      const p = rev === tip && tipPolicy !== undefined ? tipPolicy : policy;
       if (path === ".dotbabel.json") {
-        return policy === null
+        return p === null
           ? { status: 128, stdout: "", stderr: "" }
-          : { status: 0, stdout: typeof policy === "string" ? policy : JSON.stringify(policy), stderr: "" };
+          : { status: 0, stdout: typeof p === "string" ? p : JSON.stringify(p), stderr: "" };
       }
       return path in files
         ? { status: 0, stdout: files[path], stderr: "" }
@@ -50,6 +68,70 @@ function makeDeps({ policy = POLICY, files = {}, catFile = 0, mergeBase = MB, to
 }
 
 const view = (over = {}) => ({ headRefOid: HEAD, baseRefOid: BASE, ...over });
+
+describe("attestationGateInputs: the base branch tip", () => {
+  // A pull request's baseRefOid is the base commit GitHub recorded at its last
+  // sync, not the current tip of the base branch. A pull request opened before
+  // the trunk turned enforcement on kept a baseRefOid with no policy, and the
+  // gate read "off" for it while the trunk enforced (moneyballer #330).
+  const tipView = (over = {}) => view({ baseRefName: "main", ...over });
+
+  it("enforces when the base branch tip enforces and the PR's old base does not", () => {
+    const { deps, calls } = makeDeps({ policy: {}, tipPolicy: POLICY });
+    const out = attestationGateInputs(deps, tipView(), []);
+    expect(out.attestationEnforced).toBe(true);
+    expect(out.requiredLegs).toEqual(["test", "quality"]);
+    expect(calls).toContainEqual(["git", "rev-parse", "--verify", "--quiet", "refs/remotes/origin/main^{commit}"]);
+    // The policy and the governed bytes come from the tip it enforces at.
+    const shows = calls.filter((c) => c[1] === "show").map((c) => c[2]);
+    expect(shows.every((spec) => spec.startsWith(`${TIP}:`) || spec === `${BASE}:.dotbabel.json`)).toBe(true);
+    expect(shows).toContain(`${TIP}:.local-attest.config.mjs`);
+  });
+
+  it("still enforces when the PR's base enforces and the tip turned it off", () => {
+    const { deps } = makeDeps({ policy: POLICY, tipPolicy: {} });
+    const out = attestationGateInputs(deps, tipView(), []);
+    expect(out.attestationEnforced).toBe(true);
+    expect(out.requiredLegs).toEqual(["test", "quality"]);
+  });
+
+  it("returns {} when neither the base nor the tip enforces", () => {
+    const { deps } = makeDeps({ policy: {}, tipPolicy: { attestation: { enforce: false } } });
+    expect(attestationGateInputs(deps, tipView(), [])).toEqual({});
+  });
+
+  it("hashes the governed files at the tip, so a trunk config change since the base is visible", () => {
+    const files = { ".local-attest.config.mjs": "old", ".dotbabel.json": JSON.stringify(POLICY) };
+    const atBase = attestationGateInputs(makeDeps({ files, tip: BASE }).deps, tipView(), []);
+    const { deps } = makeDeps({ files, tipPolicy: { ...POLICY, extra: 1 } });
+    const atTip = attestationGateInputs(deps, tipView(), []);
+    expect(atTip.expectedConfigHash).not.toBe(atBase.expectedConfigHash);
+  });
+
+  it("blocks when the base branch tip is not in this clone", () => {
+    const { deps, calls } = makeDeps({ policy: {}, tip: null });
+    const out = attestationGateInputs(deps, tipView(), []);
+    expect(out.attestationEnforced).toBe(true);
+    expect(out.attestationBaseUnreadable).toBe("origin/main");
+    expect(calls.some((c) => c[1] === "show")).toBe(false);
+  });
+
+  it("blocks on a base branch name that is not a plain ref name", () => {
+    for (const name of ["-x", "a..b", "a b", "main^", "", "a:b", "refs//x"]) {
+      const { deps, calls } = makeDeps({ policy: {} });
+      const out = attestationGateInputs(deps, tipView({ baseRefName: name }), []);
+      expect(out.attestationEnforced).toBe(true);
+      expect(typeof out.attestationBaseUnreadable).toBe("string");
+      expect(calls.some((c) => c[1] === "rev-parse")).toBe(false);
+    }
+  });
+
+  it("keeps the old reading when the view carries no base branch name", () => {
+    const { deps, calls } = makeDeps({ policy: {}, tipPolicy: POLICY });
+    expect(attestationGateInputs(deps, view(), [])).toEqual({});
+    expect(calls.some((c) => c[1] === "rev-parse")).toBe(false);
+  });
+});
 
 describe("attestationGateInputs", () => {
   it("returns the enforced input set when the base ref opts in", () => {

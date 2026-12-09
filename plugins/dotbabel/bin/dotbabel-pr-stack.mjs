@@ -430,7 +430,7 @@ function paginatedPrFiles(prNumber, declaredCount) {
 function gatherMergeGate(prNumber) {
   const root = repoRoot();
   const view = ghJson(
-    `gh pr view ${prNumber} --json body,mergeable,mergeStateStatus,files,changedFiles,headRefOid,baseRefOid`,
+    `gh pr view ${prNumber} --json body,mergeable,mergeStateStatus,files,changedFiles,headRefOid,baseRefOid,baseRefName`,
   );
   // `view.files` is a single unpaginated page that caps at 100 entries, the
   // same trap local-attest-runner.mjs documents and avoids. Criteria scope is

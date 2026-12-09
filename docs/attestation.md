@@ -81,8 +81,15 @@ the explicit verification path once. Every pull request after it uses the eviden
 
 ## What the merge gate checks
 
-The policy is read from the base ref with `git show`, never from the pull request,
-so a pull request cannot relax its own enforcement.
+The policy is read from the base with `git show`, never from the pull request,
+so a pull request cannot relax its own enforcement. The gate reads two base
+commits: the pull request's `baseRefOid`, and the current tip of
+`origin/<base branch>`. GitHub keeps an old `baseRefOid` for an old pull
+request, so a pull request opened before the trunk turned enforcement on would
+otherwise read "off". The stricter reading wins: enforcement is on when either
+commit enables it, and the tip's policy applies when the tip enforces, because
+the merge lands on the tip. Run `git fetch origin` first: a missing
+`origin/<base branch>` blocks with `ATTESTATION_BASE_UNREADABLE`.
 
 | Key                    | Default                                          | Meaning                                                                                           |
 | ---------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------- |
@@ -112,7 +119,7 @@ so a pull request cannot relax its own enforcement.
 | `ATTESTATION_BASE_MOVED`      | The diff it graded is not the diff being merged. Rebase, then attest again.                            |
 | `ATTESTATION_INCOMPLETE`      | A required leg is missing or neither passed nor was skipped, or every required leg was skipped.        |
 | `ATTESTATION_FAILED`          | The attestation verdict is not `pass`.                                                                 |
-| `ATTESTATION_BASE_UNREADABLE` | The base commit is not in this clone. Fetch it and re-run.                                             |
+| `ATTESTATION_BASE_UNREADABLE` | The base commit, or `origin/<base branch>`, is not in this clone. Fetch it and re-run.                 |
 
 ### Skipped required legs
 

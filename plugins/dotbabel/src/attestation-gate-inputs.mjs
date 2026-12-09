@@ -61,6 +61,55 @@ function showAtRev(deps, rev, path) {
 }
 
 /**
+ * A branch name that is safe to put in a ref path: no leading dash, no `..`,
+ * no `//`, no whitespace, and none of the characters git gives a meaning to in
+ * a revision (`~^:?*[\\` and `@{`).
+ */
+const BRANCH_RE = /^(?!-)(?!.*\.\.)(?!.*\/\/)(?!.*@\{)[A-Za-z0-9._\/-]+(?<![./])$/;
+
+/**
+ * The commit at the remote-tracking tip of the base branch, `origin/<name>`.
+ *
+ * A pull request's `baseRefOid` is the base commit GitHub recorded at its last
+ * sync, so an old pull request keeps an old one. The tip is what the merge
+ * lands on, and it carries the trunk's current policy.
+ *
+ * @param {GateDeps} deps
+ * @param {string} name
+ * @returns {string|null} The tip SHA, or null when the ref is not in this clone.
+ */
+function baseTip(deps, name) {
+  const r = deps.run([
+    "git",
+    "rev-parse",
+    "--verify",
+    "--quiet",
+    `refs/remotes/origin/${name}^{commit}`,
+  ]);
+  const sha = r.status === 0 ? r.stdout.trim() : "";
+  return SHA_RE.test(sha) ? sha : null;
+}
+
+/**
+ * The `attestation` object of `.dotbabel.json` at a revision, or null when the
+ * file is absent or does not parse. An unparseable config counts as no policy
+ * rather than a guessed one: it is the trunk's own committed state, so it is a
+ * repository bug to fix on the trunk, not something a pull request can exploit.
+ *
+ * @param {GateDeps} deps
+ * @param {string} rev
+ * @returns {object|null}
+ */
+function policyAtRev(deps, rev) {
+  try {
+    const raw = showAtRev(deps, rev, ".dotbabel.json");
+    return raw === null ? null : (JSON.parse(raw)?.attestation ?? null);
+  } catch {
+    return null;
+  }
+}
+
+/**
  * The whole parsed `.dotbabel.json` at a base commit, or undefined when that
  * commit has none.
  *
@@ -95,12 +144,19 @@ export function baseConfigAtRev(deps, baseSha) {
 /**
  * Build the attestation half of the merge-gate input.
  *
- * Returns `{}` when the base ref has not opted in, leaving `checkMergeGate` on
+ * The policy is read at two commits: the pull request's `baseRefOid`, and,
+ * when the view names the base branch, the current tip of `origin/<branch>`.
+ * The stricter one wins: enforcement is on when either enables it, and then the
+ * tip's policy applies when the tip enforces, because the merge lands on the
+ * tip. A pull request opened before the trunk turned enforcement on therefore
+ * cannot merge on its old, policy-free base.
+ *
+ * Returns `{}` when neither commit has opted in, leaving `checkMergeGate` on
  * exactly its pre-attestation behaviour. That is the bootstrap path, and it is
- * deliberately distinct from an unreadable base, which blocks.
+ * deliberately distinct from an unreadable base or tip, which blocks.
  *
  * @param {GateDeps} deps
- * @param {{headRefOid?: string, baseRefOid?: string}} view `gh pr view` JSON.
+ * @param {{headRefOid?: string, baseRefOid?: string, baseRefName?: string}} view `gh pr view` JSON.
  * @param {object[]|null} comments Already-fetched PR comments, or null when unreadable.
  * @returns {object}
  */
@@ -121,17 +177,34 @@ export function attestationGateInputs(deps, view, comments) {
     };
   }
 
-  let policy = null;
-  try {
-    const raw = showAtRev(deps, baseSha, ".dotbabel.json");
-    policy = raw === null ? null : JSON.parse(raw)?.attestation;
-  } catch {
-    // Unparseable base config: treat as no policy rather than guessing at one.
-    // The base ref is the trunk's own committed state, so this is a repository
-    // bug to fix on the trunk, not something a pull request can exploit.
-    policy = null;
+  // The base branch tip. A view without a base branch name keeps the old,
+  // base-only reading. A name that is not a plain ref name, or a tip that is
+  // not in this clone, blocks: like an unreadable base, it is not "no policy".
+  let tipSha = null;
+  if (view?.baseRefName !== undefined && view?.baseRefName !== null) {
+    const name = String(view.baseRefName);
+    tipSha = BRANCH_RE.test(name) ? baseTip(deps, name) : null;
+    if (tipSha === null) {
+      return {
+        attestationEnforced: true,
+        headRefOid: headSha,
+        attestationBaseUnreadable: `origin/${name}`,
+        attestationComments: comments,
+      };
+    }
   }
-  if (!policy || policy.enforce !== true) return {};
+
+  const basePolicy = policyAtRev(deps, baseSha);
+  const tipPolicy = tipSha === null || tipSha === baseSha ? null : policyAtRev(deps, tipSha);
+  let policy = null;
+  let policySha = baseSha;
+  if (tipPolicy?.enforce === true) {
+    policy = tipPolicy;
+    policySha = tipSha;
+  } else if (basePolicy?.enforce === true) {
+    policy = basePolicy;
+  }
+  if (!policy) return {};
 
   const declared =
     Array.isArray(policy.governance_files) && policy.governance_files.length > 0
@@ -178,7 +251,7 @@ export function attestationGateInputs(deps, view, comments) {
       : ["OWNER"],
     requiredLegs: Array.isArray(policy.required_legs) ? policy.required_legs : [],
     expectedConfigHash: hashGovernanceFiles(
-      governed.map((path) => ({ path, bytes: showAtRev(deps, baseSha, path) })),
+      governed.map((path) => ({ path, bytes: showAtRev(deps, policySha, path) })),
     ),
     expectedMergeBase: mergeBase,
     attestationGovernedTouched: governedTouched,
