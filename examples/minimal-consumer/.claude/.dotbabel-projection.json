@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "toolVersion": "4.5.0",
+  "toolVersion": "4.6.0",
   "entries": {
     "agents/architect-reviewer.md": {
-      "projectionId": "sha256:d66c7eb92bdf9255b3495bad69d7d97054d931cae71066b86f7fa0c08f28f0d8",
+      "projectionId": "sha256:238dc70477c15b44d6a92c4d01fbc1119539ca5bf4d8ba18f8bb08daf7d99a99",
       "sourcePath": "agents/architect-reviewer.md",
       "sourceHash": "sha256:101b88b46541e95465acf34e559ca180a3808ca4ded50015a4ea636163b34168",
-      "inputsHash": "sha256:1683abaef5b66b01f610d22512f755f0988a59d03fd089cc52e7299468cc2eeb",
-      "outputHash": "sha256:487dfe5c95768b353a7f4c333d443d10ad32e55d6c12c008809a8ba0f35d73e5",
+      "inputsHash": "sha256:74709660ca7b8d7be58e7df17aa37760d0427833b80ef4e3b22aba19e074ac12",
+      "outputHash": "sha256:617801e286265560ffd21b59728678d4bc83520b01b827effbad435a819ba969",
       "runtimeId": "claude",
       "artifactKind": "agent",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -15,11 +15,11 @@
       "runtimeContractHash": "sha256:4e094f32a1e4d70c114a47c3cc3c0579ce222a86536a804f3430cc136c80be18"
     },
     "agents/aws-engineer.md": {
-      "projectionId": "sha256:9393c6b9b74a256d36fa630a1fa04ec34f93b2af81bafd6cce925ce018f30dd8",
+      "projectionId": "sha256:ad6a21b4c3ed27abac2efa52207a0d7de629fb279b1c729776615bc3c099c758",
       "sourcePath": "agents/aws-engineer.md",
       "sourceHash": "sha256:19dd28a33a3242e1e0f4e60379ab77a85decd3527ef24e1b007ef9db990338c3",
-      "inputsHash": "sha256:50654ba73ae66aad5b3cb85756beeceec40de23d03becb1f812e21738e507580",
-      "outputHash": "sha256:d56fe0385d56c058439a64776bb27fe730a7dd4ba080761684dd886570acb5f6",
+      "inputsHash": "sha256:66c14e7642f7423d798eaf54eced3a0edd38c81216f9fc2ccb34b1b543079ee5",
+      "outputHash": "sha256:4768d3ab5c33c2fd14eac79d562b4328367761e0c83f65b71431a29870275a3d",
       "runtimeId": "claude",
       "artifactKind": "agent",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -27,11 +27,11 @@
       "runtimeContractHash": "sha256:4e094f32a1e4d70c114a47c3cc3c0579ce222a86536a804f3430cc136c80be18"
     },
     "agents/azure-engineer.md": {
-      "projectionId": "sha256:1e2ff5eaee1e7fdbcda8616586920f4cd1bfdfed55d98aad44f97b1004040799",
+      "projectionId": "sha256:def28d5ad4d3edc593288906d3a20d08e5838bcdf8799881c57bd05333b2bb5d",
       "sourcePath": "agents/azure-engineer.md",
       "sourceHash": "sha256:4ac9009f7ac2bd29cc6eaef8dfbbd93a41f4119507ce60956152349c57b35333",
-      "inputsHash": "sha256:105ad3133fbf876dea6bb1bf5232570668a7309c91ed9d77db4abff44cad9d72",
-      "outputHash": "sha256:387fff892506be082bd9ba3aca1fd78e0e1721e4593262fcccb45fb42c08cacc",
+      "inputsHash": "sha256:aadb9377ea1f5b0c9f9e62139a553db40eb9ab435677ee9b8e3ae845b36e091b",
+      "outputHash": "sha256:dc8fe03f94235b1dc1f9baf3d9837248eef771f1e599d3d1857b8ff253180bd0",
       "runtimeId": "claude",
       "artifactKind": "agent",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -39,11 +39,11 @@
       "runtimeContractHash": "sha256:4e094f32a1e4d70c114a47c3cc3c0579ce222a86536a804f3430cc136c80be18"
     },
     "agents/backend-developer.md": {
-      "projectionId": "sha256:2700bd79e9f5036747cd24ebef0e4480fa6e3a6a9d324f90074f06640a3bb3e2",
+      "projectionId": "sha256:026e335e389bb9cd37ad26d49e5316e6a4e963429dd17447d59b24b068f7e2b1",
       "sourcePath": "agents/backend-developer.md",
       "sourceHash": "sha256:e0c786b98338bbb5774371e517977be31f0b0e86f9c855fec8064597c15319d7",
-      "inputsHash": "sha256:db0dec001b1063eed74cf17c3ca3be5ccd01e102935ed67849c0e74abc90ca2e",
-      "outputHash": "sha256:8970baddf8ee66ff8e20d84e16db3ac0032eeb463ffec43814c6fed961aaf401",
+      "inputsHash": "sha256:3b8673fe5f315584cd85cca698f287159de4c95899209e5d97f85cc9e06fd77d",
+      "outputHash": "sha256:2c54cd6f2807668ea4fb8c597cf67818496ddc32a272d4fdf8845fb39b8d2fd9",
       "runtimeId": "claude",
       "artifactKind": "agent",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -51,11 +51,11 @@
       "runtimeContractHash": "sha256:4e094f32a1e4d70c114a47c3cc3c0579ce222a86536a804f3430cc136c80be18"
     },
     "agents/changelog-assistant.md": {
-      "projectionId": "sha256:2ea6c159133b86f6e728f4f0baa2ea0407662889aecbfac86f227aa1ff0216c4",
+      "projectionId": "sha256:756bca2070ab527b7dac71d12459356ac094dd5c98b8b2ea0cdb177f377a0e26",
       "sourcePath": "agents/changelog-assistant.md",
       "sourceHash": "sha256:f328b4b7fb4c52d917c1ae87caa788ed704ded49109cde30d3f6ecba06027e5e",
-      "inputsHash": "sha256:23c756782bc047e43274a3adf8a13b9e22bd91d9d97bb395d1a08f6a77c22d53",
-      "outputHash": "sha256:92b4ea9d36ff80e35974ea1bfb4564a1bfffe85403db894915f76f3fcfee4a7c",
+      "inputsHash": "sha256:ca7cd65b73f8f35db2d5e8cfaeb7d831a62eab63bfde8072aeb8be2db0da69a2",
+      "outputHash": "sha256:0cff0c9de38e46a9406350a547a45a1ef03e5e0acccd2c92bcefbe28e48867d4",
       "runtimeId": "claude",
       "artifactKind": "agent",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -63,11 +63,11 @@
       "runtimeContractHash": "sha256:4e094f32a1e4d70c114a47c3cc3c0579ce222a86536a804f3430cc136c80be18"
     },
     "agents/compliance-auditor.md": {
-      "projectionId": "sha256:6bfc95d91e71b38269e8aa573bcc48fd16b75a675dad129c37c83bc4965b1a7b",
+      "projectionId": "sha256:cf890e3dbc178b2db1dc77c8765bb467947757bcf63a2424902e5e5ba1f6d34b",
       "sourcePath": "agents/compliance-auditor.md",
       "sourceHash": "sha256:32470dc78f33b6f0fb95467d04c0a80bdc2b5b24daa4a3c1d5ff480951ea19b5",
-      "inputsHash": "sha256:2959afc1379a1aee10c9ca468b570e2c12913613b53fb8e0d93b11616b180cf5",
-      "outputHash": "sha256:96831aeb3db8f563d50db3ec7a1a4933b6e63b0f8a89439101a185674efd5ef2",
+      "inputsHash": "sha256:de7804850f6a97cad621c2f4ad27a0627ae71e385b096284013664948d6f8772",
+      "outputHash": "sha256:28a127eea6b4a0e90989ca66c6fc3828f8b9070a8e14d880c7875df912f8b4a1",
       "runtimeId": "claude",
       "artifactKind": "agent",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -75,11 +75,11 @@
       "runtimeContractHash": "sha256:4e094f32a1e4d70c114a47c3cc3c0579ce222a86536a804f3430cc136c80be18"
     },
     "agents/container-engineer.md": {
-      "projectionId": "sha256:2c83ad19b465f00c7c5eeaec77fae87606cbfa096c605a5682743ddc03b4528f",
+      "projectionId": "sha256:eb74e14d814f9b1db2b520c108abba7e44ce6dc6de0b17ea45ef677fe2844af3",
       "sourcePath": "agents/container-engineer.md",
       "sourceHash": "sha256:624ff1b602d9dacbb68ef605689767a0f09c8dbd4055f4c048d5c3b83f1e14d1",
-      "inputsHash": "sha256:b3578c1b9759a268ebf6be8fc8685c358cf038a407a27c298ffc2e74eeb37bfd",
-      "outputHash": "sha256:4bd6416c70ddded45ead84096258d3cc57512f5ab4d34a44541c6f7b26ca61ba",
+      "inputsHash": "sha256:79e9c706d52158484b01b0dd6a841568e17d39941a48948435e2ec0ace05b4e6",
+      "outputHash": "sha256:9092c43118f58beee62af6caa3d86335789ba79c92086bca504321982bfd3f13",
       "runtimeId": "claude",
       "artifactKind": "agent",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -87,11 +87,11 @@
       "runtimeContractHash": "sha256:4e094f32a1e4d70c114a47c3cc3c0579ce222a86536a804f3430cc136c80be18"
     },
     "agents/crossplane-engineer.md": {
-      "projectionId": "sha256:10a6e6adc438b48be3dc21a5c535be4ea94aa2bb7843013c8b701496b61e7abe",
+      "projectionId": "sha256:51b40217f413606c81c175b326235f5839506e575208a35aa19795cef40a05df",
       "sourcePath": "agents/crossplane-engineer.md",
       "sourceHash": "sha256:8ac6c83bec8509a6cb20ce58b2134cf2fce1bbdef1534ce05a83ad9a363c6a1c",
-      "inputsHash": "sha256:cb4c36bc65bcf601db55377ac14753644a2228623508be3937bbd23ac7f7a2b0",
-      "outputHash": "sha256:5ee0157d0b973e9301ce95a677de532cc34f279cca292b0a237709484d2086e5",
+      "inputsHash": "sha256:fc1a52e7e6cd4707baa15962f0070c3d657167fa1d991e09a1af987964c39838",
+      "outputHash": "sha256:2d11f9182fc9e39d8e3415482fb4c4099477fd7de97d374b1203464efc4fb877",
       "runtimeId": "claude",
       "artifactKind": "agent",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -99,11 +99,11 @@
       "runtimeContractHash": "sha256:4e094f32a1e4d70c114a47c3cc3c0579ce222a86536a804f3430cc136c80be18"
     },
     "agents/data-scientist.md": {
-      "projectionId": "sha256:38083414d77bb0e541490b437dad608602701f3748178ae8755631445f07e933",
+      "projectionId": "sha256:c94ea33c72c87b5e25f84282eaed84b4b6f0bfea486b541baf24cfcbbeb246a4",
       "sourcePath": "agents/data-scientist.md",
       "sourceHash": "sha256:e4200a31a90e2e8691166fef0c090b7830aeb29ba1238eca150cb1a9801f5718",
-      "inputsHash": "sha256:a2a888ff58f4501d56dcbee95f97fb5291bf439e8bec70726a7b6dd2c16a34ac",
-      "outputHash": "sha256:2207c13bfa58dab1f8e9b305915e1154d463c03f5d1ceb609f38c8eb48f9f7c2",
+      "inputsHash": "sha256:9b57142b61012c36680bf41b3ad0b0e07194f70901ec45f49d77b15f4e187ad8",
+      "outputHash": "sha256:1e5b20456873679c6478218224d3af7e59dd949bc0498287a2efb782eda07863",
       "runtimeId": "claude",
       "artifactKind": "agent",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -111,11 +111,11 @@
       "runtimeContractHash": "sha256:4e094f32a1e4d70c114a47c3cc3c0579ce222a86536a804f3430cc136c80be18"
     },
     "agents/deployment-engineer.md": {
-      "projectionId": "sha256:ce6de556b24a195f4fc4e92302be6129cfd66bd635d0653c631b63411e77273c",
+      "projectionId": "sha256:b7f1f391e18b4fa90ad1318c52d92730ac8c7ab30c4ba3dc017fff711fa4753d",
       "sourcePath": "agents/deployment-engineer.md",
       "sourceHash": "sha256:ecf1fb0a274d57c55a7df30a421094e7e71660d0dcb3ce8ae66cc6f448df4a1f",
-      "inputsHash": "sha256:bacafca9a4ee53f92fdcdbaa49474b52fbc7714a8262746140fdb93a09797c87",
-      "outputHash": "sha256:21ae8422f087169c828d648d9339459c6e28c6d60dfc782a4c4fa25949ad17a3",
+      "inputsHash": "sha256:9c77cf68ccfa73acbb8ca00615ac7b5723e7b6b127fe296c09dca251053b7006",
+      "outputHash": "sha256:e5ba8593a36d5490cc13b374bdd7e9a23149e36458c9566116017ecc7b25fbc4",
       "runtimeId": "claude",
       "artifactKind": "agent",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -123,11 +123,11 @@
       "runtimeContractHash": "sha256:4e094f32a1e4d70c114a47c3cc3c0579ce222a86536a804f3430cc136c80be18"
     },
     "agents/devops-engineer.md": {
-      "projectionId": "sha256:30030792c7d69331e5f9bba8d9f124719783d794db5220c778cf5688743e3552",
+      "projectionId": "sha256:9956b41675e50a5434da4f1aca9ec660bf56df06aa21ba0bde9be32b01e901b9",
       "sourcePath": "agents/devops-engineer.md",
       "sourceHash": "sha256:0de1766560ab72f87997bd97bedca897abc0d0c071e9e6a2ceb5e0761f4d19a4",
-      "inputsHash": "sha256:e1e19e19011426b24178ca852743ab13aa750532d7fbb9ed58f15d8db6b5173f",
-      "outputHash": "sha256:fe8a9b4eabcb719264efd99e8dec8fd57695b5cc6ee09e3a1d36497ad5239291",
+      "inputsHash": "sha256:d14487f793f173692cada1ee9a23e1bb524082e2d98980d8f51f51d1c0d81e81",
+      "outputHash": "sha256:3c33517e481db192cfcb2bff2904def6f98c274a3e92e6c5df2f464616915d25",
       "runtimeId": "claude",
       "artifactKind": "agent",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -135,11 +135,11 @@
       "runtimeContractHash": "sha256:4e094f32a1e4d70c114a47c3cc3c0579ce222a86536a804f3430cc136c80be18"
     },
     "agents/docker-engineer.md": {
-      "projectionId": "sha256:69c15b4ee240972eb2087728540e0071b22dd47488e140b5d4415fdf90484ef7",
+      "projectionId": "sha256:3f0259cf3acb727f5a7b517b94e7bb55ec6d6c93c04d7c6df29065e87aca4aec",
       "sourcePath": "agents/docker-engineer.md",
       "sourceHash": "sha256:1715ac0327a479843ea81e65a23f93987f963f73331b8cd4ece6787538222e92",
-      "inputsHash": "sha256:e05bc9ed71e643cc4f6d53e08578a20066103e96a229273ccb955550849a6139",
-      "outputHash": "sha256:ee8b9a3462911285cc6ab629d0c7afda6b4faebd9d180ff76d796ea73a1c0beb",
+      "inputsHash": "sha256:af039e2cb60e5481b8766d2d852e24b62936c9eca26ee004b91e2419b866ca79",
+      "outputHash": "sha256:50df44cd60884aa377448b4e6f001e170abfba72a59925de335a3410f717d70c",
       "runtimeId": "claude",
       "artifactKind": "agent",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -147,11 +147,11 @@
       "runtimeContractHash": "sha256:4e094f32a1e4d70c114a47c3cc3c0579ce222a86536a804f3430cc136c80be18"
     },
     "agents/documentation-writer.md": {
-      "projectionId": "sha256:ce453d6a6ef98ba5986fa86928e4d2ca8c2bd2b62ca03a6635e5596301a80312",
+      "projectionId": "sha256:a68fa1b247de47426bdcbd00897a92ed4b531df17125c14c8f55116bc9555d9b",
       "sourcePath": "agents/documentation-writer.md",
       "sourceHash": "sha256:7f02bb5133a88361dcbaa29d028301867adf08b1e91bf4150567def0205b9fe5",
-      "inputsHash": "sha256:8dd5f58617ba9ba1bf30560b1b2e127c1dbfc07fb45b1d6cb255485e4fdc6927",
-      "outputHash": "sha256:438fa079a4324f399464b732f5911bc9b1b8485a0e9767f975e3e5ebb041e2c6",
+      "inputsHash": "sha256:a3425044fef9e8435cd4d120143d9157f78bf0ee0fd218afa120eeddcec91830",
+      "outputHash": "sha256:4a92c86def8c67291195d9d5ce8dbff80147dda27f60772cbd68d6df46429f2d",
       "runtimeId": "claude",
       "artifactKind": "agent",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -159,11 +159,11 @@
       "runtimeContractHash": "sha256:4e094f32a1e4d70c114a47c3cc3c0579ce222a86536a804f3430cc136c80be18"
     },
     "agents/frontend-developer.md": {
-      "projectionId": "sha256:7266d96fbc1b31b18388532bcfefcc238aecdd5eb90720a9bdd9a35c0f88e9a2",
+      "projectionId": "sha256:569388c3867d50ab2006f6c9590d82c77bd979c073b56eb146aed1e8fb6b220a",
       "sourcePath": "agents/frontend-developer.md",
       "sourceHash": "sha256:f58aed7b29ae1f4585dbfe199d326aca31e971b2909d6d9361efeb34b0847aa7",
-      "inputsHash": "sha256:0c630346d97aab359223605c4052924080c899ddbe882e53685bdcaedb18a78c",
-      "outputHash": "sha256:2314b8d7c6f86be74cf5f35152168d7effdec8a6b56a17f13dc7bc96db732db4",
+      "inputsHash": "sha256:e1c61db842586bc74e02f2283d8eff63d53619eb2849f7ed7123f4799168f70e",
+      "outputHash": "sha256:acbd61c1dbd6bb6c3a47580d181b986c6b64c6dfe415990bc37f3fd8ed713615",
       "runtimeId": "claude",
       "artifactKind": "agent",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -171,11 +171,11 @@
       "runtimeContractHash": "sha256:4e094f32a1e4d70c114a47c3cc3c0579ce222a86536a804f3430cc136c80be18"
     },
     "agents/gcp-engineer.md": {
-      "projectionId": "sha256:867c73012d9ddacac2ce9e1ac0d55444e77f451ac3f4c92429c451bcfd35b043",
+      "projectionId": "sha256:533c14f1ad6a18c573d311108627397c4a6fc15e3b166f409a17996685788b88",
       "sourcePath": "agents/gcp-engineer.md",
       "sourceHash": "sha256:0364830ee1a45bbf07bd7e16809de65a298096eceffb19f19b55f585d361743b",
-      "inputsHash": "sha256:ed0721b3232c1861f64a351fc1eb97c03875a0aeb4895b14b35ad3388c111e1a",
-      "outputHash": "sha256:deaad2dfbb963ae4d1ef5fbe5d0d425ed3c979b53c80759128669f8cc76300e6",
+      "inputsHash": "sha256:71b8e47320931f19288960ef8778cde68e609c02ebad919a69505ae8db8369ab",
+      "outputHash": "sha256:d723f5797a0abd328a4851a35bbe536a89c5d2ca4a28ab8e0f180f991eac3285",
       "runtimeId": "claude",
       "artifactKind": "agent",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -183,11 +183,11 @@
       "runtimeContractHash": "sha256:4e094f32a1e4d70c114a47c3cc3c0579ce222a86536a804f3430cc136c80be18"
     },
     "agents/iac-engineer.md": {
-      "projectionId": "sha256:4e4927033afd6e9a479a8858e76abbbb703a8ad135785b3ccc12c6120fbcc2c2",
+      "projectionId": "sha256:1341aeed032c3d05e403ee5772fdb7d4b9411147070eb892aa77e29d0a83c38d",
       "sourcePath": "agents/iac-engineer.md",
       "sourceHash": "sha256:aabe11a5279992fd96216dab2b7f759a6bccb465f78dcd5c2b74fd2ca703490e",
-      "inputsHash": "sha256:c5f02dce4b7e56ca5197fe524184736054a97716b60530d8aec3f433237a1563",
-      "outputHash": "sha256:df03bde4b5f5fdcf3a4867af22ce68d92fc8ad2da25e3083016fb7c56c76b7d2",
+      "inputsHash": "sha256:35ebb190c413c48f02d66c863c63868af6ad8c313621c74a92a106d17caa3042",
+      "outputHash": "sha256:2117c373fdd200327e0b04cdf06d5bc4860afa734a09f349296aa4356b0b3377",
       "runtimeId": "claude",
       "artifactKind": "agent",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -195,11 +195,11 @@
       "runtimeContractHash": "sha256:4e094f32a1e4d70c114a47c3cc3c0579ce222a86536a804f3430cc136c80be18"
     },
     "agents/kubernetes-specialist.md": {
-      "projectionId": "sha256:821724f083952fc29f1c1346eb132ae6eeba9d18cfc007ae812d8fa031d43d0f",
+      "projectionId": "sha256:f7716c8f9c8c2bfec5e40c1625085689b5f08bcbd85a47c3101b6dd7283e2e93",
       "sourcePath": "agents/kubernetes-specialist.md",
       "sourceHash": "sha256:0756a4d87403a5d13a1e534968dbd66880b14485786d51dbb27a6a1572cb583f",
-      "inputsHash": "sha256:16a40fd4a631709f173e5454f1a3f0bc30ad50ce07d01746acecfde40de93a92",
-      "outputHash": "sha256:6dccb95032e274243cbcf255c5534e9121473dd4353f92a7f5202becf142b189",
+      "inputsHash": "sha256:73116d9522052a23b643f2b0f0e2f9f3f3f6bf6ace0715792e202a755ae40a64",
+      "outputHash": "sha256:7d2f5086e4fb69d52b95ae8a7075a4fea86285feb4030ed805125b8103d0ffea",
       "runtimeId": "claude",
       "artifactKind": "agent",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -207,11 +207,11 @@
       "runtimeContractHash": "sha256:4e094f32a1e4d70c114a47c3cc3c0579ce222a86536a804f3430cc136c80be18"
     },
     "agents/platform-engineer.md": {
-      "projectionId": "sha256:53b44ec5de751ae7341ed8c5f3a0eb8a5cb7c2645dfe16d7f6ebed95062af0a9",
+      "projectionId": "sha256:4377fe4636d69b5468ced8f87b22bbdc7c1828567eac578084f12683f4e6b2f9",
       "sourcePath": "agents/platform-engineer.md",
       "sourceHash": "sha256:b9244942c89e6192b4c4bd359d9c0c221b120049a4fd671f83a1a71c69a711bf",
-      "inputsHash": "sha256:67967f0af85dfb1fd9c35707513dcf3f049d9f857995766d1eee181464c2e179",
-      "outputHash": "sha256:9c3d68e635ed3a228c4556edff3a37f96f6471e6daaede6605386f711dcf14e1",
+      "inputsHash": "sha256:d42367aa78ebccb51f72cd07a589e767271061c8a0c7167c7fd4dd9ebe48ab8f",
+      "outputHash": "sha256:be8f5827ff0031dc4d6a57cbf45c62d928b0cea18ec2eac20e0021c3a8f8ca04",
       "runtimeId": "claude",
       "artifactKind": "agent",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -219,11 +219,11 @@
       "runtimeContractHash": "sha256:4e094f32a1e4d70c114a47c3cc3c0579ce222a86536a804f3430cc136c80be18"
     },
     "agents/pulumi-engineer.md": {
-      "projectionId": "sha256:564730899ea42a582c92589c7b5f062dff08ba073b51aa0b5ea65c0ab08b37ac",
+      "projectionId": "sha256:dd99ca6dbb8953858edfbc7620808656a24bd21c17e16bf9406cb4132591af41",
       "sourcePath": "agents/pulumi-engineer.md",
       "sourceHash": "sha256:589bc3025344b5aa48a952ff0031b8202813d6f0f91e72f672a608d981f0cb19",
-      "inputsHash": "sha256:2b6022accb3226cb923fd8a7ff6c18a4ea6f00a9a3c4eac766356ce61ce7687b",
-      "outputHash": "sha256:e8973213fac720316d007632fcd3d5fa9bfbe48eb66b489cff15f3793677874d",
+      "inputsHash": "sha256:e8982920a814c0ce87c3259a71927869e60215b372c99c239a7b6b6bb47138cb",
+      "outputHash": "sha256:2350712629a59431910113a9433454e2f1da0fca5c455b1de1e5c689e9dc6411",
       "runtimeId": "claude",
       "artifactKind": "agent",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -231,11 +231,11 @@
       "runtimeContractHash": "sha256:4e094f32a1e4d70c114a47c3cc3c0579ce222a86536a804f3430cc136c80be18"
     },
     "agents/security-auditor.md": {
-      "projectionId": "sha256:7e7c1659c671cc7e31b9466fa962daaeeaa0a102a149bd388aa62c531ebeeb02",
+      "projectionId": "sha256:ac8e684e9e77de8bf0b04f3d67e3b615ea9cc84bdc52a9d25f361021fb753380",
       "sourcePath": "agents/security-auditor.md",
       "sourceHash": "sha256:8db087fc3f38b80057a89054fd1811133033c54c183bb8bb475460a5a8c4b9dc",
-      "inputsHash": "sha256:3f74a0f48bdf589ad9e7e752a048f148fdeecd56afe46840bd2b7aed290d492c",
-      "outputHash": "sha256:df3192bea2badf97ded9f989b155a26ec6c596a30f59f36f279cf0ddce6b2f93",
+      "inputsHash": "sha256:eb755c891555ccb6b59e7284df41a05fb75fc5bd9baadfe4a77e56a00c2429de",
+      "outputHash": "sha256:e50cf5f8d90ffa2c7a808e24047b47da525ca1131717180ae0de572767bc3cb9",
       "runtimeId": "claude",
       "artifactKind": "agent",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -243,11 +243,11 @@
       "runtimeContractHash": "sha256:4e094f32a1e4d70c114a47c3cc3c0579ce222a86536a804f3430cc136c80be18"
     },
     "agents/security-engineer.md": {
-      "projectionId": "sha256:f9969c8f707a4e94b33104b705657d387ce5443c685cd4867b32eb87880c27fa",
+      "projectionId": "sha256:5b9699a1d47ee4b5ccf44aeb19d9c8f6963b215ff877818fd47017a23de383f0",
       "sourcePath": "agents/security-engineer.md",
       "sourceHash": "sha256:c33106b49fbaab5a4e8fabef2f178c69aabedfc882d5b35bc1b01e211ded9c97",
-      "inputsHash": "sha256:4466a9061edc0fbd65cd06f6471fcfb9292d038f01552d5038cc52a894760a4d",
-      "outputHash": "sha256:5b706b40c7340b3272b8276128ec046a67d7ad1c16307a067f67a84d75bbab49",
+      "inputsHash": "sha256:435da48e39f06357a1805ef885c0f13e630742fa05e8810dfaba15a15efd0373",
+      "outputHash": "sha256:4562f75f0437bff8de5d00094c0701e597669794ed929ac28f0bc79ab73514eb",
       "runtimeId": "claude",
       "artifactKind": "agent",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -255,11 +255,11 @@
       "runtimeContractHash": "sha256:4e094f32a1e4d70c114a47c3cc3c0579ce222a86536a804f3430cc136c80be18"
     },
     "agents/terragrunt-engineer.md": {
-      "projectionId": "sha256:0548c4c583540e2f8afe37f688c315fd519f7069e74a45d5bab226b7c5a06ee0",
+      "projectionId": "sha256:421a96d062493cd40ee7052e01f6045c64fcc4ea5d25e0ae9da505c7c4f528ce",
       "sourcePath": "agents/terragrunt-engineer.md",
       "sourceHash": "sha256:378b9910bb8c5af7ef1968611c61d07790af76868d7d0463dd111b56788ab458",
-      "inputsHash": "sha256:ece30e721b88f00489336feb077321593e130c63b8d12f193f4fa8e2d3c581a5",
-      "outputHash": "sha256:277a4aea0e061a5d0cad1b9412b084b6fe13b8ff6d027c16f4af7d33340d7791",
+      "inputsHash": "sha256:960d6a00f32cb490b598622b1cada6a65deb1c70396dade7f26cee417ff9ec7b",
+      "outputHash": "sha256:41b1894d10f833b0c2689373cfe9dc6ebafcd6cb7b36f9bdfe62d0acd79e4c08",
       "runtimeId": "claude",
       "artifactKind": "agent",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -267,11 +267,11 @@
       "runtimeContractHash": "sha256:4e094f32a1e4d70c114a47c3cc3c0579ce222a86536a804f3430cc136c80be18"
     },
     "agents/test-engineer.md": {
-      "projectionId": "sha256:da24638f8dd8fdf367fd98f1a74c3056d68b902390cf67df9a5256c50a8b6318",
+      "projectionId": "sha256:d09503ab41d75197266bc6b2b41988dce40b73c07541672875202ddb6ead03ea",
       "sourcePath": "agents/test-engineer.md",
       "sourceHash": "sha256:73acd2139be17cbcabff83db5490c00eda61df6a0a806106b5a15da75e35225d",
-      "inputsHash": "sha256:33882d71933aeca824d7bb30854c18ff3bd9767da0403c01fac57c9c6ae9bb61",
-      "outputHash": "sha256:8a205fd87b637386f4c1d57937f429653be81f6d8669252ba0afcc8a8945d698",
+      "inputsHash": "sha256:bcf5535cb9ff1e5c1158c12379e689e36b2f5c51f9c0ec6795868bedb8d6c861",
+      "outputHash": "sha256:0ed729d2584442beddb75473bd4ed3056ebbf8ae48e8facf67473d15771f0697",
       "runtimeId": "claude",
       "artifactKind": "agent",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -279,11 +279,11 @@
       "runtimeContractHash": "sha256:4e094f32a1e4d70c114a47c3cc3c0579ce222a86536a804f3430cc136c80be18"
     },
     "agents/workflow-orchestrator.md": {
-      "projectionId": "sha256:cd4f7664782344de7b7c372fd16e6211af57abd9bd2701647a01a2e58f23a0e8",
+      "projectionId": "sha256:98806a91b1c0e052252322024a43f008fab6bb9089fc0c6f8aefe9898b9e4e5d",
       "sourcePath": "agents/workflow-orchestrator.md",
       "sourceHash": "sha256:c9075f12e5a7789d29d521052ec8fe69b0d803d92b17ca9930e2b9877b373f85",
-      "inputsHash": "sha256:9d76f369894f7f8acec1c28d7b7ab283c2c2433cfa47f2e98b0affd6232e241b",
-      "outputHash": "sha256:d3e758c3a1f17cfdff2d43a5a811c85b2d978f838f3ee1b128f011280143e65d",
+      "inputsHash": "sha256:c16acdf69bed16ba2f4d3b289d34583356ca61e34b40fb9cbf6dba3746d138bf",
+      "outputHash": "sha256:3889720cfde1fd2b120abc11bbb50805b65a63ed9417deece5d969379154b7a8",
       "runtimeId": "claude",
       "artifactKind": "agent",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -291,11 +291,11 @@
       "runtimeContractHash": "sha256:4e094f32a1e4d70c114a47c3cc3c0579ce222a86536a804f3430cc136c80be18"
     },
     "commands/changelog.md": {
-      "projectionId": "sha256:78889e71c0c834ad5c1d16f0040f7a1ad09d56ec4742652e1c5b7290432f1329",
+      "projectionId": "sha256:5a41dd88e8feba5ded90d5cf464de3657736e874b33d182c781db0b0eb6ff487",
       "sourcePath": "commands/changelog.md",
       "sourceHash": "sha256:0cf67c6ef7897de7adb85e9edefc45ae88e799f9fccfc64cb2ed9216c57973d2",
-      "inputsHash": "sha256:dbd9efe123661c5cee4f34fe64465b1d85968955dc090f83f52be3a1bc8fd5be",
-      "outputHash": "sha256:dd191f29e40908401c2d30865e02eccf41f30047c7910cd82e6baf70fb4c2977",
+      "inputsHash": "sha256:018c547a4d0a209517071a6ac34c97b10a7d5d11c6bf78b53ff799b78c989de7",
+      "outputHash": "sha256:557c695e5920ee69d8971d87e97e8b876a9a33eaaf1b00e92ed81d62c53332e6",
       "runtimeId": "claude",
       "artifactKind": "command",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -303,11 +303,11 @@
       "runtimeContractHash": "sha256:92a477ef66d17cb47d36fdff1ca16e6d2decb039eea34cd85e64da8d40ddcbda"
     },
     "commands/dependabot-sweep.md": {
-      "projectionId": "sha256:31b08caf6f4bf83cf714fbd923b2109fb72a77f7f29aced2623edb337b249427",
+      "projectionId": "sha256:2204ec936bf2bcc163379446579f8203201203fc320a5f5a5fe014bde5364afa",
       "sourcePath": "commands/dependabot-sweep.md",
       "sourceHash": "sha256:8ec6c84c9c0f1fa3cf87a3e0bf4df6595adf5b9401c10deebd5b200fb3695b66",
-      "inputsHash": "sha256:0d5cd1dd36e554d4343c1c8aacd5a7c91b4922b3d53f4dbea749fee4d0f9ed3d",
-      "outputHash": "sha256:b17df35e9983463ba0415048f349ad607e7f16d3daf544fa50be1989790b70b7",
+      "inputsHash": "sha256:35e51e61a8857dd5b22e3cc7c0c2bab9e23a71c2dacc75ce3c0526719c9bdaf8",
+      "outputHash": "sha256:c1797b8a588688df4a37b9b900f4a39f236f12f0a16d598ee26538a362c4a66e",
       "runtimeId": "claude",
       "artifactKind": "command",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -315,11 +315,11 @@
       "runtimeContractHash": "sha256:92a477ef66d17cb47d36fdff1ca16e6d2decb039eea34cd85e64da8d40ddcbda"
     },
     "commands/markdown.md": {
-      "projectionId": "sha256:60f3d647c07edc5f32dabe62f3596a5ebeab840948d985cdb758bf751a75a172",
+      "projectionId": "sha256:cbd1fe1aa46b50bd70516099cfbb596df5e7f1c0ddf0496642cc83e822622814",
       "sourcePath": "commands/markdown.md",
       "sourceHash": "sha256:c5dde45c9e1ffa0734924bbc3b83f86f06077d175bb44a13dea49cfe3dc88c3a",
-      "inputsHash": "sha256:255e98af11c02a8ed397f1f8f7cf76ba3ea19bfa9dfd2314bd43a4ba8eface40",
-      "outputHash": "sha256:35d36267e62bd9d7300486050264d9464cb2474405f2069e54226500b3119483",
+      "inputsHash": "sha256:ca354c2fd142b128f3d4cba9942f8bd22e729861b015e597a1596bb50e97a753",
+      "outputHash": "sha256:db00460863c390358d96c29a3a436e86174870ac1b5c3d6d63382298cc7f366c",
       "runtimeId": "claude",
       "artifactKind": "command",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -327,11 +327,11 @@
       "runtimeContractHash": "sha256:92a477ef66d17cb47d36fdff1ca16e6d2decb039eea34cd85e64da8d40ddcbda"
     },
     "commands/merge-pr.md": {
-      "projectionId": "sha256:9a0d21ca5d930d4342b250dfdaa8a2a937af23064b22fe50c236ff505b857cbe",
+      "projectionId": "sha256:f48684ad3a49d6f5236dcc7ab580d0164d3036fdf8f7d34444043194499a3c97",
       "sourcePath": "commands/merge-pr.md",
       "sourceHash": "sha256:b3c831726042e40523c8fb72fb0504ceafd08b579dcccbe750d30eaeaf604a52",
-      "inputsHash": "sha256:20d701cdc51488cf6afdb0f2f7f0967aa536d8e150ba49617c0c53094d613f48",
-      "outputHash": "sha256:1efab0dfdc60282562e184aa7a2b825b6b558f9371f79801bca028d8bb75115a",
+      "inputsHash": "sha256:69e113c54f43b37ee86a061492d8f5620c4b2abf23c67ca3ed42d7ef50c0b142",
+      "outputHash": "sha256:ec89275144ad869a0d4753581f29bc89901cd0afbd35f794a74dea9fee6f3c21",
       "runtimeId": "claude",
       "artifactKind": "command",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -339,11 +339,11 @@
       "runtimeContractHash": "sha256:92a477ef66d17cb47d36fdff1ca16e6d2decb039eea34cd85e64da8d40ddcbda"
     },
     "commands/pr-tldr.md": {
-      "projectionId": "sha256:1674eb1443af496b9ac29ffea43d53b789c7b16c17db895940f78018f95e4bdf",
+      "projectionId": "sha256:0512ae7572e288fca4f492c44eac43cff38f3203be2f056e207a799c7b53328f",
       "sourcePath": "commands/pr-tldr.md",
       "sourceHash": "sha256:3b088615bdc45b27f0e16916fff7a7057a6fdf1054212225ae91a0cc339ca3d1",
-      "inputsHash": "sha256:2dab12ced29347439b3102f0ce4872bae66b13f7e93f8d30aba9613837ae16ac",
-      "outputHash": "sha256:c2ae668fa3c40d0ba2b48061a6206cbe185862f96e7a0921dcdd0665e4a666e2",
+      "inputsHash": "sha256:78a842ac614fa81b2fe75496858e36f49fcbb2bd0662fbfe0e3e2bd55570109b",
+      "outputHash": "sha256:bc1d940af47e1fada8c23261215aff9d21bc5321889d6279efa919ac265a49d3",
       "runtimeId": "claude",
       "artifactKind": "command",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -351,11 +351,11 @@
       "runtimeContractHash": "sha256:92a477ef66d17cb47d36fdff1ca16e6d2decb039eea34cd85e64da8d40ddcbda"
     },
     "commands/pre-pr.md": {
-      "projectionId": "sha256:9341f4c2dc7dfda0a2ebe6a42a3a6bb6a515f8efbab11bd5cb40b2b37358e40e",
+      "projectionId": "sha256:69b9bd83c16f468fa59f59add729e455ce68dd8b5add35a87f160652d0a5b303",
       "sourcePath": "commands/pre-pr.md",
       "sourceHash": "sha256:1285e05e44a33520b5c03ed964df5e3ad94e631195c4707856617ae833af42d0",
-      "inputsHash": "sha256:4cde7929eb82431282fa30155b3e6fbcc609ca06112dbc7eeca530817cf92043",
-      "outputHash": "sha256:39d5c6d8f9389022b276067ed3bcd639da42d722fa30870f0ecbf8a10941687c",
+      "inputsHash": "sha256:85a40959cbca5edda19a10912423ef149e202ec9b08810a73813c209c87fa6ec",
+      "outputHash": "sha256:92671d787f44072b71c31d732cc40096999a89190c6676a082b63e4a544c3aa8",
       "runtimeId": "claude",
       "artifactKind": "command",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -363,11 +363,11 @@
       "runtimeContractHash": "sha256:92a477ef66d17cb47d36fdff1ca16e6d2decb039eea34cd85e64da8d40ddcbda"
     },
     "commands/tldr.md": {
-      "projectionId": "sha256:9c53cf6608c095ccb914348025a7adeef01b6aded74d24459c62d6f6babc5cde",
+      "projectionId": "sha256:84b25a6e56ee8593e3e9eefc9036b8a8043cf820a4b8eaf1417bb7211f8352ff",
       "sourcePath": "commands/tldr.md",
       "sourceHash": "sha256:b33b48f7b92a69edd224f094df8ddd8bd10a63f1a874e0f8dd29b8f20e315bf5",
-      "inputsHash": "sha256:eff68eead8733eff17692adad3c64fc66681ddea7e3306c794c5a8743a5e25d6",
-      "outputHash": "sha256:a032a04638ba7ef0c686bcb6a8058e6fff3e7ba582b2bb450ceda30aa08a9d7e",
+      "inputsHash": "sha256:ae90df3b95520f10e54d8d79004656488256ef72d6d42b953a252829b1bf668c",
+      "outputHash": "sha256:86dd472242f60d25a47554e42f326a95dcc3f23f76e6f443ee077a7d14850220",
       "runtimeId": "claude",
       "artifactKind": "command",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -375,11 +375,11 @@
       "runtimeContractHash": "sha256:92a477ef66d17cb47d36fdff1ca16e6d2decb039eea34cd85e64da8d40ddcbda"
     },
     "skills/agents-search/SKILL.md": {
-      "projectionId": "sha256:5e2df0b8be71e984abcb375932b0dde8ed50c19299b223602a1bd94bb6448e20",
+      "projectionId": "sha256:03b358c03fde82a371dd09d5797c29fcb4d78d1312767235ee0db8728b42ff27",
       "sourcePath": "skills/agents-search/SKILL.md",
       "sourceHash": "sha256:55bf8cdff846b918182d10bac5782fd4acd756c412056babc38d34d39660f215",
-      "inputsHash": "sha256:64b522d07038f27c3b6056b25b78bc6e08c5706b8438863c78195f6094e33423",
-      "outputHash": "sha256:012cab7fb511a6fefc62f0211fd7406b18b2975a5c6788d4e6cb6f01f28e5c43",
+      "inputsHash": "sha256:eac38820403bea9293c4eb830bce5b96361616523d1698a5b2f1f38586a1e4b3",
+      "outputHash": "sha256:258a9bb99b984d0764b6568c83272cc53f65afe1aa854d223435bf5ca4e2f8d4",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -387,11 +387,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/audit-and-fix/SKILL.md": {
-      "projectionId": "sha256:a7c0ea900b0ae9bf8905211c4b2561f662329bb64d4c103fcec11afa486ba060",
+      "projectionId": "sha256:305276a9ddd83fadc6ea2393e50e1992cba9e0e8ca358231e11fb882ab7f7a59",
       "sourcePath": "skills/audit-and-fix/SKILL.md",
       "sourceHash": "sha256:57abe7f28d0f01f6bf76c13642d9325b516a81ae4f08ec8a4f51e453b3679ac7",
-      "inputsHash": "sha256:7307ae90b478f2a025d9d96346d2576e57acd8219ce0f4845fa049fb8945f773",
-      "outputHash": "sha256:a0b2cc3b59b9e5a147501cdf75ec27627fc890fe9f755053d80c146361f61a85",
+      "inputsHash": "sha256:44712442227ca18e75eb089d1536a4002e868ae5b3c58b52756b2630d75cf3a0",
+      "outputHash": "sha256:e5cfa347642ccdd2b3d5bab439c3bd02f9bb4b7d8b6f6daf67fc148fb74c2af5",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -399,11 +399,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/aws-specialist/SKILL.md": {
-      "projectionId": "sha256:b45c2d09e877ca75f46cc7a7b5dec5b7b9203ef0130b458db8e005be6b5e988d",
+      "projectionId": "sha256:5ced08f4a0dec1825cb5553f3a277ae679b375764d54979c9b9139db0499ab95",
       "sourcePath": "skills/aws-specialist/SKILL.md",
       "sourceHash": "sha256:fda5c0dda779091ccc38031ad126a03aa51a85ece5b328717a22007db492d273",
-      "inputsHash": "sha256:26918bde896c1bfb43a50ae4f32ad4b9563cb62e7fc967c4946341aa5a0f402a",
-      "outputHash": "sha256:775aa1874d7a062566f5f69b79092003a48c680b230e641f52e2c5203cfa29b9",
+      "inputsHash": "sha256:d3bf6b5248fee06baa981b2fb3c249c4ab20e909a8cb76e926914f58d5947a2d",
+      "outputHash": "sha256:a3c4b222534c3d628815dd27734bf688680a78f9566537db952668cbd956d86e",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -411,11 +411,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/azure-specialist/SKILL.md": {
-      "projectionId": "sha256:3f1bcc7a1629a6b67eecf71b58870e3279dc278657b565fb4b58c815f73d3924",
+      "projectionId": "sha256:9da957b4d1bd41f083d827bbeaee8f7c1968469cc844a794db365a5024058f83",
       "sourcePath": "skills/azure-specialist/SKILL.md",
       "sourceHash": "sha256:5420f1e9d5c335daf44e93d2a5765ca439ae11129cd90610a8323a8bda47a590",
-      "inputsHash": "sha256:5978e54da78807848e0ffd0b656c75984ec7b0fd0ee9b95960d63726b03eb88c",
-      "outputHash": "sha256:ee54ed478ee38d89419a1993b324569c93523860836f1d386d42a10d0d88ceb2",
+      "inputsHash": "sha256:7aabf4a665e83d96405b5008da158c9034d9a19886cb5ad8c9549b9f8a1cbdd5",
+      "outputHash": "sha256:64be809c8e9d969460c7af1b7d7d3ea26e57dd93d95c16311682c30ae3216dc2",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -423,11 +423,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/code-simplifier/SKILL.md": {
-      "projectionId": "sha256:307e682b1cc5098dae432412db5b2ab4b96c5bd7d41cc50db1179542aba3a904",
+      "projectionId": "sha256:1655c621876f027b40ad15172d506c4c13859e37c5a47cdaa85aaddaddf63d2b",
       "sourcePath": "skills/code-simplifier/SKILL.md",
       "sourceHash": "sha256:87b662f669a9ccfde85d5d4ee19d2156f122db8a6acc929cf7a24814645191ef",
-      "inputsHash": "sha256:268820892c575935a3b05cdcb6074740ba99f7fa1a840d050125d4442de2ee3b",
-      "outputHash": "sha256:45bae83241b6b31176d89241790fb57b76ca98fdf0be9bf3d5fb8dd7f3e207f4",
+      "inputsHash": "sha256:7b8129019b72b03970e6418fb8c07d49beb25e7a9593ed28a941c339f5bab112",
+      "outputHash": "sha256:6ec5aaf0ff6e6a089d8a04a7592e67b92f9c841688e0b052287ea269fc494b8d",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -435,11 +435,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/create-assessment/SKILL.md": {
-      "projectionId": "sha256:08750baee393e7ebd71308b0687c7d7ca3d7ef1e1e9ccd1c16b6850fa66bf470",
+      "projectionId": "sha256:5c3bd01df0c398185c0a0e6fed7aa715760a83f2719263e74c043724586ae47b",
       "sourcePath": "skills/create-assessment/SKILL.md",
       "sourceHash": "sha256:78c39048dcfc9e9bf9848f76cfbab8df9a2274bc4df2130a080f5ed9e2f0467b",
-      "inputsHash": "sha256:09e84713ff7b390e0287d07e3f59f3a61f0699af1d4c718c360b0a4937576e62",
-      "outputHash": "sha256:c57a09cc805995b353637b286ad1a7e7cc9a086c162ef2c6ba9aca5bdb34d327",
+      "inputsHash": "sha256:66a27f72abb58e4dfadf797a442409175c7ee2b819ac52951b713aed688b246f",
+      "outputHash": "sha256:8b20120fd0a89a852c2eaaf2169e19d51e2f3ce99f0c446d4c36bc1231bd6207",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -447,11 +447,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/create-audit/SKILL.md": {
-      "projectionId": "sha256:588f8e8d515c96b594939de59b0b7285754d6bcae665b5442d36b596d2119a13",
+      "projectionId": "sha256:257bf61319caeba6b82548789f3d995cce1339f32b9f10384418417c53fa0f9f",
       "sourcePath": "skills/create-audit/SKILL.md",
       "sourceHash": "sha256:4ece1f782bd57a2b5009715b2718ade1849bc25bf3de796e5c7e2aed5d0b322d",
-      "inputsHash": "sha256:5d3ba2ec0975c0f3e54efd79f6bd03b0839dc41b6d467e0e29dc4a856275df55",
-      "outputHash": "sha256:acfdae102bf850b45cb84c91add12ddaaa98cee02ba06026b438962ccf425722",
+      "inputsHash": "sha256:717bcf5ff6697e5227d57e92cd1ca651f8c0c9c9c82d33a2d2408493839565ab",
+      "outputHash": "sha256:f4276f46536bc98b79e06d8edb65303c3d7018da2810081725b1a7e491b2c7ba",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -459,11 +459,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/create-experiment/SKILL.md": {
-      "projectionId": "sha256:d4b2eb8be835e812dadf216046abbe6826c92841883fdcf870fdd2498824ac31",
+      "projectionId": "sha256:80f699892e89aef6aa58d4a70699cbefac6a7420ac9daa979d5cd0289348af2d",
       "sourcePath": "skills/create-experiment/SKILL.md",
       "sourceHash": "sha256:d67924c506863a94e1e2f0be0538dc594e7ea1b1e23a13273c53395a6c013530",
-      "inputsHash": "sha256:e94c0c1cd66c3e6cea66055f7cdc1aaadc81c93ca7a7983e00e2f41b8acd0f47",
-      "outputHash": "sha256:4a14f4edd792dda6dc32498f52675d4bf8b15928b795a8d6ae4550d33d6d147e",
+      "inputsHash": "sha256:e61c4dbc74757081d82f6ebc0e86e60af7c688137fb00e4c37234fa4a04c5354",
+      "outputHash": "sha256:e577fa3e7f65d92520f7c9e4f8409183f611947c5947a7a7bc7eef1fe1e000e0",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -471,11 +471,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/create-inspection/SKILL.md": {
-      "projectionId": "sha256:55e33bc6ac5f1fbb43b8d987fd6919d12d39df82310b27e1918aa68628380d0c",
+      "projectionId": "sha256:6aa9568e8abd0b251c1b775babe136520cec0f38e16f5e3b7ccf0c7933121ab8",
       "sourcePath": "skills/create-inspection/SKILL.md",
       "sourceHash": "sha256:52afec3e6ec86ec781f0283679f444e778616474f85b48271c18672c95bef947",
-      "inputsHash": "sha256:222a2fd09c15a6ff8e1882fcc0a647de36493bbca9ee189a7e62452b98899d9f",
-      "outputHash": "sha256:be861ade5d349b0c663bcb0ec13dec80e8083000abc2284eb6a71151c66fb7aa",
+      "inputsHash": "sha256:85f286a7d96ee626e9147b949c85b1154bcd135e96c9b30e1acb0f557bae2a2a",
+      "outputHash": "sha256:0395211c3354de8b48696ef0fe391629bcf648de409352b8d540032842ddb574",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -483,11 +483,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/crossplane-specialist/SKILL.md": {
-      "projectionId": "sha256:71c183fcc5f85ed2242dc273dcf3e85a8f6936340bfc8663931dd2307381ec4a",
+      "projectionId": "sha256:a581ef884e514bf30b9c51c7c26b4ea4da0ea3a7dbb72b3a3599e7d66f383284",
       "sourcePath": "skills/crossplane-specialist/SKILL.md",
       "sourceHash": "sha256:21557c4d99a22893bf613157c981a857dc28d5623b7d51a61b13541e7773f79f",
-      "inputsHash": "sha256:3f210009d983a7850c64723186ad3c3182d05031f86a9e8f434e16ee922bbd83",
-      "outputHash": "sha256:8dcac3a62324daf5187aa69a648fc67cbbd2112d3480622d08000795d0e2c5db",
+      "inputsHash": "sha256:9a1df3a46bdcd0f3ab8ae3e853d4f52ab1a1ba80f7ee832427a3cd3bf5a6bc5d",
+      "outputHash": "sha256:10ab0706c55de66933e0d9588a69d951658b180e34758f5daa3a81ca5f3d16d3",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -495,11 +495,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/deliver/SKILL.md": {
-      "projectionId": "sha256:24b31b6a05a651ef76e8b260ac19ccb0acfb4572bdb865d29fb5007e26caa7d0",
+      "projectionId": "sha256:757a03439dad4acd23dcf3ea8c7984efa3a0940850ab896e149612c290f6cf29",
       "sourcePath": "skills/deliver/SKILL.md",
       "sourceHash": "sha256:4faf4c4a0d7b8c57df72c4f3c7050509a9cda1929d759e68d8e631b64dd98f97",
-      "inputsHash": "sha256:b723dff30fa0df8bf13dda7368b7f219ef8ef533590962b68b72ff3b22964d18",
-      "outputHash": "sha256:7560dbd16b627917bd8ced7563b341029c7caa45321fb474bc206c3a631c95d3",
+      "inputsHash": "sha256:36b57badf28c4577ee81f99aabe018a68a02775cb62d878c335ef39f8c4c52db",
+      "outputHash": "sha256:2cd77b255a7af89a1a42e7f6ea5d27ceed3e196ecce193adcf00f6ec29c212ef",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -507,11 +507,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/deploy-status/SKILL.md": {
-      "projectionId": "sha256:757d9933623d6260bfa8cc1cc8fcf0e46c88007c889dca1fe26f6a971325b6f1",
+      "projectionId": "sha256:88b42c372d15b7fa485ccee5e3ae0c506e4892703dc5132b07f839c32802c88d",
       "sourcePath": "skills/deploy-status/SKILL.md",
       "sourceHash": "sha256:b3df282e732739883eb1582191f31e76de9faa4d2966114514c348a71c0880df",
-      "inputsHash": "sha256:a2045b99000873b8e130daf52ab31aaed8aa5e0d67801055fa59eb16c5788e8b",
-      "outputHash": "sha256:50bf7b8bc2e738864183edb6c9f694e03eab06f73742b9135aae06f526ccb794",
+      "inputsHash": "sha256:48d0d759a0e499919fd798f275b9f3d1278cb6b092ba38a9bc4f61f74ea71849",
+      "outputHash": "sha256:dca58eec3b8a2246370fad813c974647d81160d409bc2fba947eea32f500aaf6",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -519,11 +519,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/detect-flaky/SKILL.md": {
-      "projectionId": "sha256:085f8755e812521a94496abb3d2fdd420a79cb3c6751f76e7810ce52595442fb",
+      "projectionId": "sha256:eca6277ee7dea1fb1083eb715f28472db6cadca91c2c0e0dd7d560126281dc48",
       "sourcePath": "skills/detect-flaky/SKILL.md",
       "sourceHash": "sha256:43b3857ac60745eb4fea0589cfb539bd44ba41c8b4fb41c9a358e785b7e6674f",
-      "inputsHash": "sha256:853b53aca9c77f83aacacb2ffc2f8b2bb97b3ad6c23199c86ea0a7faabc1fe78",
-      "outputHash": "sha256:ac0da6c7bc3528250abf069a7e2d2854a087ee6cfdefeeb82b8ac0e2f3ffae63",
+      "inputsHash": "sha256:38fb988a222caf20a3e9fa599ca0289a9d2b460881c369e2a822045586929eae",
+      "outputHash": "sha256:b0121340b5ec83935d076b3c5ed4c09eae30ad65074ee570e6d1c3be68693dc0",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -531,11 +531,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/fix-with-evidence/SKILL.md": {
-      "projectionId": "sha256:47898db6977e3ec4d1ec15df8ab0cd05c6df065c9849400e1709aed343273e58",
+      "projectionId": "sha256:0242151aee3f0dfdc3916300369efd5f75a6d1b8010ef50686f8ff4584442274",
       "sourcePath": "skills/fix-with-evidence/SKILL.md",
       "sourceHash": "sha256:484610e6da118ad89fea1ffb7d3eba7de00ec8fc80b9eb31f7af7528d730ccf0",
-      "inputsHash": "sha256:69dec10191affbb88d1e4b1d8c7d2ff3e6b36b64a156df2f527fcdfbcd5562ea",
-      "outputHash": "sha256:edbc5b0515fff9de2c1295e3c2d4d0bfff2a47edfdbb8d0a13800d5da5c0c907",
+      "inputsHash": "sha256:f1e0ba0132e78d7ada2a5817cd578fc4b549def86ce9631a5b6c885d54ffbc89",
+      "outputHash": "sha256:f17bad09f97a8a9e2e615e19fc8aac335390ab62ed6e70c3d337d04e73ea1163",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -543,11 +543,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/flyctl/SKILL.md": {
-      "projectionId": "sha256:6d469554a6692780541b239c6370b70d578d8cd686f46708e24208d22c280209",
+      "projectionId": "sha256:3a7a2302f0ad1a2209adf269b2b75305e695a50f9a5e0a2cf145fb6cd0cccc57",
       "sourcePath": "skills/flyctl/SKILL.md",
       "sourceHash": "sha256:d0050ef2a0ded335ece7d26ad9135d17c360766d26beac19ccd2518719bab3ac",
-      "inputsHash": "sha256:8425aa7224947a614f560252217d5288452888a4c009dad38a17b7eea3a1bb80",
-      "outputHash": "sha256:31287b3861ac0d403e65fd6fdffc5f14681a54f3a81dee0ec6a020c3324ac652",
+      "inputsHash": "sha256:4fe3a58aeea8bb472a5f951f5edea257673f757be02bdb5f26ae8ce431be8415",
+      "outputHash": "sha256:6dad89fbe0f8d70c57f225fb681da346b7b25733cd9de19da1469162f6ceae8c",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -555,11 +555,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/gcp-specialist/SKILL.md": {
-      "projectionId": "sha256:76a456463d37e51b89556e7b583e85b5cf9ab613b8fbd1d67b6538ba8308797d",
+      "projectionId": "sha256:83ec4e048753e529849cd6de8c462c199c2713aa4ed95e93c16fddd51ec86492",
       "sourcePath": "skills/gcp-specialist/SKILL.md",
       "sourceHash": "sha256:6227d3fdb4481a4aeb6a91a06ba9defc5059c381f72480bbbf06e6006fac455c",
-      "inputsHash": "sha256:dbf14b0b99fbe00e09b450ee943b6091ae951baf92d61a238cad8e70c97d5313",
-      "outputHash": "sha256:c49273d667afe0029614f7b8acdf1cc20d8597de99c9c70db5c1112a9ebd3c5f",
+      "inputsHash": "sha256:5716075367c26930748e9a8885b4e947eccd4d7cca8f8b7743d2459b8f2296b2",
+      "outputHash": "sha256:ae5e2e5946305184dfa034c7223364c5d68f782b50b359288cc7a83311feadc6",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -567,11 +567,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/git/SKILL.md": {
-      "projectionId": "sha256:b1d17b89028705a57d64fddbcd25416317d2b6091112dd1465c0e080fa903f6e",
+      "projectionId": "sha256:f180846aad425ec7d4234fa80f51166363cf2b8fe06e5112de6f2d0e8fba5d98",
       "sourcePath": "skills/git/SKILL.md",
       "sourceHash": "sha256:3d51251614db7d29153bfdcd788f580278705980d2a042710056858b19ff2e82",
-      "inputsHash": "sha256:0cfbaadf4a6d224e6eb1c1ca7200e64c078a751a4a2d7a07195f6bc18d89c91d",
-      "outputHash": "sha256:d89bcb77464ca140a610f0dbc94910abf2819c7d37ac32acd24fb6351a9db228",
+      "inputsHash": "sha256:0f708715d848785df89ebd167c906d5cc950caceb2622b46e7d158fc8700db80",
+      "outputHash": "sha256:8b68ed85b0d0f7a33021acf8422cdae93829272c9c63dcc2673d147092a1e535",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -579,11 +579,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/ground-first/SKILL.md": {
-      "projectionId": "sha256:f2cc020bc681fb830532954c38ec5023cd052a3e5467dc8535056bb3cacd3e5b",
+      "projectionId": "sha256:400d57577cde7471f806ae51cfb30991bacab6c91463fcc8390fcbe2c1b6454a",
       "sourcePath": "skills/ground-first/SKILL.md",
       "sourceHash": "sha256:cd89c0d4238652b06cfb2e1788f9927b6fe5d558caf533b5a804181497acd30d",
-      "inputsHash": "sha256:5d95b40ec3d178d563c64a7a71c87effd2708944fb3b4e072bc18c773f87646f",
-      "outputHash": "sha256:5fe06d2d39621626c5186002cb9773347c0b5f051d4406741df4c9cd10efd08b",
+      "inputsHash": "sha256:b3ab3032e4a337e507d653984c6a0b338059b13473c5a096cbf3166233097df7",
+      "outputHash": "sha256:6595e3db522570475cd0f8463ac2df652cce30fd5171081fc26f253e7f027425",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -591,11 +591,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/handoff/SKILL.md": {
-      "projectionId": "sha256:e9d573058e585d560dcb0db3efbd1f1378de0f26284923fa59e22d7b0f0394d7",
+      "projectionId": "sha256:f0f61b955726bd9300962eede3f414a0d14144551b3f873badfe909df9594c67",
       "sourcePath": "skills/handoff/SKILL.md",
       "sourceHash": "sha256:f90ad3fb319ea1618f53118d8537055625ed729810bf73e84043360970579da1",
-      "inputsHash": "sha256:87d40f6cd0a8f91840b050afc0caf2d58c2975ee720d1de42ab8efc902e02858",
-      "outputHash": "sha256:5707b1a58bac504ea2aae0407eb5e6e305204034e093360174c13f7bdf393fcb",
+      "inputsHash": "sha256:961c8352165ed5a74403bfe04df8b1d1a771cd76155287430558785ffbfc3bc8",
+      "outputHash": "sha256:02cfc86a203b44488f4dafd0cba5aeb3e8ce7a54f1d8ca5665f301c085aeeb15",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -603,11 +603,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/kubernetes-specialist/SKILL.md": {
-      "projectionId": "sha256:cfab9fb8b1b54f559cf2e912f7746aa6d7e0b1db22253f0964fd15773fa36166",
+      "projectionId": "sha256:3e2eea30b7b393eefbf5f0aa3f39d433e596a6dcebd6a65bf069e1fce09e6f2b",
       "sourcePath": "skills/kubernetes-specialist/SKILL.md",
       "sourceHash": "sha256:9ae1cd6606d3b058aacbb9e7dc225d343d14424aa7d1c5aaa92342d9a1dca9bf",
-      "inputsHash": "sha256:fa8e6cdd3388ebb46ba58e7f9e1683b7f38b51bac2033390553076a7088ff645",
-      "outputHash": "sha256:f4d4235ed34a67737bf49ee8f2bc3fba8f1b6c645548bae5ff12311ae277e45c",
+      "inputsHash": "sha256:2a37c28588989eca0f631098b3034ca871cecf9d16efc8df8cef959c335d265e",
+      "outputHash": "sha256:8ee3b51cd3f23711da459e8838e64cfded8212febdb3da9acf7df4e81b1b113f",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -615,11 +615,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/language-review/SKILL.md": {
-      "projectionId": "sha256:a8f0d68a86406bdb84e8b70fcd120b0f466c79abd4c0b582fed4ed73a6e56706",
+      "projectionId": "sha256:2e85698146d80d0be43adde7b99fcced147b0a2540c14c04346ed66f130b539d",
       "sourcePath": "skills/language-review/SKILL.md",
       "sourceHash": "sha256:11eadaf36ae7c92c2b7c5206fb420b3878fb6088145cc1ec002e329ad371edf1",
-      "inputsHash": "sha256:dfc15c6997cc136b8b60e08f8da0e87651a90d4c82f9abd4104920c6925487a5",
-      "outputHash": "sha256:13f4dafc02b3929e33b142682fed5593e5d6fd15c313e7c2ed6c80aaeb9ee122",
+      "inputsHash": "sha256:1ba80fdb73b97e060537f2a1fecd8e5a1330f8f4a57f1d8ea0f3d40e8d14dc77",
+      "outputHash": "sha256:a59f08776df0f6e8b562aec51d1aef9fa02f5fa6a14e7db9a10cf34b5f9abded",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -627,11 +627,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/local-attest/SKILL.md": {
-      "projectionId": "sha256:6a7a940b18411d57b73ffbc2642789899bb6779df99827c0c51f62d913176bac",
+      "projectionId": "sha256:481b88a94dc79d98a881cdd0b5f4ff116cc2f0c892fd2b245efab4deef898139",
       "sourcePath": "skills/local-attest/SKILL.md",
       "sourceHash": "sha256:9296c936c3f39e38d61bbe5311fc9e7682b8b84867c45ec2264731a7a86deed3",
-      "inputsHash": "sha256:abfb071db9ef7d1ae3b7e3f8f01a6b7c2615914f20e40783410e03bd81755317",
-      "outputHash": "sha256:29cfcc37086ce428a712aaa64de12c4629582166b6d9955257e3fe55a31d3c15",
+      "inputsHash": "sha256:857675e30baced25c70baaea8a15b62114c0a18e7e23a85932e2adaa21b28c31",
+      "outputHash": "sha256:129339040eeef82563bfd4ed4e22ab21b1dc777cfeaadd9eeedbaeb8ffec348c",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -639,11 +639,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/peer/SKILL.md": {
-      "projectionId": "sha256:cc33894dabd6db4edb7959ff712de31365db7fe4321e66cb18f190634751bfc9",
+      "projectionId": "sha256:166b0ae4ebcb7ddf3bf10e3c60802a27a15ba45d1d8a7011ec5101afba1aa72e",
       "sourcePath": "skills/peer/SKILL.md",
       "sourceHash": "sha256:18655e7af136e54126d895168e36ac5bedda908a765f000f0cd3a45043023ecb",
-      "inputsHash": "sha256:b03ace55e0e78de6a5197609d848b51af6e6f623003e0c02775dc664903370f7",
-      "outputHash": "sha256:157f9088c427287228ad9f3b0c106afd3e08071bf33ee822aacbf7d25ff4e5b9",
+      "inputsHash": "sha256:1555af82864e3c84b2652365770d05a17220eda805e816fe0e5abc68de522e4a",
+      "outputHash": "sha256:ff9c0a8be38a6f6335dbce651264857e3453847bf584e75b40dd51bf2c9de7fc",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -651,11 +651,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/plan-grader/SKILL.md": {
-      "projectionId": "sha256:d835e77cd27b8fa6099e1af8d4c5f7d77b5fdfc5430bacfe9fdf1731332bbbf4",
+      "projectionId": "sha256:ca5630c943999f4c8cdd9c0b1bfb6a87a85db587ceb1a1433279b93d95892808",
       "sourcePath": "skills/plan-grader/SKILL.md",
       "sourceHash": "sha256:bd8176f5b69d4532b5c90486060f7534361fac465e45b1e6c165c344bc878ba6",
-      "inputsHash": "sha256:e21f99f0eb4b45ab74d55d837e3f5fd6295baa0751190a3951446572515e6877",
-      "outputHash": "sha256:e82040e18372ad36b82bac809433df7199e450affdad5e9c7962c7db4ecbc6eb",
+      "inputsHash": "sha256:bf196a101aa1cd5293dea476134f039ebec6341dc600f90683405ed07ab038db",
+      "outputHash": "sha256:12bb82f8f90bc8d3b69ffc326289ef2824a54542cb6e6b6908cb4b2cd07a6446",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -663,11 +663,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/post-pr-review/SKILL.md": {
-      "projectionId": "sha256:4627b515e8587077adabe080a6a975485a79bf216acf34c46fc6d03236203441",
+      "projectionId": "sha256:ff13444deeb4d23483bd071a056104cb44a3248870be38e70fc4d1c9b4c6a794",
       "sourcePath": "skills/post-pr-review/SKILL.md",
       "sourceHash": "sha256:feffcbd65f881a2fd4c9e21b0d36e9174697a3e620f33b9f20a1cae3834900fa",
-      "inputsHash": "sha256:baf18a74db638757899e29298aaae0bd44dba1ce4fe8e1e4bdf4d7bff42c72d0",
-      "outputHash": "sha256:32b845bca9f1657faabacc3e43d709cd6311570e519666f1724fcaf57011722d",
+      "inputsHash": "sha256:d90ab36904dddb756b48a7d059ba97115f30f16fc9ff40188eb482fc0aa22e4e",
+      "outputHash": "sha256:0178e1024e3fef479f6d452104da65ac264717f5e51a36831c1832f04fb7827a",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -675,11 +675,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/pr-conductor/SKILL.md": {
-      "projectionId": "sha256:5486c5d248797b28e8a7887c2241f92d4b1f1f5307078cc428ffa3fe93d17d53",
+      "projectionId": "sha256:a7ae48fb1593bca54a3e7243afc6809d17994a03e99fbe44e32310ade1f6327b",
       "sourcePath": "skills/pr-conductor/SKILL.md",
       "sourceHash": "sha256:d4a1ca150d5e4d7b25af20077110e164affa84a07ef22f70dffba557ad5d7d19",
-      "inputsHash": "sha256:ea0d152ce506856e4342629854c888078d4ef4940bccb1b940f4ea10374c911c",
-      "outputHash": "sha256:ec2884fe607e6f16be24b0e710d3bcc0f8c68784e9918ffa0bfdb4f6c143b7d1",
+      "inputsHash": "sha256:cfb34d39ab3a48f95d785ab4ceed9920c2630af6a218ba934e50c85b38a0866f",
+      "outputHash": "sha256:19f9bcac4962af6d6d352d015a5a213b5bf7781979170dc5ee15629890f24a89",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -687,11 +687,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/project-sync/SKILL.md": {
-      "projectionId": "sha256:585d6d1d424f4714a4b54faaa9df51503e4e2594e880b9382eab931caa5e5f68",
+      "projectionId": "sha256:fc8c980a99dae52b786f2dd0420aad31c8e57cc4bf29ca4c08d5ffab3542e641",
       "sourcePath": "skills/project-sync/SKILL.md",
       "sourceHash": "sha256:ac00afc564cbd1a8131d487b7728a9835ab190162dcb5cb8462b8d38c7eb91ca",
-      "inputsHash": "sha256:cc7fb97d6a15a15f33ae21c4a8baa4384c4e55e8a1ad29da0eb48369f46c71ba",
-      "outputHash": "sha256:f1086186f9e46ef7932b5dc091f8b5dd210f083c4ed4b865ccd4ec88a5d110f6",
+      "inputsHash": "sha256:51de17979224dc85b2833058530ca46b03d6e4c2465cf4ba1b047367567114e5",
+      "outputHash": "sha256:300b1e098567aa5a20c73d7a3c582dfd0f40b61aa3c149ef86cf23c8eaa223ae",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -699,11 +699,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/pulumi-specialist/SKILL.md": {
-      "projectionId": "sha256:f6c457f60f3d13ea3d82d60c7e8e0ea863bec0ece485c963cc92fa76a02ac987",
+      "projectionId": "sha256:3c0f5a01ac52fd2d2bc9c4648eb81a271855a9029b482d4e5f36b5847942586f",
       "sourcePath": "skills/pulumi-specialist/SKILL.md",
       "sourceHash": "sha256:9fdc6e451c8e18bb65e7c878ff6f540c4abbd6d3d320ccf2e73a88c2e5ad68a5",
-      "inputsHash": "sha256:af5895a252717c59441b11e526cd7d7859ced0cdcb092969fbe7c589ca1bceb9",
-      "outputHash": "sha256:327c3513449fa964848d0192dc9b1262a10b05592d19f2f0999520a3e31bde38",
+      "inputsHash": "sha256:81396b8862caa2ae0ce83d8cb2911ebbf1e33861bc4f43d77031e413b7374324",
+      "outputHash": "sha256:f0ac6da3899dfd4202f22db258dcec1bf20d3bf629c604b117f575121191dbd2",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -711,11 +711,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/quality-review/SKILL.md": {
-      "projectionId": "sha256:9fcd814e48c9839a25b35af08ede142f1452b0932b889061d92f3c20315812f1",
+      "projectionId": "sha256:0b23dbf9f5b48060b2756c9163089c770e03a4b00e5e78f0c62dee28654dc0e1",
       "sourcePath": "skills/quality-review/SKILL.md",
       "sourceHash": "sha256:5716fc812883b177736abab0e26b70f465bc0bcabd237246558dcf37569b162f",
-      "inputsHash": "sha256:c546348ccfc83e59e6cd2e9dc2279d5cd8672cadce0b7bbf307b36baaed5c224",
-      "outputHash": "sha256:533de0f625c1cb9e220d1d5a5407be576c0fd2fe36b018df6aa36306d7c259b5",
+      "inputsHash": "sha256:562439e5b15d7fea49342dc69a8934c8df2e33d801df7a7abfa4c8c8985296fb",
+      "outputHash": "sha256:7fb5810d8beee22f2768f750082eae8985d6bfc12739059b9a6611705f44fe97",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -723,11 +723,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/release-conductor/SKILL.md": {
-      "projectionId": "sha256:33912b70e8bc233b0e0816589c9d8f841aef5c9d7ab8041c33184116b187e5a2",
+      "projectionId": "sha256:8890ded0ed2e281e5b91be21e47e7a197708d18206ebbe0f339aafc746beac6e",
       "sourcePath": "skills/release-conductor/SKILL.md",
       "sourceHash": "sha256:3dcc70c4eecf3a4a4db1eef3aeb47ce15a9e7c8c6452776d209169e12cd5b97e",
-      "inputsHash": "sha256:b90addc0e4d50cae597c76ae39212b3ef145d45e28d1c7718dcbd6bbdd7fcf76",
-      "outputHash": "sha256:9bac4840c97c6e7dddbbc1f73f795bc3660f8ad99c811f132269244e8f3c1ff4",
+      "inputsHash": "sha256:484369b28969cc8c4e457bd5ebd95ef5a5dd77c49f8d86b38a3a359505fc5734",
+      "outputHash": "sha256:ff1f1d369ffaabe509df7bec637a6b684a3ba051e96ab9e7dff0f7ce1cfdd423",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -735,11 +735,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/reproduce-bug/SKILL.md": {
-      "projectionId": "sha256:3d3c389cb26c4a680239c8ffd5d8aa7fa5917da2d5b89e2bcae068bf65b678ae",
+      "projectionId": "sha256:7c0b2299aeee80c52680706db87c9902dec4dd165173b0cb756d135b61f9eb01",
       "sourcePath": "skills/reproduce-bug/SKILL.md",
       "sourceHash": "sha256:69d4d6d54331f67fdfb41fd35518cce1393b915ed16bf2937309185e45dfefce",
-      "inputsHash": "sha256:17f0ced69d163ccd713a18e43b7dcefbd9670d98bc4b92d7cf9ee459e3019e5b",
-      "outputHash": "sha256:a421fc48d283d9b4fcec19a4d5cdba9b418975dcccfbe4742acf2b2e8533c933",
+      "inputsHash": "sha256:4e7de9db7e87664ca869e37804af7e5ba372773fb4635ec76f41a74027f89672",
+      "outputHash": "sha256:f2efaaec2b1fa90619fbf699c1ce814fb12a4d1cac2355d24e0204ffb18dcd64",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -747,11 +747,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/review-pr/SKILL.md": {
-      "projectionId": "sha256:a0ed83d76a54be1710d4c6d655c9ca24d3c21d84874c77f03bcd12a3fcb407cb",
+      "projectionId": "sha256:bfe0d8e900e2398fac90fd674bb5442841bb8ce295875679241fbe93bb28e3fc",
       "sourcePath": "skills/review-pr/SKILL.md",
       "sourceHash": "sha256:b2ee629cb3aced86c6a3b1aaf4a0aa9ccc7251fadba6dcf701583e4af3e8d184",
-      "inputsHash": "sha256:f9fd743a3fd9525bc6a8e2e5bb2d8cfe6c9161c32f4c873667e98ace7d3c1a6a",
-      "outputHash": "sha256:00641b11ecc1c1acfe7cbaea6109e9eccbf8e7d8c23cfe1c7c51594fe0d44b82",
+      "inputsHash": "sha256:8ce24ff547ae25815f454f410189bc70cab31220098c3aacddd4bd8c55e6ac55",
+      "outputHash": "sha256:3741af7097471d3d3aab66d88df4e57d5ed00950be345d144438c82f18415a30",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -759,11 +759,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/review-prs/SKILL.md": {
-      "projectionId": "sha256:7c1623934181d2f26d0857729cca5978c3a5ce02c9e5c7a7532b9bcfac8d2f41",
+      "projectionId": "sha256:e2fbdc0231f4e9d27fe0ee8a9d483565d19701a172be887d1885d6dfc638c220",
       "sourcePath": "skills/review-prs/SKILL.md",
       "sourceHash": "sha256:9c0b037d0bea5738a16d596bef1b798e5ab1508ba2585661271d5eb81d907283",
-      "inputsHash": "sha256:935a3b6095579e284023590c0661088d4937d32f0cbaaf68884fcd8e0534624b",
-      "outputHash": "sha256:9bdb75af296c45af0ea7ea90abe1d5c8cab005030d6946652024c12fb3e111f9",
+      "inputsHash": "sha256:8fae86fae35d5903ade6c677bc77ca0f502824b4922d4f88ad83fa2cb11a2049",
+      "outputHash": "sha256:b4db7cbdf1d68d40e5f8c5d352838cb16d733670e90db26911a94b5ac5cd3e80",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -771,11 +771,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/rollback-prod/SKILL.md": {
-      "projectionId": "sha256:c71e7e45910c67bdfd3d40890dc5acac2b5eebdde614c944eaa270a114d4c33f",
+      "projectionId": "sha256:71d358ddc980e00860d3e13c7205c28840a9a7a9adf852006ba23588e4a6e6b0",
       "sourcePath": "skills/rollback-prod/SKILL.md",
       "sourceHash": "sha256:64dea263bfad0ef873c2abfbdd6078d86dcbf0951533a604fbee246bd6917775",
-      "inputsHash": "sha256:41fad71919c42b7d403a1cd0552d56532c72e56900043674fefab97894a16fb3",
-      "outputHash": "sha256:40c25d7419afb12bdbe57bf7ab3f7683c3b17d7a20e19256c7127ec82cccf8d5",
+      "inputsHash": "sha256:bac7460577696c00614b1779faaf5a56f6f8168a251511f09c8f7a7a6774217f",
+      "outputHash": "sha256:af1a325a9ec23c661385f703329d640dcdf1985f8df3e035e15c438d4f538223",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -783,11 +783,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/security-audit/SKILL.md": {
-      "projectionId": "sha256:459fe4cce9172e3def9fb3e010525231ca8048faa044dd0046883ad9703c5ae8",
+      "projectionId": "sha256:9aee2b5cafaefce87613c96d9f705f3aead0c19bcb7782ef3ffad80a244c4c50",
       "sourcePath": "skills/security-audit/SKILL.md",
       "sourceHash": "sha256:7aef51bc06a0218012087a6da734bd69b7d5f7f0da2cebed741d3c56cdd7497a",
-      "inputsHash": "sha256:590de456157afce35fe02eed0fd8565dea9891749c0d2e8c5b175ef4a0cf5bc9",
-      "outputHash": "sha256:80267261dafff47d18bf4db2eee414e0db4877195ada93a7b13a44a1a1d9f134",
+      "inputsHash": "sha256:62ffeae6e617f95b528b177c6c64ea48a0c1e62c76756ab2ded6e4ed82f3e051",
+      "outputHash": "sha256:2af42824296e2e818d52f43ae88b062d7103ca545798cbc7b23d645753cd3a00",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -795,11 +795,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/security-review/SKILL.md": {
-      "projectionId": "sha256:da164b16ec76b4961ae26813ab685caccca7a5293a9e6aeceeedb4cfb9d432e8",
+      "projectionId": "sha256:65e3598a8a8b9cfe2e0e58182089f3f3be1082829ae831dc7c64e61ea858227a",
       "sourcePath": "skills/security-review/SKILL.md",
       "sourceHash": "sha256:5f05ee4e4acdb82021ba836af2e91486ccf5c572e1d580e7d1aab8197ed5ccba",
-      "inputsHash": "sha256:a4315c15e71e83ce21e425a68873b036f967883a0f5b2488309d76e3bf466558",
-      "outputHash": "sha256:970dc32014036f5cf5307ce30199e6db6ee1b5923913b684d471cc21ba15172d",
+      "inputsHash": "sha256:f2f298e56dd3de81c7e0ae8be6b55e3db7c12508956a724739953ea8b2381119",
+      "outputHash": "sha256:2104531ac6b0d38e2d578e336ab40499342938a351b752cfaf74cebae7892c19",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -807,11 +807,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/smoke-test/SKILL.md": {
-      "projectionId": "sha256:ec8519fe6d3dec49fc114ec7e409739494969246f1236c22130ea2292f952607",
+      "projectionId": "sha256:a02057c96a24e005305e12bee4a929cd50d5fc6439b2ac32c621c2231aada45e",
       "sourcePath": "skills/smoke-test/SKILL.md",
       "sourceHash": "sha256:b800c87e8ce19a47477ee1fdd8d63b8e5bc4c7f7e94ec5012cfd43d9c6d3e1da",
-      "inputsHash": "sha256:d0b9ad139bd209e49bf32e12eb021b6278d3a7878f03f7b7a6c93ca575fba3ee",
-      "outputHash": "sha256:366d19f9bc1a29209c0b5437b81599d163e939b83501a2e1636f7993a5093f1c",
+      "inputsHash": "sha256:e1e14af6cb238f692b8bd5fdac2268516667ee55eb4cf80220f36436852696ca",
+      "outputHash": "sha256:52ea167b5d8f739dc6721bd9bf17b243831dc7434069ea7e0f2b86e5055de737",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -819,11 +819,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/spec/SKILL.md": {
-      "projectionId": "sha256:0ea13b25208f864c5d55c55f6ef06821ccf208258588cb4a1096adf953466167",
+      "projectionId": "sha256:3781da16b66346b68fa3ecee99e8c46a72cfde9c1bcf9ed710321dc83a526abf",
       "sourcePath": "skills/spec/SKILL.md",
       "sourceHash": "sha256:f567c65f1116ae053c3eca5e2a4ac8c8f5cfa0dfcc128efbc8f79a8f59c2cc62",
-      "inputsHash": "sha256:9531237c7d9d5d128f566a4729bfa65b598ca7829af3e6ca1c33d7fb6e0f98ae",
-      "outputHash": "sha256:31a82c66c7ab481e51a3eedcd4dc0cc9d8843d79d77d1b975465294049f4e343",
+      "inputsHash": "sha256:6a4f6dd3df496084d501d91158a57788efe485e8e0429289a2b32dc7fd0df946",
+      "outputHash": "sha256:d972f53051493301db4f6d05cf79a5d73861e6defad780eb4b07b372651d7d87",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -831,11 +831,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/terraform-specialist/SKILL.md": {
-      "projectionId": "sha256:2b0aa6e232496ecbe89648505b27a93ca6143652691d0cc63f1a96ac7c76e96e",
+      "projectionId": "sha256:02a09554fe8207321304a1c3191ee3de5ce27ad1d905572d6705ff90b226a385",
       "sourcePath": "skills/terraform-specialist/SKILL.md",
       "sourceHash": "sha256:a96ca5b2466d445bf05b4743dd2827aff4c76295eccf04e8731ad3510fe830a1",
-      "inputsHash": "sha256:0074bdfe62caf97a30a5413f218d0ac66e208baeed1a5575891395a235cc06f5",
-      "outputHash": "sha256:d5e7b4a7ea99407264d6e99f57bfd6c10dc70f525f548efc4b5ba040fa69e25b",
+      "inputsHash": "sha256:c6ce0860664ff976733daa284babc74f57c2926f8ee76645909e5ce0005a024a",
+      "outputHash": "sha256:8e1719bfaab2696f6ed5f70bd3f802dc8287bf686e5febaf6c9eef3ea07d22c5",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -843,11 +843,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/terragrunt-specialist/SKILL.md": {
-      "projectionId": "sha256:cf58233e050d708bc4c58d0c96754d6f274c7bb6d1e856ffbb26334090958e8d",
+      "projectionId": "sha256:eeaee4b81c0b42a5cda98d14bc1a53db99890476aee5e831da4c23ce0305e6e0",
       "sourcePath": "skills/terragrunt-specialist/SKILL.md",
       "sourceHash": "sha256:249f2d1ca51fd4b76ae4fbe61e22ef403b76396e7f1c0e6b511a3dd02c69c473",
-      "inputsHash": "sha256:f04ce4a7b006f2f59f5efce6208bb44229924fc8f8f809b9ec74dc8182f7cefe",
-      "outputHash": "sha256:95a5972541ed44ee6995cc6024d7ea15833c7ef023f4d81c091e9da754dc3e9f",
+      "inputsHash": "sha256:dced622d8c76bc02c16487b4968e69d45ca25956bf333361e128576bd2f10e8f",
+      "outputHash": "sha256:7dcd1de1e08fc0e6b31fee031376c50f6756817704fb65a02beb4401dfa0343b",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -855,11 +855,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/validate-spec/SKILL.md": {
-      "projectionId": "sha256:c84d9b0c4f2c8923ad10108d0342467bfefe07c2893e9c23de29fd4ab48ad4b1",
+      "projectionId": "sha256:32b0df628a3236fe17004f54daee5525f5911372daec14ef1bcc3ef92b9b1598",
       "sourcePath": "skills/validate-spec/SKILL.md",
       "sourceHash": "sha256:1626729e67e84c766b75e5730321c45824f2f58d83c55881a6ff0e02793c9a68",
-      "inputsHash": "sha256:24e7b6fab99f20d81d0cdd276c98bdb9d6e683a4a6afe976acb90a3d85e2de56",
-      "outputHash": "sha256:3f26b6f95ae0ddc64c74775d45b5521ab4e8a92cfd90854104629e20b0557608",
+      "inputsHash": "sha256:0a7b07d33ac18de589ca7e6e0220139b8c955da5d24475f569b3272c28517b38",
+      "outputHash": "sha256:1e30c5b1841b596b0ba29a2ba15799329d656f319d29e922769329bb71de4b56",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -867,11 +867,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/veracity-audit/SKILL.md": {
-      "projectionId": "sha256:1e456ef274c7b86f191b2efd22ff2c51e1f041088f52c24978b3b73e0022fdc9",
+      "projectionId": "sha256:8aba01f1cb2e3dd2480ad520b3c93d49e1365336152c4ca8e049bffc94fd749d",
       "sourcePath": "skills/veracity-audit/SKILL.md",
       "sourceHash": "sha256:ec97ffd558144f83ae4007f3f489894dc7629500abda5ce0215b539b8ca707df",
-      "inputsHash": "sha256:837e0cf4dc41959f891749eb91d93b8ee05368be97a10ce45eac4ce0073e7c60",
-      "outputHash": "sha256:240f0c21f8b068acd30cfc219fff8e0ed7007000e93485d6b62faecd22c90f7c",
+      "inputsHash": "sha256:53f4130cc13c09fa4f30ff03e095563b4ccc24e7f7b447bdf17247083624f590",
+      "outputHash": "sha256:4a146ca273cef44a6777f76e8f4d26c3e94a56527e5f8e5d84f4680982f19d47",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
@@ -879,11 +879,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/yolo/SKILL.md": {
-      "projectionId": "sha256:4c8ceb6db8d0ce8be08ef03e0f89c918a2f1e6999f6b036750af90f694e3125f",
+      "projectionId": "sha256:f9479754016b3261867d88ab31ec709654ff9f2a11ac18079f493412027367e1",
       "sourcePath": "skills/yolo/SKILL.md",
       "sourceHash": "sha256:28967c2d80123788e5c32f42981945a5b79ca9dba8afdd467ea202fdc253531f",
-      "inputsHash": "sha256:391e4b0a33d74976b03528364c61d90e023a57043439206807f546b70dd00abb",
-      "outputHash": "sha256:d2b53f8437906c8399e97636500a0e1840e7cd9b5168c62bcb126041caa2a5ce",
+      "inputsHash": "sha256:aa88ee3db15d326dfe752bbaf45aa0ba842f9ca2a2f68bbec0dae31dd403a518",
+      "outputHash": "sha256:39b2e81362270449593afcedbad5d2f243abd530d281d4a1f126a579aa0f19a1",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",

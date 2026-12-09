@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:9341f4c2dc7dfda0a2ebe6a42a3a6bb6a515f8efbab11bd5cb40b2b37358e40e source=commands/pre-pr.md — do not edit directly
+# dotbabel:generated projection=sha256:69b9bd83c16f468fa59f59add729e455ce68dd8b5add35a87f160652d0a5b303 source=commands/pre-pr.md — do not edit directly
 argument-hint: "[base-branch] [--conductor] — default: origin/main"
 description: |
   Pre-PR quality gate: simplify changed code, security-review the diff, run the quality profile, and surface a go/no-go summary before opening a pull request.

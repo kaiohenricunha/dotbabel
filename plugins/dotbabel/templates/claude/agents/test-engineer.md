@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:da24638f8dd8fdf367fd98f1a74c3056d68b902390cf67df9a5256c50a8b6318 source=agents/test-engineer.md — do not edit directly
+# dotbabel:generated projection=sha256:d09503ab41d75197266bc6b2b41988dce40b73c07541672875202ddb6ead03ea source=agents/test-engineer.md — do not edit directly
 description: |
   Use when writing tests, auditing test coverage, fixing flaky tests, or setting up test infrastructure. Triggers on: "write tests", "add test coverage", "fix flaky test", "integration test", "test suite", "coverage report", "missing tests", "test CI". Uses sonnet — test design benefits from reasoning about edge cases and failure modes; sonnet balances depth and speed.
 model: sonnet

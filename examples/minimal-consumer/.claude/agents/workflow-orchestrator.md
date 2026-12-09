@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:cd4f7664782344de7b7c372fd16e6211af57abd9bd2701647a01a2e58f23a0e8 source=agents/workflow-orchestrator.md — do not edit directly
+# dotbabel:generated projection=sha256:98806a91b1c0e052252322024a43f008fab6bb9089fc0c6f8aefe9898b9e4e5d source=agents/workflow-orchestrator.md — do not edit directly
 description: |
   Use when coordinating multi-step tasks that require multiple agents, managing parallel workstreams, or planning and delegating complex implementation efforts. Triggers on: "orchestrate", "coordinate agents", "parallel tasks", "multi-step plan", "delegate work", "break down", "dispatch subagents". Uses opus — orchestration quality compounds across delegated agents; poor decomposition cascades into downstream failures.
 model: opus

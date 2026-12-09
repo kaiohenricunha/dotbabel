@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:38083414d77bb0e541490b437dad608602701f3748178ae8755631445f07e933 source=agents/data-scientist.md — do not edit directly
+# dotbabel:generated projection=sha256:c94ea33c72c87b5e25f84282eaed84b4b6f0bfea486b541baf24cfcbbeb246a4 source=agents/data-scientist.md — do not edit directly
 description: |
   Use when validating statistical models, scoring formulas, or config-driven math. Audits formula correctness, boundary conditions, config-vs-code drift, and output scale changes. Read-only — surfaces findings, never modifies code. Triggers on: "validate scoring math", "check formula", "config drift", "boundary conditions", "statistical model audit", "rating algorithm review".
 model: sonnet

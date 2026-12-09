@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:53b44ec5de751ae7341ed8c5f3a0eb8a5cb7c2645dfe16d7f6ebed95062af0a9 source=agents/platform-engineer.md — do not edit directly
+# dotbabel:generated projection=sha256:4377fe4636d69b5468ced8f87b22bbdc7c1828567eac578084f12683f4e6b2f9 source=agents/platform-engineer.md — do not edit directly
 description: |
   Use when designing or improving internal developer platforms, golden paths, self-service tooling, or environment parity. Triggers on: "developer platform", "internal tooling", "golden path", "paved road", "developer experience", "self-service", "environment parity", "platform team", "scaffolding", "service catalog". Uses opus — platform design decisions compound over time; deep reasoning prevents golden-path choices that become maintenance burdens.
 model: opus

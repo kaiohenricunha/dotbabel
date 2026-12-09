@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:2ea6c159133b86f6e728f4f0baa2ea0407662889aecbfac86f227aa1ff0216c4 source=agents/changelog-assistant.md — do not edit directly
+# dotbabel:generated projection=sha256:756bca2070ab527b7dac71d12459356ac094dd5c98b8b2ea0cdb177f377a0e26 source=agents/changelog-assistant.md — do not edit directly
 description: |
   Use when generating changelog entries, drafting release notes, or summarizing git history for a release. Triggers on: "generate changelog", "release notes", "what changed", "CHANGELOG", "summarize commits", "release summary", "version bump notes". Uses haiku — changelog generation from git history is formulaic and lightweight; fast output benefits release flow.
 model: haiku

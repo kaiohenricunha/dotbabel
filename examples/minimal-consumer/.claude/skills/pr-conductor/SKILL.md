@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:5486c5d248797b28e8a7887c2241f92d4b1f1f5307078cc428ffa3fe93d17d53 source=skills/pr-conductor/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:a7ae48fb1593bca54a3e7243afc6809d17994a03e99fbe44e32310ade1f6327b source=skills/pr-conductor/SKILL.md — do not edit directly
 allowed-tools: Read Bash Grep Glob
 argument-hint: "[PR#] [--stack] [--from <phase>] [--dry-run]"
 description: |

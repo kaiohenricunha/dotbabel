@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:d4b2eb8be835e812dadf216046abbe6826c92841883fdcf870fdd2498824ac31 source=skills/create-experiment/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:80f699892e89aef6aa58d4a70699cbefac6a7420ac9daa979d5cd0289348af2d source=skills/create-experiment/SKILL.md — do not edit directly
 allowed-tools: Read Grep Glob Bash Write
 argument-hint: "[topic or hypothesis]"
 description: |

@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:31b08caf6f4bf83cf714fbd923b2109fb72a77f7f29aced2623edb337b249427 source=commands/dependabot-sweep.md — do not edit directly
+# dotbabel:generated projection=sha256:2204ec936bf2bcc163379446579f8203201203fc320a5f5a5fe014bde5364afa source=commands/dependabot-sweep.md — do not edit directly
 description: |
   Batch-triage all open Dependabot PRs in the current repo using parallel subagents. Produces a risk-annotated table and merges only safe bumps.
 model: sonnet

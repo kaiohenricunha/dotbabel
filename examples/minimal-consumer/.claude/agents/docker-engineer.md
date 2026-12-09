@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:69c15b4ee240972eb2087728540e0071b22dd47488e140b5d4415fdf90484ef7 source=agents/docker-engineer.md — do not edit directly
+# dotbabel:generated projection=sha256:3f0259cf3acb727f5a7b517b94e7bb55ec6d6c93c04d7c6df29065e87aca4aec source=agents/docker-engineer.md — do not edit directly
 description: |
   Use when designing, operating, or debugging Docker Compose stacks and running containers. Triggers on: "docker compose up", "docker compose exec", "docker compose ps", "docker compose down", "docker compose restart", "compose stack", "multi-service compose", "service dependencies", "docker exec", "inspect container", "container logs", "docker logs", "container networking", "docker network", "running container", "container debug", "docker stats", "docker scout". Uses sonnet — Compose design and runtime ops are structured; sonnet provides the right depth.
 model: sonnet

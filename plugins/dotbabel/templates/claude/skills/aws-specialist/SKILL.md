@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:b45c2d09e877ca75f46cc7a7b5dec5b7b9203ef0130b458db8e005be6b5e988d source=skills/aws-specialist/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:5ced08f4a0dec1825cb5553f3a277ae679b375764d54979c9b9139db0499ab95 source=skills/aws-specialist/SKILL.md — do not edit directly
 allowed-tools: Read Grep Glob Bash
 argument-hint: <account context, service, or problem description>
 description: |

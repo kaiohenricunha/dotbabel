@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:cc33894dabd6db4edb7959ff712de31365db7fe4321e66cb18f190634751bfc9 source=skills/peer/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:166b0ae4ebcb7ddf3bf10e3c60802a27a15ba45d1d8a7011ec5101afba1aa72e source=skills/peer/SKILL.md — do not edit directly
 allowed-tools: Bash Read Grep Glob dotbabel_peer execute
 argument-hint: main | advisor [CODE] | ask TEXT | heads-up NOTE | send ROLE TEXT | queue | status | unpair
 description: |

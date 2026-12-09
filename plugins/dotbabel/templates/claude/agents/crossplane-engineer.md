@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:10a6e6adc438b48be3dc21a5c535be4ea94aa2bb7843013c8b701496b61e7abe source=agents/crossplane-engineer.md — do not edit directly
+# dotbabel:generated projection=sha256:51b40217f413606c81c175b326235f5839506e575208a35aa19795cef40a05df source=agents/crossplane-engineer.md — do not edit directly
 description: |
   Use when designing, debugging, or reviewing Crossplane configurations and Kubernetes-native IaC. Triggers on: "Crossplane", "XRD", "Composition", "CompositeResource", "Claim", "managed resource", "provider config", "ProviderConfig", "composite resource definition", "Crossplane package". Uses sonnet — Crossplane Composition authoring is well-specified; sonnet covers the depth needed.
 model: sonnet

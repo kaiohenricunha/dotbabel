@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:1e456ef274c7b86f191b2efd22ff2c51e1f041088f52c24978b3b73e0022fdc9 source=skills/veracity-audit/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:8aba01f1cb2e3dd2480ad520b3c93d49e1365336152c4ca8e049bffc94fd749d source=skills/veracity-audit/SKILL.md — do not edit directly
 allowed-tools: Read Grep Glob Bash Agent
 argument-hint: audit | score-check | gate-check | source-trace <label> --config <path> --quality-config <path> --pipeline-dir <path> --scoring-dir <path>
 description: |

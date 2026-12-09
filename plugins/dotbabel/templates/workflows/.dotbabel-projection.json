@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "toolVersion": "4.5.0",
+  "toolVersion": "4.6.0",
   "entries": {
     "ai-review.yml": {
-      "projectionId": "sha256:a38503c001abe1cedafb7ba99ac5cd639f99924351eafa1cbac4fe0b048362fd",
+      "projectionId": "sha256:3eaebc45e6717fbf7af9fe198a45a83f8ec883abc7e924472b61a2efe59aff9f",
       "sourcePath": "plugins/dotbabel/src/model-intelligence/workflows/ai-review.source.yml",
       "sourceHash": "sha256:146f5bfbb58a0f8eb29a3f5c17d1af3a1bdea68d698487d3c61df6cb80d5fb78",
-      "inputsHash": "sha256:36da0a5a4697b2841f59512dfcff156e511447229f82abc1a9f84153945b84df",
-      "outputHash": "sha256:e89b5bae92971b09b87efc7d5ee2f7d4fa7bbff579fcc2041d0c1d0780edb0d0",
+      "inputsHash": "sha256:4d367104e5562b749ffd9b5a1c3c7823c9c6fee87ad3ad0f4ed2a6866526886d",
+      "outputHash": "sha256:ca9bb8c5b72f443b1425d7832f93e17b4ff4aebbcc967d9b7038588141db7669",
       "runtimeId": "claude",
       "artifactKind": "workflow",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",

@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:30030792c7d69331e5f9bba8d9f124719783d794db5220c778cf5688743e3552 source=agents/devops-engineer.md — do not edit directly
+# dotbabel:generated projection=sha256:9956b41675e50a5434da4f1aca9ec660bf56df06aa21ba0bde9be32b01e901b9 source=agents/devops-engineer.md — do not edit directly
 description: |
   Use when building or improving CI/CD pipelines, release workflows, build automation, or developer tooling. Triggers on: "CI pipeline", "CD workflow", "GitHub Actions", "build automation", "artifact", "release workflow", "environment promotion", "pipeline stage", "deploy pipeline", "lint CI". Uses sonnet — CI/CD pipeline work is structured and iterative; sonnet matches the workload.
 model: sonnet
