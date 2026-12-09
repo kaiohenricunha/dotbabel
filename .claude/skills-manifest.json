@@ -361,7 +361,7 @@
     {
       "name": "yolo",
       "path": ".claude/skills/yolo/SKILL.md",
-      "checksum": "sha256:0d81dbd88ee970db78707eff8bba36a04e11bdc93f4f68e384ca36be8dd39ca3",
+      "checksum": "sha256:c7200ae8e62d502814fa559e07659c7dbf84d49505202f494981ffc71974484e",
       "dependencies": [],
       "lastValidated": "2026-10-23"
     }

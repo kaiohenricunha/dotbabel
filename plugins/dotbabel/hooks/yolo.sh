@@ -23,8 +23,10 @@
 #              guard-destructive-git.sh itself. It never returns
 #              updatedPermissions: nothing outlives the grant.
 # prompt       Shows the owner a live grant at each prompt, or warns of a
-#              grant file that no typed /yolo backs.
-# session-end  Removes the session's grant.
+#              grant file that no typed /yolo backs. When a grant ends without
+#              `/yolo off` (it expired, the gate removed it, or a command removed
+#              its file), it shows one "YOLO off" line at the next prompt.
+# session-end  Removes the session's grant and its notice marker.
 #
 # Limit: the hook and the agent run as the same user, so nothing here is a
 # hard boundary. A session that can write files with no dialog can also forge
@@ -39,12 +41,14 @@
 # turns an allowed call into a prompt, so the skill text carries the same stops.
 # The session's own permission surface (settings files, .claude/hooks/,
 # ~/.claude/, the grants) keeps its dialog too: a change there would outlive
-# the grant. The one exception is `rm -f` of the session's own grant file,
-# which is how the skill ends the grant.
+# the grant. The one exception is `rm -f` of the session's own grant file:
+# removing it only gives up the grant, and the prompt entry then shows it.
 #
 # State: $DOTBABEL_YOLO_STATE_DIR, else $XDG_STATE_HOME/dotbabel/yolo, else
-# ~/.local/state/dotbabel/yolo. Each permission call also removes expired
-# grants, grants whose file and session_id disagree, and grants of a session
+# ~/.local/state/dotbabel/yolo. A grant is <session_id>.json; its notice marker
+# <session_id>.notice lives from the grant until the owner has seen that the
+# grant ended. Each permission call also removes expired grants, grants whose
+# file and session_id disagree, and the grants and notice markers of a session
 # that the Claude Code session registry ($CLAUDE_CONFIG_DIR/sessions) shows
 # with no live process.
 
@@ -55,11 +59,13 @@ SID_RX='^[A-Za-z0-9_-]{1,128}$'
 MAX_SECONDS=86400
 USAGE='Usage: /yolo --for 2h|90m [--merge|--no-merge] [scope], or /yolo off'
 
-# The prompt entry runs at every prompt: with no grant on disk, stop before
-# any work.
+# The prompt entry runs at every prompt: with no grant or notice marker on
+# disk, stop before any work.
 if [ "${1:-}" = prompt ]; then
-  set -- prompt "$STATE"/*.json
-  [ -e "$2" ] || exit 0
+  for f in "$STATE"/*.json "$STATE"/*.notice; do
+    [ -e "$f" ] && break
+  done
+  [ -e "$f" ] || exit 0
 fi
 
 INPUT=$(cat)
@@ -122,7 +128,7 @@ parse_args() {
     P_ERR="--for is required. $USAGE"
     return 1
   fi
-  P_SCOPE=${P_SCOPE:-the current task in this session}
+  P_SCOPE=${P_SCOPE:-the tasks the owner sends in this session}
   if [ "$P_SECONDS" -le 0 ] || [ "$P_SECONDS" -gt "$MAX_SECONDS" ]; then
     P_ERR="The lifetime must be more than 0 and at most 24h. $USAGE"
     return 1
@@ -151,7 +157,7 @@ grant() {
 
   parse_args "$(field .command_args)" || block "$P_ERR"
   if [ "$P_OFF" = 1 ]; then
-    rm -f "$file"
+    rm -f "$file" "$STATE/$SID.notice"
     context "YOLO GRANT REMOVED for session $SID. Every permission default is back: each dialog and each ask rule prompts again."
   fi
   local scope=$P_SCOPE seconds=$P_SECONDS merge=$P_MERGE
@@ -169,6 +175,7 @@ grant() {
     rm -f "$tmp"
     block "Cannot write $file, so no grant was written."
   fi
+  (umask 077 && : >"$STATE/$SID.notice")
 
   local yes=no
   [ "$merge" = true ] && yes=yes
@@ -220,14 +227,18 @@ clock() {
 
 prompt() {
   [[ $SID =~ $SID_RX ]] || exit 0
-  local file="$STATE/$SID.json" now expires
-  [ -f "$file" ] || exit 0
+  local file="$STATE/$SID.json" notice="$STATE/$SID.notice" now expires
+  if [ ! -f "$file" ]; then
+    [ -e "$notice" ] || exit 0
+    rm -f "$notice"
+    message "YOLO off: the grant of this session ended. Every permission default is back. Type /yolo --for <duration> to start a new one."
+  fi
   now=$(date +%s)
   expires=$(jq -r '.expires // empty' "$file" 2>/dev/null)
   if typed; then
     [[ $expires =~ ^[0-9]+$ ]] && [ "$expires" -lt "$T_EXPIRES" ] && T_EXPIRES=$expires
     if [ "$T_EXPIRES" -le "$now" ]; then
-      rm -f "$file"
+      rm -f "$file" "$notice"
       message "YOLO grant expired. Every permission default is back."
     fi
     local yes=no
@@ -235,7 +246,7 @@ prompt() {
     message "YOLO active until $(clock "$T_EXPIRES") · merge: $yes · scope: $T_SCOPE · /yolo off to end it"
   fi
   if [[ $expires =~ ^[0-9]+$ ]] && [ "$expires" -le "$now" ]; then
-    rm -f "$file"
+    rm -f "$file" "$notice"
     message "YOLO grant expired. Every permission default is back."
   fi
   message "Warning: a YOLO grant file exists for this session ($file), but no typed /yolo in this session backs it, so the permission gate ignores it. If you did not type /yolo, something wrote it: remove it and check what did."
@@ -266,6 +277,15 @@ prune() {
     gsid=${row%%$'\t'*}
     gexp=${row#*$'\t'}
     if [ "$gsid" != "$base" ] || ! [[ $gexp =~ ^[0-9]+$ ]] || [ "$gexp" -le "$1" ] || ! session_live "$gsid"; then
+      rm -f "$f"
+    fi
+  done
+  for f in "$STATE"/*.notice; do
+    [ -e "$f" ] || continue
+    base=${f##*/}
+    base=${base%.notice}
+    [ "$base" = "$SID" ] && continue
+    if ! [[ $base =~ $SID_RX ]] || ! session_live "$base"; then
       rm -f "$f"
     fi
   done
@@ -435,7 +455,7 @@ permission() {
 # ---------------- session-end ----------------
 
 session_end() {
-  [[ $SID =~ $SID_RX ]] && rm -f "$STATE/$SID.json"
+  [[ $SID =~ $SID_RX ]] && rm -f "$STATE/$SID.json" "$STATE/$SID.notice"
   exit 0
 }
 
