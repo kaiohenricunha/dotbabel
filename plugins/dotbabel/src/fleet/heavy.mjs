@@ -134,6 +134,107 @@ const SCRIPT = /^(test|coverage|attest|mutation|e2e)([:._-][\w:.-]*)?$/;
 const INTERACTIVE_SCRIPT = /watch|dev|serve/;
 const isHeavyScript = (name) => SCRIPT.test(name ?? "") && !INTERACTIVE_SCRIPT.test(name);
 
+const PYTEST_VALUED = new Set([
+  "-k",
+  "-m",
+  "-o",
+  "-c",
+  "-p",
+  "-W",
+  "-n",
+  "--numprocesses",
+  "--rootdir",
+  "--confcutdir",
+  "--junitxml",
+  "--cov",
+  "--cov-report",
+  "--cov-config",
+  "--cov-fail-under",
+  "--timeout",
+  "--tb",
+  "--maxfail",
+  "--ignore",
+  "--ignore-glob",
+  "--deselect",
+  "--basetemp",
+  "--log-cli-level",
+  "--dist",
+]);
+
+/** True when pytest targets one single .py test file in one process (no xdist > 1, no coverage). */
+function isSingleFilePytest(args) {
+  const targets = [];
+  for (let i = 0; i < args.length; i += 1) {
+    const a = args[i];
+    if (a === "--") {
+      targets.push(...args.slice(i + 1));
+      break;
+    }
+    if (a === "--cov" || a.startsWith("--cov=") || a.startsWith("--cov-")) return false;
+    if (a === "-n" || a === "--numprocesses") {
+      const v = args[i + 1] ?? "";
+      if (v !== "0" && v !== "1") return false;
+      i += 1;
+      continue;
+    }
+    if (/^(-n|--numprocesses=)(.+)$/.test(a)) {
+      const v = a.replace(/^(-n|--numprocesses=)/, "");
+      if (v !== "0" && v !== "1") return false;
+      continue;
+    }
+    if (a.startsWith("-")) {
+      if (PYTEST_VALUED.has(a)) i += 1;
+      continue;
+    }
+    targets.push(a);
+  }
+  return targets.length === 1 && /\.py(?:::|$)/.test(targets[0]);
+}
+
+const GO_TEST_VALUED = new Set([
+  "-run",
+  "-skip",
+  "-bench",
+  "-count",
+  "-timeout",
+  "-parallel",
+  "-p",
+  "-tags",
+  "-coverpkg",
+  "-covermode",
+  "-coverprofile",
+  "-cpu",
+  "-exec",
+  "-ldflags",
+  "-gcflags",
+  "-o",
+]);
+
+/** True when `go test` runs a targeted -run on at most one non-recursive, non-integration package. */
+function isTargetedGoTest(args) {
+  let hasRun = false;
+  let pkgs = 0;
+  for (let i = 0; i < args.length; i += 1) {
+    const a = args[i];
+    if (a === "--") break;
+    if (a.startsWith("-coverprofile")) return false;
+    if (a === "-tags" && /\bintegration\b/.test(args[i + 1] ?? "")) return false;
+    if (a.startsWith("-tags=") && /\bintegration\b/.test(a.slice(6))) return false;
+    if (a === "-run" || a.startsWith("-run=")) {
+      hasRun = true;
+      if (a === "-run") i += 1;
+      continue;
+    }
+    if (a.startsWith("-")) {
+      if (GO_TEST_VALUED.has(a)) i += 1;
+      continue;
+    }
+    if (a.includes("...")) return false;
+    pkgs += 1;
+  }
+  return hasRun && pkgs <= 1;
+}
+
 /** The heavy-command label of one simple command, or null. */
 function heavyLabel(words) {
   if (words.length === 0) return null;
@@ -172,11 +273,16 @@ function heavyLabel(words) {
   if (tool === "bats") return "bats";
   if (tool === "playwright") return words[skipOptions(words, 1)] === "test" ? "playwright test" : null;
   if (tool === "stryker") return words[skipOptions(words, 1)] === "run" ? "stryker" : null;
-  if (tool === "go") return words[skipOptions(words, 1, ["-C"])] === "test" ? "go test" : null;
-  if (tool === "pytest" || tool === "py.test") return "pytest";
+  if (tool === "go") {
+    const k = skipOptions(words, 1, ["-C"]);
+    if (words[k] !== "test") return null;
+    return isTargetedGoTest(words.slice(k + 1)) ? null : "go test";
+  }
+  if (tool === "pytest" || tool === "py.test") return isSingleFilePytest(rest) ? null : "pytest";
   if (/^python\d*(\.\d+)*$/.test(tool)) {
     const m = rest.indexOf("-m");
-    return m >= 0 && rest[m + 1] === "pytest" ? "pytest" : null;
+    if (m < 0 || rest[m + 1] !== "pytest") return null;
+    return isSingleFilePytest(rest.slice(m + 2)) ? null : "pytest";
   }
   if (["uv", "poetry", "pipenv", "hatch"].includes(tool)) {
     const k = skipOptions(words, 1);

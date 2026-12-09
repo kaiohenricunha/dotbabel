@@ -40,6 +40,11 @@ const HEAVY = [
   ["python3.12 -m pytest", "pytest"],
   ["uv run pytest", "pytest"],
   ["poetry run pytest -x", "pytest"],
+  ["pytest elt/tests/test_a.py elt/tests/test_b.py", "pytest"],
+  ["pytest elt/tests/test_a.py -n 4", "pytest"],
+  ["pytest elt/tests/test_a.py --cov=elt", "pytest"],
+  ["go test ./... -run TestBar", "go test"],
+  ["go test -tags=integration ./internal/foo -run TestBar", "go test"],
   ["tox -e py312", "tox"],
   ["make test", "make test"],
   ["make -j4 test-race", "make test-race"],
@@ -97,6 +102,11 @@ describe("findHeavyCommand", () => {
     "echo npm test",
     "grep -r 'go test' docs/",
     "cat package.json | grep vitest",
+    "pytest elt/tests/unit/test_foo.py",
+    ".venv/bin/pytest -q elt/tests/unit/test_foo.py::test_bar",
+    "python -m pytest -k foo elt/tests/test_x.py",
+    "go test ./internal/foo -run TestBar",
+    "go test -race -count=1 ./internal/foo -run ^TestBar$",
     "make build",
     "python script.py",
     "node -e 'console.log(1)'",
@@ -317,5 +327,19 @@ describe("readLaneState", () => {
   it("reads nothing before any lane has run", () => {
     const { proc } = world();
     expect(readLaneState(path.join(proc, "missing"), layout, { procRoot: proc })).toEqual({ holders: {}, waiters: [] });
+  });
+
+  it("reads prio-wait files as priority waiters and formats them first", () => {
+    const { proc, dir, info } = world();
+    fs.writeFileSync(path.join(dir, "wait-101.info"), info(101, 11, "pytest"));
+    fs.writeFileSync(path.join(dir, "prio-wait-202.info"), info(202, 22, "dotbabel local-attest"));
+    const { waiters } = readLaneState(dir, layout, { procRoot: proc });
+    expect(waiters.map((w) => [w.label, Boolean(w.priority)])).toEqual([
+      ["dotbabel local-attest", true],
+      ["pytest", false],
+    ]);
+    const text = formatLanes({ layout, holders: {}, waiters, now: 60_000 });
+    expect(text).toContain("[priority]");
+    expect(text.indexOf("dotbabel local-attest")).toBeLessThan(text.indexOf("pytest"));
   });
 });

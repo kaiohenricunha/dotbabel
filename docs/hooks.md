@@ -1,6 +1,6 @@
 # Hooks
 
-_Last updated: v4.4.0_
+_Last updated: v4.5.0_
 
 dotbabel ships eight Claude Code hooks in `plugins/dotbabel/hooks/`. `bootstrap.sh`
 symlinks all of them into `~/.claude/hooks/`.
@@ -249,20 +249,22 @@ includes a launcher for new sessions and setup for existing sessions. See the
 
 It has four entries:
 
-| Argument      | Event                 | Does                                                                                         |
-| ------------- | --------------------- | -------------------------------------------------------------------------------------------- |
-| `grant`       | `UserPromptExpansion` | Writes or removes the grant, and tells the skill the grant exists                            |
-| `permission`  | `PermissionRequest`   | While the grant lives, approves the permission dialog, except for the denylist               |
-| `prompt`      | `UserPromptSubmit`    | Shows the owner a live grant at each prompt, or warns of a grant that no typed `/yolo` backs |
-| `session-end` | `SessionEnd`          | Removes the grant of the session                                                             |
+| Argument      | Event                 | Does                                                                                                                         |
+| ------------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| `grant`       | `UserPromptExpansion` | Writes or removes the grant, and tells the skill the grant exists                                                            |
+| `permission`  | `PermissionRequest`   | While the grant lives, approves the permission dialog, except for the denylist                                               |
+| `prompt`      | `UserPromptSubmit`    | Shows the owner a live grant at each prompt, warns of a grant that no typed `/yolo` backs, and shows once that a grant ended |
+| `session-end` | `SessionEnd`          | Removes the grant and the notice marker of the session                                                                       |
 
 **The grant.** `$XDG_STATE_HOME/dotbabel/yolo/<session_id>.json` (default
 `~/.local/state/dotbabel/yolo/`, override with `DOTBABEL_YOLO_STATE_DIR`), mode
 `0600` in a `0700` directory. It holds the scope, `merge` (true or false), and
 the start and expiry in epoch seconds. `--for` is required: `--for 2h` or
 `--for 90m` sets a positive lifetime up to 24 hours. Scope text is optional;
-without it the scope is "the current task in this session". The skill resolves
-that phrase to the agreed task before work starts. Merges are disabled by
+without it the scope is "the tasks the owner sends in this session": the task
+already agreed, and each task the owner types while the grant lives. The grant
+does not end when a task ends; it ends at `/yolo off`, at its expiry, or at the
+end of the session. Merges are disabled by
 default. Merges are in the scope when the scope text says "merge" and does not say "do not merge", "don't
 merge", "no merge", or "without merging". `--merge` and `--no-merge` set it
 explicitly. A hook writes the grant because a skill cannot learn its own
@@ -283,8 +285,13 @@ past its lifetime, or no line at all makes the gate decline.
 **Seeing a grant.** At each prompt, the `prompt` entry shows the owner a
 one-line `systemMessage`: `YOLO active until 14:30 · merge: yes · scope: …`.
 If a grant file exists that no typed `/yolo` backs, it shows a warning
-instead, so a grant the owner did not start is visible at once. With no grant
-file it exits before it reads its input.
+instead, so a grant the owner did not start is visible at once. Each grant
+also writes a notice marker, `<session_id>.notice`, beside it. When the grant
+file is gone and the marker stays (the grant expired, the gate removed it, or
+a command removed the file), the next prompt shows `YOLO off: the grant of
+this session ended. …` once and removes the marker. `/yolo off` removes both,
+because the owner typed it. With no grant file and no marker it exits before
+it reads its input.
 
 **Why a `PermissionRequest` hook.** A PreToolUse `"allow"` does not clear a
 prompt from a `permissions.ask` rule. A `PermissionRequest` `"allow"` does:
@@ -332,7 +339,8 @@ prefix does not reach the gate.
 - The session's own permission surface: an edit of, or a Bash command that
   names, a `.claude/settings*.json` file, `.claude/hooks/`, `~/.claude/`, or a
   grant file. A change there would outlive the grant. The one exception is
-  `rm -f` of the session's own grant file, which is how the skill ends it.
+  `rm -f` of the session's own grant file: it only gives up the grant, and the
+  next prompt shows that the grant ended.
 - `gh pr merge` and `Skill(merge-pr)` when merges are not in the scope. When
   they are, `gh pr merge --delete-branch` passes: deleting the merged pull
   request's own head branch is part of the merge, `/merge-pr` always passes
@@ -372,8 +380,9 @@ it cannot fix and for any work outside the scope, which no hook can see.
 call it also removes the expired grants of other sessions, a grant whose file
 name and `session_id` disagree, and a grant whose session the Claude Code
 session registry (`~/.claude/sessions/<pid>.json`) shows with no live
-process. The `SessionEnd` entry removes the grant of the session that ends,
-including at `/clear`.
+process, and the notice marker of such a session. The `SessionEnd` entry
+removes the grant and the notice marker of the session that ends, including at
+`/clear`.
 
 **Fails closed.** Without `jq`, without a readable grant or transcript, without
 `guard-destructive-git.sh` beside it (for a Bash call), or on any error, the

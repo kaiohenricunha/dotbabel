@@ -120,4 +120,10 @@ lane="$here/../scripts/fleet-lane.sh"
 
 label=$(printf '%s' "$cmd" | DOTBABEL_FLEET_HEAVY_CONFIG="$heavy_config" node "$check" 2>/dev/null) || run
 [ -n "$label" ] || run
-exec bash "$lane" --name "$label" -- "$shell" -c -l "$script"
+prio=()
+case "$label" in
+  "dotbabel local-attest" | "npm run attest" | "pnpm run attest" | "yarn attest" | "yarn run attest" | "bun run attest")
+    prio=(--priority)
+    ;;
+esac
+exec bash "$lane" --name "$label" "${prio[@]}" -- "$shell" -c -l "$script"

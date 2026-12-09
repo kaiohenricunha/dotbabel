@@ -215,6 +215,24 @@ describe.skipIf(!HAS_PROC)("merge token: pre-bash hook", () => {
     expect(w.bash("sess-self", "git rebase origin/main")).toBeNull();
     expect(w.bash("sess-peer", "gh pr merge 5 --squash").permissionDecision).toBe("deny");
   });
+
+  it("denies a malformed --match-head-commit before taking the token", () => {
+    const w = world();
+    const out = w.bash("sess-self", "gh pr merge 427 --squash --match-head-commit b6f8e5160");
+    expect(out.permissionDecision).toBe("deny");
+    expect(out.permissionDecisionReason).toContain("40-character");
+    expect(w.token()).toBeNull();
+  });
+
+  it("caps the token TTL to merge_idle_minutes after local-attest or npm run attest ends", () => {
+    const w = world({ viaGuard: true });
+    w.bash("sess-self", "git rebase origin/main");
+    const longExpiry = Date.parse(w.token().expiresAt);
+    w.ran("sess-self", "npm run attest -- --pr 5");
+    const shortExpiry = Date.parse(w.token().expiresAt);
+    expect(shortExpiry).toBeLessThan(longExpiry);
+    expect(shortExpiry - Date.parse(w.token().touchedAt)).toBe(5 * 60_000);
+  });
 });
 
 describe.skipIf(!HAS_PROC)("merge token: shared files", () => {
@@ -255,5 +273,123 @@ describe.skipIf(!HAS_PROC)("dotbabel-fleet token", () => {
 
   it("exits 64 for an unknown token action", () => {
     expect(world().cli(["token", "steal"]).status).toBe(64);
+  });
+});
+
+const HAS_LANE_TOOLS = ["flock", "taskset"].every((t) => spawnSync("sh", ["-c", `command -v ${t}`]).status === 0);
+
+/** A world with one CPU lane, and helpers that run real commands through fleet-lane.sh. */
+function laneWorld() {
+  const w = world();
+  const env = { ...w.env, DOTBABEL_FLEET_LANES: "0" };
+  delete env.DOTBABEL_LANE;
+  const release = path.join(w.root, "release");
+  const ran = path.join(w.root, "ran");
+  const lanes = path.join(w.state, "lanes");
+  const until = async (check) => {
+    for (let i = 0; i < 200 && !check(); i += 1) await new Promise((r) => setTimeout(r, 50));
+    expect(check()).toBe(true);
+  };
+  const lane = (label, script) => {
+    const child = spawn(NODE, [BIN, "lane", "--name", label, "--", NODE, "-e", script], { cwd: w.repo, env });
+    let stderr = "";
+    child.stderr.on("data", (d) => (stderr += d));
+    const done = new Promise((resolve) => child.on("exit", (status) => resolve({ status, stderr })));
+    return { done };
+  };
+  const hold = `const f=${JSON.stringify(release)},t=Date.now();const i=setInterval(()=>{if(require("fs").existsSync(f)||Date.now()-t>30000)clearInterval(i)},25)`;
+  const token = path.join(repoDir(w.state, REPO_KEY), "merge-token.json");
+  const record = `const fs=require("fs");let t="{}";try{t=fs.readFileSync(${JSON.stringify(token)},"utf8")}catch{}fs.writeFileSync(${JSON.stringify(ran)},t)`;
+  return {
+    ...w,
+    async occupy() {
+      const job = lane("npm test", hold);
+      await until(() => fs.existsSync(path.join(lanes, "lane-1.holder")));
+      return job;
+    },
+    async queue(label) {
+      const job = lane(label, record);
+      await until(() => fs.existsSync(lanes) && fs.readdirSync(lanes).some((n) => /^wait-\d+\.info$/.test(n)));
+      return job;
+    },
+    run: (label) => lane(label, record),
+    free: () => fs.writeFileSync(release, ""),
+    holder: () => w.token()?.owner?.name ?? null,
+    heldWhenRun: () => (fs.existsSync(ran) ? (JSON.parse(fs.readFileSync(ran, "utf8")).owner?.name ?? null) : "did not run"),
+  };
+}
+
+describe.skipIf(!HAS_PROC || !HAS_LANE_TOOLS)("merge token and CPU lanes", () => {
+  it("gives the token back while a local-attest waits, and holds it again when it runs", async () => {
+    const w = laneWorld();
+    const busy = await w.occupy();
+    w.bash("sess-self", "dotbabel local-attest --pr 5");
+    const attest = await w.queue("dotbabel local-attest");
+    expect(w.holder()).toBeNull();
+    w.free();
+    expect((await attest.done).status).toBe(0);
+    await busy.done;
+    expect(w.heldWhenRun()).toBe("self-pane");
+  });
+
+  it("does not run when a peer holds the token after the wait, and frees the lane", async () => {
+    const w = laneWorld();
+    const busy = await w.occupy();
+    w.bash("sess-self", "dotbabel local-attest --pr 5");
+    const attest = await w.queue("dotbabel local-attest");
+    expect(w.bash("sess-peer", "gh pr merge 427 --squash")).toBeNull();
+    w.free();
+    const result = await attest.done;
+    await busy.done;
+    expect(result.status).toBe(75);
+    expect(result.stderr).toContain('"peer-pane" holds the merge token');
+    expect(w.heldWhenRun()).toBe("did not run");
+    expect(JSON.parse(w.cli(["lanes", "--json"]).stdout).lanes.every((l) => l.holder === null)).toBe(true);
+  });
+
+  it("keeps the token when a lane is free at once", async () => {
+    const w = laneWorld();
+    w.bash("sess-self", "dotbabel local-attest --pr 5");
+    const attest = w.run("dotbabel local-attest");
+    expect((await attest.done).status).toBe(0);
+    expect(w.heldWhenRun()).toBe("self-pane");
+  });
+
+  it("parks a rebase token during a lane wait, resumes if base did not move, and refuses if a peer merged", async () => {
+    const w = laneWorld();
+    const busy = await w.occupy();
+    w.bash("sess-self", "git rebase origin/main");
+    const attest = await w.queue("dotbabel local-attest");
+    expect(w.holder()).toBeNull();
+    w.free();
+    expect((await attest.done).status).toBe(0);
+    await busy.done;
+    expect(w.heldWhenRun()).toBe("self-pane");
+
+    const w2 = laneWorld();
+    const busy2 = await w2.occupy();
+    w2.bash("sess-self", "git rebase origin/main");
+    const attest2 = await w2.queue("dotbabel local-attest");
+    expect(w2.holder()).toBeNull();
+    expect(w2.bash("sess-peer", "gh pr merge 426 --squash")).toBeNull();
+    w2.ran("sess-peer", "gh pr merge 426 --squash");
+    expect(w2.holder()).toBeNull();
+    w2.free();
+    const res2 = await attest2.done;
+    await busy2.done;
+    expect(res2.status).toBe(75);
+    expect(res2.stderr).toContain("base moved");
+    expect(w2.heldWhenRun()).toBe("did not run");
+  });
+
+  it("keeps the token during the wait of a non-attest command", async () => {
+    const w = laneWorld();
+    const busy = await w.occupy();
+    w.bash("sess-self", "dotbabel local-attest --pr 5");
+    const job = await w.queue("npm test");
+    expect(w.holder()).toBe("self-pane");
+    w.free();
+    expect((await job.done).status).toBe(0);
+    await busy.done;
   });
 });

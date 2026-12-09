@@ -7,11 +7,13 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { makeTempDir } from "./fixtures/temp-dir.mjs";
 import {
+  DEFAULT_MERGE_IDLE_MS,
   DEFAULT_TOKEN_IDLE_MS,
   TOKEN_SCHEMA,
   findTokenCommand,
   formatTokenDeny,
   formatTokenStatus,
+  isAttestCommand,
   readToken,
   releaseToken,
   takeToken,
@@ -19,6 +21,8 @@ import {
   touchToken,
   leaveTokenQueue,
   tokenQueue,
+  parkToken,
+  validateMergeCommand,
 } from "../src/fleet/token.mjs";
 
 const T0 = Date.parse("2026-09-26T12:00:00.000Z");
@@ -304,5 +308,102 @@ describe("token text", () => {
     expect(formatTokenStatus({ repoKey: REPO, holder: null, now: T0, idleMs: DEFAULT_TOKEN_IDLE_MS })).toBe(
       "Merge token for github.com/acme/widget: free.",
     );
+  });
+  it("uses 20m default idle and caps merge-phase tokens to 5m via expiresAt", () => {
+    expect(DEFAULT_TOKEN_IDLE_MS).toBe(20 * 60_000);
+    expect(DEFAULT_MERGE_IDLE_MS).toBe(5 * 60_000);
+    const dir = makeTempDir("fleet-token-");
+    take(dir, A, { kind: "merge" });
+    const token = readToken(dir);
+    expect(tokenHolder(token, { now: T0 + DEFAULT_MERGE_IDLE_MS - 1, isAlive })?.owner.key).toBe(A.key);
+    expect(tokenHolder(token, { now: T0 + DEFAULT_MERGE_IDLE_MS, isAlive })).toBeNull();
+    // Re-taking for a rebase resets expiresAt to the full idle window.
+    take(dir, A, { kind: "rebase", now: T0 + 1000 });
+    expect(tokenHolder(readToken(dir), { now: T0 + DEFAULT_MERGE_IDLE_MS + 1000, isAlive })?.owner.key).toBe(A.key);
+  });
+
+  it("touchToken with expiresInMs caps the merge window", () => {
+    const dir = makeTempDir("fleet-token-");
+    take(dir, A, { kind: "attest" });
+    expect(touchToken(dir, A.key, { now: T0 + 60_000, expiresInMs: DEFAULT_MERGE_IDLE_MS })).toBe(true);
+    const tok = readToken(dir);
+    expect(tokenHolder(tok, { now: T0 + 60_000 + DEFAULT_MERGE_IDLE_MS - 1, isAlive })?.owner.key).toBe(A.key);
+    expect(tokenHolder(tok, { now: T0 + 60_000 + DEFAULT_MERGE_IDLE_MS, isAlive })).toBeNull();
+  });
+
+  it("validateMergeCommand rejects literal short SHAs in --match-head-commit", () => {
+    expect(validateMergeCommand("gh pr merge 42 --squash")).toEqual({ ok: true });
+    expect(validateMergeCommand("gh pr merge 42 --match-head-commit 0123456789abcdef0123456789abcdef01234567")).toEqual({ ok: true });
+    expect(validateMergeCommand("gh pr merge 42 --match-head-commit=$(git rev-parse HEAD)")).toEqual({ ok: true });
+    expect(validateMergeCommand("gh pr merge 42 --match-head-commit $H")).toEqual({ ok: true });
+    const bad = validateMergeCommand("gh pr merge 427 --squash --match-head-commit b6f8e5160");
+    expect(bad.ok).toBe(false);
+    expect(bad.reason).toContain("40-character");
+    const badEq = validateMergeCommand("gh pr merge 427 --match-head-commit=deadbeef");
+    expect(badEq.ok).toBe(false);
+  });
+
+  it("isAttestCommand detects dotbabel local-attest and package-manager attest scripts", () => {
+    expect(isAttestCommand("dotbabel local-attest --pr 5")).toBe(true);
+    expect(isAttestCommand("npm run attest -- --pr 5")).toBe(true);
+    expect(isAttestCommand("pnpm run attest --pr 5")).toBe(true);
+    expect(isAttestCommand("yarn attest --pr 5")).toBe(true);
+    expect(isAttestCommand("npm test")).toBe(false);
+  });
+});
+
+describe("a local-attest that waits for a CPU lane", () => {
+  const C = { ...B, key: "300-3", pid: 300, name: "pane-c" };
+  const attest = (dir, owner, overrides = {}) => take(dir, owner, { kind: "attest", ...overrides });
+  const park = (dir, owner) => parkToken(dir, owner.key, { now: T0, isAlive });
+
+  it("parks a token that only attests took, and reserves the queue head", () => {
+    const dir = makeTempDir("fleet-park-");
+    attest(dir, A);
+    take(dir, B);
+    expect(park(dir, A)).toBe(true);
+    expect(tokenHolder(readToken(dir), { now: T0, isAlive })).toBeNull();
+    expect(readToken(dir).queue[0].owner.key).toBe(B.key);
+  });
+
+  it("parks a token that a rebase took, while keeping a manual token sticky", () => {
+    const dir = makeTempDir("fleet-park-");
+    take(dir, A, { kind: "rebase" });
+    attest(dir, A);
+    expect(park(dir, A)).toBe(true);
+    expect(tokenHolder(readToken(dir), { now: T0, isAlive })).toBeNull();
+    const dir2 = makeTempDir("fleet-park-manual-");
+    take(dir2, A, { kind: "manual" });
+    expect(park(dir2, A)).toBe(false);
+    expect(readToken(dir2).owner.key).toBe(A.key);
+  });
+
+  it("parks nothing for a session that holds no token", () => {
+    const dir = makeTempDir("fleet-park-");
+    attest(dir, A);
+    expect(park(dir, B)).toBe(false);
+    expect(readToken(dir).owner.key).toBe(A.key);
+  });
+
+  it("resumes past a reservation, and keeps the reserved session queued", () => {
+    const dir = makeTempDir("fleet-park-");
+    attest(dir, A);
+    take(dir, B);
+    park(dir, A);
+    expect(attest(dir, A, { resume: true }).taken).toBe(true);
+    expect(readToken(dir).queue.map((q) => q.owner.key)).toEqual([B.key]);
+  });
+
+  it("does not resume while a peer holds the token, and goes to the head of the queue", () => {
+    const dir = makeTempDir("fleet-park-");
+    attest(dir, A);
+    take(dir, B);
+    park(dir, A);
+    take(dir, B);
+    take(dir, C);
+    const denied = attest(dir, A, { resume: true });
+    expect(denied.taken).toBe(false);
+    expect(denied.position).toBe(1);
+    expect(readToken(dir).queue.map((q) => q.owner.key)).toEqual([A.key, C.key]);
   });
 });

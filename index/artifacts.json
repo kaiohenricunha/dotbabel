@@ -1,7 +1,7 @@
 {
   "$schema": "https://dotbabel.dev/schemas/index.schema.json",
-  "generatedAt": "2026-12-02T15:59:08.507Z",
-  "version": "4.4.0",
+  "generatedAt": "2026-12-09T17:55:00.439Z",
+  "version": "4.5.0",
   "artifacts": [
     {
       "id": "agents-search",
@@ -1107,7 +1107,7 @@
       "type": "skill",
       "path": "skills/yolo/SKILL.md",
       "name": "yolo",
-      "description": "Start temporary autonomy for the current task or an explicit scope with a required --for expiry. Codex permits scoped pushes, merges, deploys, and releases after strict testing and validation; Full access is a separate runtime setting. Claude Code uses a session permission hook with a protected-action denylist.\n",
+      "description": "Start temporary autonomy with a required --for expiry, for an explicit scope or, in Claude Code without one, for the tasks the owner sends in the session. Codex permits scoped pushes, merges, deploys, and releases after strict testing and validation; Full access is a separate runtime setting. Claude Code uses a session permission hook with a protected-action denylist.\n",
       "facets": {
         "domain": ["devex"],
         "platform": ["none"],

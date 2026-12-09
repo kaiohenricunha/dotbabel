@@ -27,9 +27,15 @@ export const TOKEN_SCHEMA = 2;
 
 /**
  * A holder that ran no token command for this long loses the token. It is
- * long enough for one local-attest that first waits for a CPU lane.
+ * long enough for a holder that rebased to wait for a CPU lane and attest.
  */
-export const DEFAULT_TOKEN_IDLE_MS = 60 * 60_000;
+export const DEFAULT_TOKEN_IDLE_MS = 20 * 60_000;
+
+/**
+ * Once local-attest finishes or `gh pr merge` starts, the holder only needs
+ * a short window to finish merging so an unattended prompt cannot lock the repo.
+ */
+export const DEFAULT_MERGE_IDLE_MS = 5 * 60_000;
 
 const TOKEN_FILE = "merge-token.json";
 const LOCK_DIR = "merge-token.lock";
@@ -110,9 +116,16 @@ export function readToken(dir) {
   }
 }
 
+function tokenDeadline(token, idleMs) {
+  const touched = Date.parse(token.touchedAt);
+  const idleEnd = touched + idleMs;
+  const exp = token.expiresAt ? Date.parse(token.expiresAt) : NaN;
+  return Number.isFinite(exp) ? Math.min(idleEnd, exp) : idleEnd;
+}
+
 /**
  * The token when it is held: its owner runs, and it used the token inside the
- * idle window. Null when the token is free.
+ * idle window (and before any phase-specific expiresAt). Null when free.
  *
  * @param {object|null} token from readToken
  * @param {{now: number, idleMs?: number, isAlive?: (owner: object) => boolean}} opts
@@ -121,7 +134,7 @@ export function readToken(dir) {
 export function tokenHolder(token, { now, idleMs = DEFAULT_TOKEN_IDLE_MS, isAlive = isOwnerAlive }) {
   if (!token?.owner) return null;
   const touched = Date.parse(token.touchedAt);
-  if (!Number.isFinite(touched) || now - touched >= idleMs) return null;
+  if (!Number.isFinite(touched) || now >= tokenDeadline(token, idleMs)) return null;
   return isAlive(token.owner) ? token : null;
 }
 
@@ -136,34 +149,62 @@ export function tokenHolder(token, { now, idleMs = DEFAULT_TOKEN_IDLE_MS, isAliv
  * @param {string} args.kind      "rebase", "attest", "merge", or "manual"
  * @param {number} [args.now]
  * @param {number} [args.idleMs]
+ * @param {number} [args.mergeIdleMs]
  * @param {(owner: object) => boolean} [args.isAlive]
  * @param {number} [args.lockWaitMs]
+ * @param {boolean} [args.resume] take back a parked token: a reservation does
+ *   not block it, and a refusal puts the owner at the head of the queue
  * @returns {{taken: true, token: object}|{taken: false, holder: object}}
  */
-export function takeToken(dir, { repoKey, owner, branch, kind, now = Date.now(), idleMs, isAlive = isOwnerAlive, lockWaitMs, tasks = [] }) {
+export function takeToken(
+  dir,
+  {
+    repoKey,
+    owner,
+    branch,
+    kind,
+    now = Date.now(),
+    idleMs = DEFAULT_TOKEN_IDLE_MS,
+    mergeIdleMs = DEFAULT_MERGE_IDLE_MS,
+    isAlive = isOwnerAlive,
+    lockWaitMs,
+    tasks = [],
+    resume = false,
+  },
+) {
   return withLock(
     dir,
     () => {
       const previous = readToken(dir);
       const holder = tokenHolder(previous, { now, idleMs, isAlive });
       let queue = queueEnabled(dir) ? reserveQueue(previous?.queue ?? [], { now, held: !!holder, isAlive, tasks }) : [];
-      if ((holder && holder.owner.key !== owner.key) || (!holder && queue.length && queue[0].owner.key !== owner.key)) {
+      const reserved = !holder && !resume && queue.length > 0 && queue[0].owner.key !== owner.key;
+      if ((holder && holder.owner.key !== owner.key) || reserved) {
         if (queueEnabled(dir) && !queue.some((e) => e.owner.key === owner.key)) {
-          queue.push({ owner, branch: branch ?? null, joinedAt: new Date(now).toISOString(), reservedUntil: null });
+          // A parked session had its turn already, so it arrives before the others.
+          const joined = resume && queue.length ? Date.parse(queue[0].joinedAt) - 1 : now;
+          const entry = { owner, branch: branch ?? null, joinedAt: new Date(joined).toISOString(), reservedUntil: null };
+          queue = resume ? [entry, ...queue] : [...queue, entry];
           queue = reserveQueue(queue, { now, held: !!holder, isAlive, tasks });
         }
         writeAtomic(tokenPath(dir), { ...previous, schema: TOKEN_SCHEMA, owner: holder?.owner ?? null, queue });
         return { taken: false, holder, queue, position: queue.findIndex((e) => e.owner.key === owner.key) + 1 };
       }
       const at = new Date(now).toISOString();
+      const ttl = kind === "merge" ? mergeIdleMs : idleMs;
       const token = {
         schema: TOKEN_SCHEMA,
         repo: repoKey,
         owner,
         branch: branch ?? null,
         kind,
+        // True while only local-attests took this token: see parkToken.
+        attestOnly: kind === "attest" && (holder ? holder.attestOnly === true : true),
+        // Manual `token take` stays sticky across lane waits.
+        manual: kind === "manual" || holder?.manual === true,
         takenAt: holder?.takenAt ?? at,
         touchedAt: at,
+        expiresAt: new Date(now + ttl).toISOString(),
         queue: queue.filter((e) => e.owner.key !== owner.key).map((e) => ({ ...e, reservedUntil: null })),
       };
       writeAtomic(tokenPath(dir), token);
@@ -178,15 +219,21 @@ export function takeToken(dir, { repoKey, owner, branch, kind, now = Date.now(),
  *
  * @param {string} dir
  * @param {string} ownerKey
- * @param {{now?: number}} [opts]
+ * @param {{now?: number, expiresInMs?: number|null}} [opts]
  * @returns {boolean} true when the owner holds the token
  */
-export function touchToken(dir, ownerKey, { now = Date.now() } = {}) {
+export function touchToken(dir, ownerKey, { now = Date.now(), expiresInMs } = {}) {
   if (readToken(dir)?.owner?.key !== ownerKey) return false;
   return withLock(dir, () => {
     const token = readToken(dir);
     if (token?.owner?.key !== ownerKey) return false;
-    writeAtomic(tokenPath(dir), { ...token, touchedAt: new Date(now).toISOString() });
+    const next = { ...token, touchedAt: new Date(now).toISOString() };
+    if (expiresInMs === null) {
+      delete next.expiresAt;
+    } else if (typeof expiresInMs === "number" && Number.isFinite(expiresInMs)) {
+      next.expiresAt = new Date(now + expiresInMs).toISOString();
+    }
+    writeAtomic(tokenPath(dir), next);
     return true;
   });
 }
@@ -208,6 +255,22 @@ export function releaseToken(dir, ownerKey, { now = Date.now(), isAlive = isOwne
     else fs.rmSync(tokenPath(dir), { force: true });
     return true;
   });
+}
+
+/**
+ * Give the token back while the holder's attest waits for a CPU lane, so that
+ * the wait does not block the merges of other sessions. Tokens taken explicitly
+ * via `token take` (`manual`) stay sticky.
+ *
+ * @param {string} dir
+ * @param {string} ownerKey
+ * @param {{now?: number, isAlive?: (owner: object) => boolean}} [opts]
+ * @returns {boolean} true when the token was parked
+ */
+export function parkToken(dir, ownerKey, opts = {}) {
+  const token = readToken(dir);
+  if (token?.owner?.key !== ownerKey || token.manual === true || token.kind === "manual") return false;
+  return releaseToken(dir, ownerKey, opts);
 }
 
 function queueEnabled(dir) {
@@ -303,6 +366,56 @@ function isLocalAttest(words) {
 }
 
 /**
+ * True when a shell command runs a local attestation (`dotbabel local-attest`
+ * or a package-manager `attest` script such as `npm run attest`).
+ *
+ * @param {string|null|undefined} command
+ * @returns {boolean}
+ */
+export function isAttestCommand(command) {
+  if (typeof command !== "string" || command.trim() === "") return false;
+  for (const words of simpleCommands(command) ?? []) {
+    if (isLocalAttest(words)) return true;
+    const tool = basename(words[0]);
+    if (["npm", "pnpm", "yarn", "bun"].includes(tool)) {
+      let k = 1;
+      while (k < words.length && words[k].startsWith("-")) k += ["-w", "--workspace", "--prefix", "-C", "--dir", "--filter", "--cwd"].includes(words[k]) ? 2 : 1;
+      const sub = words[k];
+      if ((sub === "run" || sub === "run-script") && words[k + 1] === "attest") return true;
+      if (tool !== "npm" && tool !== "bun" && sub === "attest") return true;
+    }
+  }
+  return false;
+}
+
+/**
+ * Pre-validate a `gh pr merge` command before taking the merge token or prompting.
+ * Catches literal short/malformed `--match-head-commit` SHAs that GitHub's GraphQL
+ * API rejects after a human approval wait. Dynamic shell expansions (`$H`, `$(...)`)
+ * pass through unchecked.
+ *
+ * @param {string|null|undefined} command
+ * @returns {{ok: true}|{ok: false, reason: string}}
+ */
+export function validateMergeCommand(command) {
+  if (typeof command !== "string" || findTokenCommand(command)?.kind !== "merge") return { ok: true };
+  const rx = /--match-head-commit(?:=|\s+)("[^"]*"|'[^']*'|[^\s;&|]+)/g;
+  let match;
+  while ((match = rx.exec(command)) !== null) {
+    const raw = match[1];
+    if (raw.includes("$") || raw.includes("`")) continue;
+    const unquoted = (raw.startsWith('"') && raw.endsWith('"')) || (raw.startsWith("'") && raw.endsWith("'")) ? raw.slice(1, -1) : raw;
+    if (!/^[0-9a-f]{40}$/i.test(unquoted)) {
+      return {
+        ok: false,
+        reason: `dotbabel fleet: gh pr merge --match-head-commit requires a full 40-character commit SHA (got ${JSON.stringify(unquoted)}). Resolve the full SHA before merging.`,
+      };
+    }
+  }
+  return { ok: true };
+}
+
+/**
  * The first command in a shell command line that needs the repo's merge
  * token: a rebase onto a base branch, a `dotbabel local-attest`, or a
  * `gh pr merge`. It reads quotes and separators, so `git commit -m "git
@@ -366,7 +479,7 @@ export function formatTokenDeny({ repoKey, holder, action, cli, now, idleMs, pos
     "Do this:",
     `1. Message ${owner} (SendMessage in Claude Code; from another host, ask the user to relay it). Ask when it merges, or ask it to give the token back with: ${cli} token release`,
     "2. Continue with other work, then try again.",
-    `The token frees itself when ${owner} merges or exits, or at ${clock(Date.parse(holder.touchedAt) + idleMs)} if it is not used again.`,
+    `The token frees itself when ${owner} merges or exits, or at ${clock(tokenDeadline(holder, idleMs))} if it is not used again.`,
     "Do not run this step another way to get around the token.",
   ].join("\n");
 }
@@ -380,6 +493,6 @@ export function formatTokenDeny({ repoKey, holder, action, cli, now, idleMs, pos
 export function formatTokenStatus({ repoKey, holder, now, idleMs }) {
   if (!holder) return `Merge token for ${repoKey}: free.`;
   const name = holder.owner.name ?? `pid ${holder.owner.pid}`;
-  const until = clock(Date.parse(holder.touchedAt) + idleMs);
+  const until = clock(tokenDeadline(holder, idleMs));
   return `Merge token for ${repoKey}: held by "${name}" (${describeHolder(holder, now)}), free at ${until} at the latest.`;
 }

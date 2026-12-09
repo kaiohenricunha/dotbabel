@@ -29,6 +29,7 @@ setup() {
   export HOME="$WORK/home" CLAUDE_CONFIG_DIR="$WORK/home/.claude" DOTBABEL_YOLO_STATE_DIR="$WORK/state"
   unset XDG_STATE_HOME BYPASS_DESTRUCTIVE_GIT
   GRANT="$WORK/state/$SID.json"
+  NOTICE="$WORK/state/$SID.notice"
   TRANSCRIPT="$WORK/transcript.jsonl"
   : >"$TRANSCRIPT"
 }
@@ -124,11 +125,11 @@ assert_declines() {
   [ "$(printf '%s' "$output" | jq -r '.hookSpecificOutput.hookEventName')" = "UserPromptExpansion" ]
 }
 
-@test "grant: only --for is required and omitted scope means the current task" {
+@test "grant: only --for is required and omitted scope means every task the owner sends" {
   expand "--for 5h"
   [ "$status" -eq 0 ]
   [ -f "$GRANT" ]
-  [ "$(jq -r .scope "$GRANT")" = "the current task in this session" ]
+  [ "$(jq -r .scope "$GRANT")" = "the tasks the owner sends in this session" ]
   [ "$(jq -r .merge "$GRANT")" = "false" ]
   [ "$(jq -r '.expires - .started' "$GRANT")" = "18000" ]
 }
@@ -202,6 +203,17 @@ assert_declines() {
   [ "$status" -eq 0 ]
   [ ! -e "$GRANT" ]
   [[ "$(printf '%s' "$output" | jq -r '.hookSpecificOutput.additionalContext')" == *"YOLO GRANT REMOVED"* ]]
+}
+
+@test "grant: a grant leaves a notice marker, and /yolo off removes it with the grant" {
+  expand "fix the flaky test --for 4h"
+  [ -f "$NOTICE" ]
+  [ "$(stat -c %a "$NOTICE")" = "600" ]
+  expand "off"
+  [ ! -e "$GRANT" ]
+  [ ! -e "$NOTICE" ]
+  prompt
+  assert_declines
 }
 
 @test "grant: empty arguments are refused with the usage" {
@@ -600,6 +612,25 @@ assert_declines() {
   [ ! -e "$WORK/state/orphan.json" ]
 }
 
+@test "permission: prunes the notice of a session with no live process" {
+  local live="aaaaaaaa-0000-0000-0000-000000000001"
+  local dead="aaaaaaaa-0000-0000-0000-000000000002"
+  sleep 600 &
+  local peer=$!
+  printf '{"pid":%d,"sessionId":"%s"}\n' "$peer" "$live" >"$CLAUDE_CONFIG_DIR/sessions/$peer.json"
+  printf '{"pid":%d,"sessionId":"%s"}\n' 999999999 "$dead" >"$CLAUDE_CONFIG_DIR/sessions/999999999.json"
+  grant_file "$SID" 3600
+  : >"$WORK/state/$live.notice"
+  : >"$WORK/state/$dead.notice"
+  : >"$WORK/state/bad name.notice"
+  ask_bash "npm test"
+  kill "$peer" 2>/dev/null || true
+  assert_allows
+  [ -e "$WORK/state/$live.notice" ]
+  [ ! -e "$WORK/state/$dead.notice" ]
+  [ ! -e "$WORK/state/bad name.notice" ]
+}
+
 # ---------------- permission: a grant must be typed ----------------
 
 @test "permission: a grant file with no typed /yolo behind it is ignored" {
@@ -697,6 +728,50 @@ assert_declines() {
   assert_declines
 }
 
+@test "prompt: a grant file removed while its session runs is reported once as off" {
+  expand "--for 2h"
+  rm -f "$GRANT"
+  prompt
+  [ "$status" -eq 0 ]
+  msg=$(printf '%s' "$output" | jq -r .systemMessage)
+  [[ "$msg" == *"YOLO off"* ]]
+  [[ "$msg" == *"/yolo --for"* ]]
+  [ ! -e "$NOTICE" ]
+  prompt
+  assert_declines
+}
+
+@test "prompt: a grant that the gate removed at its expiry is reported once as off" {
+  expand "--for 2h"
+  grant_file "$SID" -1
+  ask_bash "npm test"
+  assert_declines
+  [ ! -e "$GRANT" ]
+  prompt
+  [[ "$(printf '%s' "$output" | jq -r .systemMessage)" == *"YOLO off"* ]]
+  prompt
+  assert_declines
+}
+
+@test "prompt: an expired grant that the prompt removes is reported once, not twice" {
+  expand "--for 2h"
+  grant_file "$SID" -1
+  prompt
+  [[ "$(printf '%s' "$output" | jq -r .systemMessage)" == *"expired"* ]]
+  [ ! -e "$NOTICE" ]
+  prompt
+  assert_declines
+}
+
+@test "prompt: another session's notice does not reach this session" {
+  local other="cccccccc-0000-0000-0000-000000000001"
+  mkdir -p "$WORK/state"
+  : >"$WORK/state/$other.notice"
+  prompt
+  assert_declines
+  [ -e "$WORK/state/$other.notice" ]
+}
+
 # ---------------- permission: fails closed ----------------
 
 @test "permission: without jq the dialog stays" {
@@ -738,6 +813,16 @@ assert_declines() {
   [ "$status" -eq 0 ]
   [ ! -e "$GRANT" ]
   [ -f "$WORK/state/$other.json" ]
+}
+
+@test "session-end: removes the session's notice and no other" {
+  local other="bbbbbbbb-0000-0000-0000-000000000001"
+  expand "--for 2h"
+  : >"$WORK/state/$other.notice"
+  run bash -c 'printf "%s" "$1" | "$2" session-end' _ "{\"session_id\":\"$SID\",\"reason\":\"prompt_input_exit\"}" "$WORK/hooks/yolo.sh"
+  [ "$status" -eq 0 ]
+  [ ! -e "$NOTICE" ]
+  [ -e "$WORK/state/$other.notice" ]
 }
 
 # ---------------- shipping ----------------

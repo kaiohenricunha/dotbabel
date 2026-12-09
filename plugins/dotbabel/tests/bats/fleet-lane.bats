@@ -434,3 +434,29 @@ await_file() {
   run bash "$LANE" --name
   [ "$status" -eq 64 ]
 }
+
+@test "priority: a --priority waiter takes the next freed lane ahead of a normal waiter" {
+  needs_tools
+  DOTBABEL_FLEET_LANES=0 bash "$LANE" --name holder -- bash -c 'while [ ! -e "$1" ]; do sleep 0.05; done' _ "$WORK/go" &
+  BG_PID=$!
+  await_file "$WORK/state/lanes/lane-1.holder"
+  DOTBABEL_FLEET_LANES=0 bash "$LANE" --name normal -- bash -c 'echo normal >> "$1"' _ "$WORK/order" 2>/dev/null &
+  n_pid=$!
+  await_file "$WORK/state/lanes/wait-$n_pid.info"
+  DOTBABEL_FLEET_LANES=0 bash "$LANE" --priority --name attest -- bash -c 'echo prio >> "$1"' _ "$WORK/order" 2>/dev/null &
+  p_pid=$!
+  await_file "$WORK/state/lanes/prio-wait-$p_pid.info"
+  touch "$WORK/go"
+  wait "$BG_PID" "$n_pid" "$p_pid"
+  BG_PID=""
+  [ "$(cat "$WORK/order")" = "$(printf 'prio\nnormal')" ]
+}
+
+@test "priority: a stale prio-wait file does not block a normal command" {
+  needs_tools
+  mkdir -p "$WORK/state/lanes"
+  printf 'pid=999999\nprocstart=1\nlabel=attest\nsession=dead\n' >"$WORK/state/lanes/prio-wait-999999.info"
+  DOTBABEL_FLEET_LANES=0 run timeout 5 bash "$LANE" --name normal -- echo ok
+  [ "$status" -eq 0 ]
+  [ "$output" = "ok" ]
+}
