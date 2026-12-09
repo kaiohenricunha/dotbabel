@@ -344,12 +344,12 @@ assert_declines() {
     "git push --force-with-lease origin feat/x" \
     "git reset --hard origin/main" \
     "BYPASS_DESTRUCTIVE_GIT=1 git reset --hard HEAD~1" \
-    "git branch -D feat/x" \
-    "git branch -d feat/x" \
-    "git branch --delete feat/x" \
-    "git push origin --delete feat/x" \
-    "git push origin :feat/x" \
+    "git branch -D main" \
+    "git push origin --delete main" \
+    "git push origin :main" \
     "git push origin +feat/x" \
+    "git push --mirror origin" \
+    "git push --prune origin refs/heads/*:refs/heads/*" \
     "gh repo delete acme/widget --yes" \
     "gh api -X DELETE repos/acme/widget/git/refs/heads/x" \
     "rm -rf /" \
@@ -372,6 +372,138 @@ assert_declines() {
     ask_bash "$cmd"
     [ -z "$output" ] || {
       echo "approved a denylist command: $cmd"
+      return 1
+    }
+  done
+}
+
+# ---------------- permission: branch deletion ----------------
+
+@test "permission: with no grant, a branch deletion keeps its dialog" {
+  ask_bash "git branch -D feat/x"
+  assert_declines
+  ask_bash "git push origin --delete feat/x"
+  assert_declines
+}
+
+@test "permission: a live grant approves deleting a feature branch, local or remote" {
+  grant_file "$SID" 3600
+  local cmd
+  for cmd in \
+    "git branch -D feat/x" \
+    "git branch -d feat/x" \
+    "git branch --delete feat/x" \
+    "git branch --delete --force feat/x" \
+    "git branch -d feat/a feat/b" \
+    "git --no-pager branch -D feat/x" \
+    "git branch -D feat/main-menu" \
+    "git branch -dr origin/feat/x" \
+    "git push origin --delete feat/x" \
+    "git push --delete origin feat/x" \
+    "git push -d origin feat/x" \
+    "git push origin :feat/x" \
+    "git push origin :refs/heads/feat/x" \
+    "git worktree remove .claude/worktrees/x && git branch -D feat/x" \
+    "git branch -D feat/x && git push origin --delete feat/x"; do
+    ask_bash "$cmd"
+    [ -n "$output" ] || {
+      echo "kept the dialog for a feature branch deletion: $cmd"
+      return 1
+    }
+    assert_allows
+  done
+}
+
+@test "permission: deleting main, master, or the default branch keeps its dialog" {
+  git -C "$REPO" -c user.name=t -c user.email=t@example.com commit -q --allow-empty -m init
+  git -C "$REPO" update-ref refs/remotes/origin/trunk HEAD
+  git -C "$REPO" symbolic-ref refs/remotes/origin/HEAD refs/remotes/origin/trunk
+  grant_file "$SID" 3600
+  local cmd
+  for cmd in \
+    "git branch -D main" \
+    "git branch -d master" \
+    "git branch --delete --force master" \
+    "git branch -D trunk" \
+    "git branch -D feat/x main" \
+    "git branch -dr origin/main" \
+    "git push origin --delete main" \
+    "git push --delete origin trunk" \
+    "git push -d origin master" \
+    "git push origin :main" \
+    "git push origin :refs/heads/main" \
+    "git push origin :trunk" \
+    "git branch -D feat/x && git branch -D main"; do
+    ask_bash "$cmd"
+    [ -z "$output" ] || {
+      echo "approved a protected branch deletion: $cmd"
+      return 1
+    }
+  done
+}
+
+@test "permission: a branch deletion whose target the text hides keeps its dialog" {
+  grant_file "$SID" 3600
+  local cmd
+  for cmd in \
+    "git branch -D \"main\"" \
+    "git branch -D 'feat/x'" \
+    "git branch -D \$(git branch --show-current)" \
+    "git branch -D \`git branch --show-current\`" \
+    "git branch -D \$BRANCH" \
+    "git branch -D mai{n,}" \
+    "git branch -D ma*" \
+    "git branch -D mai\\n" \
+    "git branch --merged | xargs git branch -d" \
+    "bash -c \"git branch -D feat/x\"" \
+    "eval git branch -D feat/x" \
+    "(git branch -D feat/x)" \
+    "git -C ../other branch -D feat/x" \
+    "git --git-dir ../other/.git branch -D feat/x" \
+    "cd ../other && git branch -D feat/x" \
+    "git branch -D" \
+    "git push origin --delete"; do
+    ask_bash "$cmd"
+    [ -z "$output" ] || {
+      echo "approved a branch deletion with a hidden target: $cmd"
+      return 1
+    }
+  done
+}
+
+@test "permission: a remote tag or other non-branch ref deletion keeps its dialog" {
+  git -C "$REPO" -c user.name=t -c user.email=t@example.com commit -q --allow-empty -m init
+  git -C "$REPO" tag v1.2.3
+  grant_file "$SID" 3600
+  local cmd
+  for cmd in \
+    "git push origin --delete v1.2.3" \
+    "git push origin :v1.2.3" \
+    "git push origin :refs/tags/v1.2.3" \
+    "git push origin --delete refs/tags/v9" \
+    "git push origin --delete tag v9" \
+    "git push origin :refs/notes/commits" \
+    "git push origin --delete feat/x v1.2.3"; do
+    ask_bash "$cmd"
+    [ -z "$output" ] || {
+      echo "approved a non-branch ref deletion: $cmd"
+      return 1
+    }
+  done
+}
+
+@test "permission: a branch deletion does not unlock a guarded call beside it" {
+  grant_file "$SID" 3600
+  local cmd
+  for cmd in \
+    "git branch -D feat/x && git reset --hard HEAD~1" \
+    "git branch -D feat/x; git clean -fd" \
+    "git push origin --delete feat/x && git push --force origin feat/y" \
+    "git branch -D feat/x && rm -rf /tmp/elsewhere" \
+    "git branch -D feat/x && gh repo delete acme/widget --yes"; do
+    ask_bash "$cmd"
+    [ -z "$output" ] || {
+      echo "approved a guarded call beside a branch deletion: $cmd"
       return 1
     }
   done

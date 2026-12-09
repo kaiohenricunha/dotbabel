@@ -2,17 +2,17 @@
 id: yolo
 name: yolo
 type: skill
-version: 1.5.0
+version: 1.6.0
 domain: [devex]
 platform: [none]
 task: [runtime-ops]
 maturity: draft
 owner: "@kaiohenricunha"
 created: 2026-10-12
-updated: 2026-10-17
+updated: 2026-12-09
 description: >
-  Start temporary autonomy for the current task or an explicit scope with a required
-  --for expiry. Codex permits scoped pushes, merges, deploys, and releases after
+  Start temporary autonomy with a required --for expiry, for an explicit scope or,
+  in Claude Code without one, for the tasks the owner sends in the session. Codex permits scoped pushes, merges, deploys, and releases after
   strict testing and validation; Full access is a separate runtime setting.
   Claude Code uses a session permission hook with a protected-action denylist.
 argument-hint: "--for <duration> [--merge|--no-merge] [scope] | off"
@@ -111,9 +111,10 @@ Stop, report what you found and why you stopped, and ask one question, for
 each of these:
 
 1. A force push, `git reset --hard`, or any other command
-   `guard-destructive-git.sh` asks for.
-2. A deletion of a branch or a repository, except the head branch of a pull
-   request you merge in the scope.
+   `guard-destructive-git.sh` asks for, except a branch deletion (item 2).
+2. A deletion of a repository, a tag, or `main`, `master`, or the default
+   branch, local or remote. You may delete other branches, local or remote,
+   when the scope needs it. Name each branch as plain text in the command.
 3. An `rm -r` outside your worktree.
 4. `terraform destroy`, `tofu destroy`, or `apply -destroy`.
 5. A production deploy or a release.

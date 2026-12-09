@@ -879,11 +879,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/yolo/SKILL.md": {
-      "projectionId": "sha256:afbf98a504c6eca44cecc58b82032a9564750999095f55ffff489c2e0b1a49bb",
+      "projectionId": "sha256:4c8ceb6db8d0ce8be08ef03e0f89c918a2f1e6999f6b036750af90f694e3125f",
       "sourcePath": "skills/yolo/SKILL.md",
-      "sourceHash": "sha256:c7200ae8e62d502814fa559e07659c7dbf84d49505202f494981ffc71974484e",
-      "inputsHash": "sha256:67193fa936bff0c3fab161b812947609cf525bdbc6d99ba1267f8e90f89d25d7",
-      "outputHash": "sha256:9d3a8fa1849af39e6b6a2d3abac450d820423053b06579f12e2ac72268867473",
+      "sourceHash": "sha256:28967c2d80123788e5c32f42981945a5b79ca9dba8afdd467ea202fdc253531f",
+      "inputsHash": "sha256:391e4b0a33d74976b03528364c61d90e023a57043439206807f546b70dd00abb",
+      "outputHash": "sha256:d2b53f8437906c8399e97636500a0e1840e7cd9b5168c62bcb126041caa2a5ce",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
