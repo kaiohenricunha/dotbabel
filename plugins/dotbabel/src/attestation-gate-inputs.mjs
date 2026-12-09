@@ -153,7 +153,9 @@ export function baseConfigAtRev(deps, baseSha) {
  *
  * Returns `{}` when neither commit has opted in, leaving `checkMergeGate` on
  * exactly its pre-attestation behaviour. That is the bootstrap path, and it is
- * deliberately distinct from an unreadable base or tip, which blocks.
+ * deliberately distinct from an unreadable base, which blocks. A tip that is
+ * not in this clone blocks when the base enforces; otherwise the result is
+ * `{attestationTipUnreadable}`, which keeps the state off and adds a warning.
  *
  * @param {GateDeps} deps
  * @param {{headRefOid?: string, baseRefOid?: string, baseRefName?: string}} view `gh pr view` JSON.
@@ -177,14 +179,20 @@ export function attestationGateInputs(deps, view, comments) {
     };
   }
 
+  const basePolicy = policyAtRev(deps, baseSha);
+
   // The base branch tip. A view without a base branch name keeps the old,
-  // base-only reading. A name that is not a plain ref name, or a tip that is
-  // not in this clone, blocks: like an unreadable base, it is not "no policy".
+  // base-only reading. A name that is not a plain ref name counts as a tip
+  // that is not in this clone. A missing tip blocks only when the PR's base
+  // already enforces: the repository opted in, so a fetch is a fair ask. When
+  // the base does not enforce, the state stays off with a warning, so a clone
+  // with another remote name never blocks a repository that never opted in.
   let tipSha = null;
   if (view?.baseRefName !== undefined && view?.baseRefName !== null) {
     const name = String(view.baseRefName);
     tipSha = BRANCH_RE.test(name) ? baseTip(deps, name) : null;
     if (tipSha === null) {
+      if (basePolicy?.enforce !== true) return { attestationTipUnreadable: `origin/${name}` };
       return {
         attestationEnforced: true,
         headRefOid: headSha,
@@ -194,7 +202,6 @@ export function attestationGateInputs(deps, view, comments) {
     }
   }
 
-  const basePolicy = policyAtRev(deps, baseSha);
   const tipPolicy = tipSha === null || tipSha === baseSha ? null : policyAtRev(deps, tipSha);
   let policy = null;
   let policySha = baseSha;

@@ -492,6 +492,18 @@ export function checkMergeGate(input = {}) {
   const attestation = governed === null ? evaluateAttestation(input) : [];
   reasons.push(...attestation);
   if (governed !== null) warnings.push(governed);
+  // The gather could not read the base branch tip, and the PR's base does not
+  // enforce. Not a blocker, because a repository that never opted in must not
+  // depend on a remote named origin, but the reader must see what was skipped.
+  if (typeof input.attestationTipUnreadable === "string" && input.attestationEnforced !== true) {
+    warnings.push({
+      code: "ATTESTATION_TIP_UNREADABLE",
+      message:
+        "the base branch tip is not in this clone, so an attestation policy added to the base since this pull request's base commit could not be read",
+      detail: `fetch ${input.attestationTipUnreadable} and re-run`,
+      warning: true,
+    });
+  }
 
   return {
     ok: reasons.length === 0,

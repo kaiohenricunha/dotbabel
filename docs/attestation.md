@@ -88,8 +88,12 @@ commits: the pull request's `baseRefOid`, and the current tip of
 request, so a pull request opened before the trunk turned enforcement on would
 otherwise read "off". The stricter reading wins: enforcement is on when either
 commit enables it, and the tip's policy applies when the tip enforces, because
-the merge lands on the tip. Run `git fetch origin` first: a missing
-`origin/<base branch>` blocks with `ATTESTATION_BASE_UNREADABLE`.
+the merge lands on the tip. Run `git fetch origin` first. When
+`origin/<base branch>` is not in the clone, the gate blocks with
+`ATTESTATION_BASE_UNREADABLE` if the pull request's base enforces. If that
+base does not enforce, the state stays `off` and the gate prints the warning
+`ATTESTATION_TIP_UNREADABLE`, so a repository that never opted in does not
+depend on a remote named `origin`.
 
 | Key                    | Default                                          | Meaning                                                                                           |
 | ---------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------- |

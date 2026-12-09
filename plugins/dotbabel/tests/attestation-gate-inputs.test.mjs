@@ -108,21 +108,33 @@ describe("attestationGateInputs: the base branch tip", () => {
     expect(atTip.expectedConfigHash).not.toBe(atBase.expectedConfigHash);
   });
 
-  it("blocks when the base branch tip is not in this clone", () => {
-    const { deps, calls } = makeDeps({ policy: {}, tip: null });
+  it("blocks when the base branch tip is not in this clone and the PR's base enforces", () => {
+    const { deps } = makeDeps({ policy: POLICY, tip: null });
     const out = attestationGateInputs(deps, tipView(), []);
     expect(out.attestationEnforced).toBe(true);
     expect(out.attestationBaseUnreadable).toBe("origin/main");
-    expect(calls.some((c) => c[1] === "show")).toBe(false);
   });
 
-  it("blocks on a base branch name that is not a plain ref name", () => {
+  it("stays off with a tip warning when the tip is missing and the PR's base does not enforce", () => {
+    // A repository that never opted in must not have every merge blocked by a
+    // clone without origin/<base> (another remote name, a PR-only fetch). The
+    // gate cannot see a policy the trunk added since the base, so it says so.
+    const { deps } = makeDeps({ policy: {}, tip: null });
+    const out = attestationGateInputs(deps, tipView(), []);
+    expect(out).toEqual({ attestationTipUnreadable: "origin/main" });
+  });
+
+  it("treats a base branch name that is not a plain ref name like a missing tip", () => {
     for (const name of ["-x", "a..b", "a b", "main^", "", "a:b", "refs//x"]) {
-      const { deps, calls } = makeDeps({ policy: {} });
-      const out = attestationGateInputs(deps, tipView({ baseRefName: name }), []);
+      const off = makeDeps({ policy: {} });
+      expect(attestationGateInputs(off.deps, tipView({ baseRefName: name }), [])).toEqual({
+        attestationTipUnreadable: `origin/${name}`,
+      });
+      expect(off.calls.some((c) => c[1] === "rev-parse")).toBe(false);
+      const on = makeDeps({ policy: POLICY });
+      const out = attestationGateInputs(on.deps, tipView({ baseRefName: name }), []);
       expect(out.attestationEnforced).toBe(true);
-      expect(typeof out.attestationBaseUnreadable).toBe("string");
-      expect(calls.some((c) => c[1] === "rev-parse")).toBe(false);
+      expect(out.attestationBaseUnreadable).toBe(`origin/${name}`);
     }
   });
 
