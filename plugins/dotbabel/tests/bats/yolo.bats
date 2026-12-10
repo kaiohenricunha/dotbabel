@@ -748,6 +748,12 @@ assert_declines() {
     "cd docs/specs/tifo && sed -i s/a/b/ spec.md"
     "cd docs/specs/tifo && echo x > spec.md"
     "git add docs/specs/tifo/spec.md && sed -i s/a/b/ docs/specs/tifo/spec.md"
+    "sed 's|a|b|' -i docs/specs/tifo/spec.md"
+    "sed -e 's/a/b/;s/c/d/' -i docs/specs/tifo/spec.md"
+    'for f in docs/specs/tifo/*.md; do sed -i s/a/b/ "$f"; done'
+    "find docs/specs/tifo -name '*.bak' -exec rm {} +"
+    "ls docs/specs/tifo/*.bak | xargs rm"
+    "sudo tee docs/specs/tifo/spec.md < /tmp/new.md"
   )
   for cmd in "${writes[@]}"; do
     ask_bash "$cmd"
@@ -755,10 +761,16 @@ assert_declines() {
   done
 }
 
-@test "permission: a Bash read of spec text passes" {
+@test "permission: a Bash read of spec text passes, with or without --allow-path" {
   spec_tree
-  owner_types "--for 2h"
   local -a reads=(
+    "cd $REPO && git add docs/specs/tifo/spec.md && git commit -m \"update docs/specs/tifo criteria
+
+Co-Authored-By: Claude <noreply@anthropic.com>\""
+    "gh pr create --body \"edits docs/specs/tifo -> docs/specs/tifo/spec.md\""
+    "git commit -m \"fix the git rm of docs/specs/old\""
+    "grep -rn install docs/specs"
+    "npm install && cat docs/specs/tifo/spec.md"
     "cat docs/specs/tifo/spec.md"
     "grep -n foo docs/specs/tifo/spec.md"
     "grep -rn foo docs/specs 2>/dev/null"
@@ -776,9 +788,12 @@ assert_declines() {
     "git show HEAD:docs/specs/tifo/spec.md"
     "git add docs/specs/tifo/spec.md"
   )
-  for cmd in "${reads[@]}"; do
-    ask_bash "$cmd"
-    passes "$cmd"
+  for args in "--for 2h" "--for 2h --allow-path docs/specs/tifo/"; do
+    owner_types "$args"
+    for cmd in "${reads[@]}"; do
+      ask_bash "$cmd"
+      passes "$cmd (/yolo $args)"
+    done
   done
 }
 

@@ -348,7 +348,11 @@ prefix does not reach the gate.
     an inline `python`, `node`, `perl`, or `ruby` script (`-c`, `-e`, `-`, or
     a heredoc); `cp`, `mv`, `rm`, `ln`, `touch`, `truncate`, `install`, `dd`,
     `rsync`, `patch`, `unlink`, or `find -delete`; or `git mv`, `rm`,
-    `checkout`, `restore`, or `apply`. A `cd` with a redirect to a file counts
+    `checkout`, `restore`, or `apply`. The command word must be in command
+    position (a line start, after `;`, `&`, `|`, `(`, or a quote, or after
+    `sudo`, `xargs`, `do`, or `-exec`), so `npm install` or `grep rm` is not a
+    write, and a `>` counts only when it starts a word, so `<a@b.c>` in a
+    commit message is not a redirect. A `cd` with a redirect to a file counts
     too. A read passes: `cat`, `grep`, `sed -n`, `git diff`, `git add`, and a
     redirect to `/dev/null` or to a file outside `docs/specs`.
 

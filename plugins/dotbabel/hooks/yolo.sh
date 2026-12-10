@@ -558,19 +558,24 @@ spec_allowed() (
 # A Bash call that may change a file: an in-place edit, a redirect into
 # docs/specs, tee, an inline interpreter script, a command that copies,
 # moves, links, or removes files, and a git command that rewrites files in the
-# work tree. A quote also counts as a boundary, so a wrapper such as
-# `bash -c "sed -i …"` is seen too.
-QCMD="${QB}([^[:space:];&|\"']*/)?"
+# work tree. The command word must be in command position: at a line start,
+# after `;`, `&`, `|`, `(`, a backquote, or a quote (so a wrapper such as
+# `bash -c "sed -i …"` is seen too), or after a prefix such as sudo, xargs,
+# do, or find's -exec. So `npm install` or `grep rm` is not a write. A
+# redirect counts only when its `>` starts a word: `<a@b.c>` and `->` in a
+# message are not redirects.
+QCMD="(^|[;&|(\`\"'])[[:space:]]*((sudo|command|env|nice|nohup|time|exec|xargs|then|do|else|if|while|until|!|-exec|-execdir)([[:space:]]+-[^[:space:]]*)*[[:space:]]+|[A-Za-z_][A-Za-z0-9_]*=[^[:space:]]*[[:space:]]+)*([^[:space:];&|\"'<>]*/)?"
 INTERP='(python[0-9.]*|node|nodejs|perl|ruby)'
+REDIR='(^|[[:space:]]|[0-9&])>[>|]?[[:space:]]*'
 SPEC_WRITE_RX=(
   "${QCMD}(sed|gsed|perl|ruby)[[:space:]]${REST}(-[a-zA-Z]*i[^[:space:]]*|--in-place[^[:space:]]*)${END}"
-  ">[>|]?[[:space:]]*[^[:space:];&|<>()]*docs/specs"
+  "${REDIR}[^[:space:];&|<>()]*docs/specs"
   "${QCMD}tee${END}"
   "${QCMD}${INTERP}[[:space:]]${REST}(-[a-zA-Z]*[ce][a-zA-Z]*|--eval|-)${END}"
   "${QCMD}${INTERP}([[:space:]][^;&|]*)?<<"
   "${QCMD}(cp|mv|rm|ln|touch|truncate|install|dd|rsync|patch|unlink)${END}"
   "${QCMD}find[[:space:]]${REST}-delete${END}"
-  "${QGIT}(mv|rm|checkout|restore|apply)${END}"
+  "${QCMD}git([[:space:]]+-[^[:space:]]+([[:space:]]+[^-[:space:]][^[:space:]]*)?)*[[:space:]]+(mv|rm|checkout|restore|apply)${END}"
 )
 
 # spec_write_denied COMMAND CWD: true when a Bash call may change spec text
@@ -579,14 +584,22 @@ SPEC_WRITE_RX=(
 # only when each docs/specs path in it is plain text below an --allow-path
 # directory, with no `..` and no `cd` anywhere in the command.
 spec_write_denied() {
-  local cmd=$1 rx hit=0 tok n=0
+  local cmd=$1 rx hit=0 tok n=0 text
+  local -a texts=()
   [[ $cmd == *docs/specs* ]] || return 1
-  for rx in "${SPEC_WRITE_RX[@]}"; do
-    printf '%s' "$cmd" | grep -qE -- "$rx" && hit=1 && break
+  # The shapes run on the command as typed, and again with its quoted
+  # strings blanked, so a `|` or `;` inside a sed script cannot hide a later -i.
+  texts=("$cmd" "$(printf '%s' "$cmd" | sed -E "s/'[^']*'/''/g")")
+  texts+=("$(printf '%s' "${texts[1]}" | sed -E 's/"[^"]*"/""/g')")
+  for text in "${texts[@]}"; do
+    for rx in "${SPEC_WRITE_RX[@]}"; do
+      printf '%s' "$text" | grep -qE -- "$rx" && hit=1 && break 2
+    done
   done
   # After a cd, a redirect can write a spec file without naming docs/specs.
   if [ "$hit" = 0 ] && [[ $cmd =~ ${QB}(cd|pushd)[[:space:]] ]] &&
-    printf '%s' "$cmd" | sed -E 's#[0-9&]?>>?[[:space:]]*/dev/(null|stderr|stdout|tty)##g; s#[0-9]*>&[0-9-]+##g' | grep -q '>'; then
+    printf '%s' "${texts[2]}" | sed -E 's#[0-9&]?>>?[[:space:]]*/dev/(null|stderr|stdout|tty)##g' |
+    grep -qE -- "${REDIR}[^[:space:]&]"; then
     hit=1
   fi
   [ "$hit" = 1 ] || return 1
