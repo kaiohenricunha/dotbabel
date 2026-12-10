@@ -343,10 +343,11 @@ prefix does not reach the gate.
   the `--allow-path` directories of the typed `/yolo`:
   - An `Edit`, `Write`, `MultiEdit`, or `NotebookEdit` whose path, as typed or
     resolved, is under `docs/specs/`. A link into `docs/specs/` keeps the dialog.
-  - A Bash command that names `docs/specs` and has a write shape: `sed`,
+  - A Bash command that names `docs/specs`, or that has a `cd` or `pushd` to a
+    path with a `docs` or `specs` part, and has a write shape: `sed`,
     `perl`, or `ruby` `-i`; a `>` or `>>` redirect into `docs/specs`; `tee`;
-    an inline `python`, `node`, `perl`, or `ruby` script (`-c`, `-e`, `-`, or
-    a heredoc); `cp`, `mv`, `rm`, `ln`, `touch`, `truncate`, `install`, `dd`,
+    any `python`, `node`, `perl`, or `ruby` run (an inline script, a script
+    file, or a module), and `bash`, `sh`, or `zsh` with a script file; `cp`, `mv`, `rm`, `ln`, `touch`, `truncate`, `install`, `dd`,
     `rsync`, `patch`, `unlink`, or `find -delete`; or `git mv`, `rm`,
     `checkout`, `restore`, or `apply`. The command word must be in command
     position (a line start, after `;`, `&`, `|`, `(`, or a quote, or after
@@ -397,10 +398,11 @@ it cannot fix and for any work outside the scope, which no hook can see.
   is the stop for those.
 - The denylist is textual, like `guard-destructive-git.sh`. A command built
   out of band (a variable, `eval`, a script file) can hide from it. It errs
-  toward a dialog: a doubtful command keeps its prompt. For spec text, a
-  script file (`python3 scripts/x.py docs/specs/…`) or a path built from parts
-  is out of band; the skill stop covers it. An inline script that only reads a
-  spec (`python3 -c "…open('docs/specs/…')…"`) keeps its dialog.
+  toward a dialog: a doubtful command keeps its prompt. For spec text, a path
+  that a script builds from parts, with no `docs/specs` in the command, is out
+  of band; the skill stop covers it. An interpreter run that only reads a spec
+  (`python3 -m json.tool docs/specs/…`, `node bin/validate.mjs docs/specs/…`)
+  keeps its dialog.
 - The gate reads the session `cwd` from the hook input. A relative `rm -r`
   after a `cd` in an earlier Bash call can resolve to another directory.
 - A subagent's dialog passes only when its request carries the session's

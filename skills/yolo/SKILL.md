@@ -2,7 +2,7 @@
 id: yolo
 name: yolo
 type: skill
-version: 1.7.0
+version: 1.7.1
 domain: [devex]
 platform: [none]
 task: [runtime-ops]
@@ -134,7 +134,9 @@ each of these:
 
 The hook keeps the dialog for items 1 to 5, 7, and 9 when Claude Code would show
 one. For item 7 it sees `Edit` and `Write`, and a Bash command that names
-`docs/specs/` and writes; a script file can hide a write from it. It cannot see items 6 and 8, and it cannot add a dialog that your
+`docs/specs/` (or changes directory into `docs` or `specs`) and writes, a
+script run included; a path that a script builds from parts can hide a write
+from it. It cannot see items 6 and 8, and it cannot add a dialog that your
 settings or auto mode would skip. So these stops are your duty, not only the
 hook's. Do not route around a stop: no bypass variable, no split or encoded
 command, no script file, and no other session.
