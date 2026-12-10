@@ -56,6 +56,26 @@ describe("Codex yolo launcher", () => {
     },
   );
 
+  it.each([
+    ["--for", "2h", "--allow-path", "docs/specs/x/", "ship it"],
+    ["ship it", "--allow-path", "--for", "2h"],
+  ])("refuses --allow-path as a Claude Code only flag, without starting Codex", (...args) => {
+    const { capture, run } = fixture();
+    const result = run(args);
+    expect(result.status).toBe(64);
+    expect(result.stderr).toContain("--allow-path is a Claude Code /yolo flag");
+    expect(result.stderr).not.toContain("Unknown flag");
+    expect(fs.existsSync(capture)).toBe(false);
+  });
+
+  it("still refuses an unknown flag", () => {
+    const { capture, run } = fixture();
+    const result = run(["--for", "2h", "--bogus", "ship it"]);
+    expect(result.status).toBe(64);
+    expect(result.stderr).toContain("Unknown flag: --bogus");
+    expect(fs.existsSync(capture)).toBe(false);
+  });
+
   it.each(["--merge", "--no-merge"])("preserves the explicit %s restriction", (flag) => {
     const { capture, run } = fixture();
     expect(run(["ship the project", flag, "--for", "12h"]).status).toBe(0);
