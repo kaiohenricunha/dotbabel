@@ -361,6 +361,7 @@ prefix does not reach the gate.
   match is case-sensitive. A Bash write passes only when each `docs/specs`
   path in it is plain text below an allowed directory, and the command has no
   `..` and no `cd`. No other item of this list changes.
+
 - The session's own permission surface: an edit of, or a Bash command that
   names, a `.claude/settings*.json` file, `.claude/hooks/`, `~/.claude/`, or a
   grant file. A change there would outlive the grant. The one exception is
