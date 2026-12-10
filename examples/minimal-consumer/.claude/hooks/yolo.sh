@@ -572,6 +572,10 @@ SPEC_WRITE_RX=(
   "${REDIR}[^[:space:];&|<>()]*docs/specs"
   "${QCMD}tee${END}"
   "${QCMD}${INTERP}[[:space:]]${REST}(-[a-zA-Z]*[ce][a-zA-Z]*|--eval|-)${END}"
+  # A script file or module can write whatever path it gets: any interpreter
+  # run, and a shell running a script file, counts as a write.
+  "${QCMD}${INTERP}[[:space:]]"
+  "${QCMD}(bash|sh|zsh)[[:space:]]+[^-[:space:]]"
   "${QCMD}${INTERP}([[:space:]][^;&|]*)?<<"
   "${QCMD}(cp|mv|rm|ln|touch|truncate|install|dd|rsync|patch|unlink)${END}"
   "${QCMD}find[[:space:]]${REST}-delete${END}"
@@ -586,7 +590,9 @@ SPEC_WRITE_RX=(
 spec_write_denied() {
   local cmd=$1 rx hit=0 tok n=0 text
   local -a texts=()
-  [[ $cmd == *docs/specs* ]] || return 1
+  # The command names docs/specs, or a cd or pushd goes to a path with a
+  # docs or specs part, after which `specs/x` or `x` can be spec text.
+  [[ $cmd == *docs/specs* || $cmd =~ ${QB}(cd|pushd)[[:space:]]+[^[:space:]\;\&\|]*(docs|specs) ]] || return 1
   # The shapes run on the command as typed, and again with its quoted
   # strings blanked, so a `|` or `;` inside a sed script cannot hide a later -i.
   texts=("$cmd" "$(printf '%s' "$cmd" | sed -E "s/'[^']*'/''/g")")

@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:bbe4349d17a36c201ddadf511a35312b38852c134ada68ba6eb6f1f3e3d268a4 source=skills/yolo/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:16c768dc1f105096340699089fef9e3911355a4011a61c05440381690b284edf source=skills/yolo/SKILL.md — do not edit directly
 argument-hint: "--for <duration> [--merge|--no-merge] [--allow-path docs/specs/<id>/]... [scope] | off"
 description: |
   Start temporary autonomy with a required --for expiry, for an explicit scope or, in Claude Code without one, for the tasks the owner sends in the session. Codex permits scoped pushes, merges, deploys, and releases after strict testing and validation; Full access is a separate runtime setting. Claude Code uses a session permission hook with a protected-action denylist.
@@ -122,7 +122,9 @@ each of these:
 
 The hook keeps the dialog for items 1 to 5, 7, and 9 when Claude Code would show
 one. For item 7 it sees `Edit` and `Write`, and a Bash command that names
-`docs/specs/` and writes; a script file can hide a write from it. It cannot see items 6 and 8, and it cannot add a dialog that your
+`docs/specs/` (or changes directory into `docs` or `specs`) and writes, a
+script run included; a path that a script builds from parts can hide a write
+from it. It cannot see items 6 and 8, and it cannot add a dialog that your
 settings or auto mode would skip. So these stops are your duty, not only the
 hook's. Do not route around a stop: no bypass variable, no split or encoded
 command, no script file, and no other session.
