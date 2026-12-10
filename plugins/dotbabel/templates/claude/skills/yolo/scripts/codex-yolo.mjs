@@ -31,6 +31,11 @@ for (let index = 0; index < args.length; index++) {
   } else if (arg === "--merge" || arg === "--no-merge") {
     if (merge && merge !== arg) invalid("Conflicting merge flags.");
     merge = arg;
+  } else if (arg === "--allow-path") {
+    invalid(
+      "--allow-path is a Claude Code /yolo flag: it lifts a stop of the Claude permission hook.\n" +
+        "Codex has no such stop, so a scope that names the spec work is enough.",
+    );
   } else if (arg.startsWith("--")) {
     invalid(`Unknown flag: ${arg}`);
   } else {
