@@ -2,20 +2,20 @@
 id: yolo
 name: yolo
 type: skill
-version: 1.6.0
+version: 1.7.0
 domain: [devex]
 platform: [none]
 task: [runtime-ops]
 maturity: draft
 owner: "@kaiohenricunha"
 created: 2026-10-12
-updated: 2026-12-09
+updated: 2026-12-10
 description: >
   Start temporary autonomy with a required --for expiry, for an explicit scope or,
   in Claude Code without one, for the tasks the owner sends in the session. Codex permits scoped pushes, merges, deploys, and releases after
   strict testing and validation; Full access is a separate runtime setting.
   Claude Code uses a session permission hook with a protected-action denylist.
-argument-hint: "--for <duration> [--merge|--no-merge] [scope] | off"
+argument-hint: "--for <duration> [--merge|--no-merge] [--allow-path docs/specs/<id>/]... [scope] | off"
 disable-model-invocation: true
 user-invocable: true
 ---
@@ -25,7 +25,9 @@ user-invocable: true
 `disable-model-invocation: true` is deliberate. Only the owner can start this
 mode. In Claude Code, type `/yolo --for <duration> [scope]`. In Codex, type
 `$yolo --for <duration> [scope]`. Only `--for` is required; scope text and
-`--merge` or `--no-merge` are optional. `off` needs no duration.
+`--merge` or `--no-merge` are optional. `off` needs no duration. In Claude Code
+only, `--allow-path docs/specs/<id>/` pre-approves changes to the spec text
+below that directory; repeat it for more directories.
 
 ## Choose the runtime
 
@@ -64,7 +66,8 @@ one of these:
 - `YOLO GRANT REMOVED` — the owner typed `/yolo off`. Tell the owner, in one
   sentence, that every permission default is back. Stop.
 - `YOLO GRANT ACTIVE` — read the session, the expiry, the grant file path,
-  `merge: yes|no`, and the scope from it.
+  `merge: yes|no`, `allow-path:` (the pre-approved spec directories, or
+  `none`), and the scope from it.
 - Neither line — no hook grant is available, so every permission default stays.
   Tell the owner to check the four `yolo.sh` entries in `docs/hooks.md#yolosh`,
   and stop. Do not start the scope as if
@@ -120,14 +123,18 @@ each of these:
 5. A production deploy or a release.
 6. A check that fails and that you cannot fix inside the scope. Do not disable,
    skip, or weaken the check, and do not lower a threshold.
-7. A change to owner-approved spec text (`docs/specs/`).
+7. A change to owner-approved spec text (`docs/specs/`), by any tool, Bash
+   included, unless the path is below a directory that the grant line lists
+   in `allow-path:`. Make those changes with `Edit` or `Write`, and only
+   inside the scope.
 8. Any work outside the scope. If the scope does not clearly cover a step,
    treat it as outside.
 9. A change to a settings file, a hook, `~/.claude/`, or the grant file. A
    change there outlives the grant.
 
 The hook keeps the dialog for items 1 to 5, 7, and 9 when Claude Code would show
-one. It cannot see items 6 and 8, and it cannot add a dialog that your
+one. For item 7 it sees `Edit` and `Write`, and a Bash command that names
+`docs/specs/` and writes; a script file can hide a write from it. It cannot see items 6 and 8, and it cannot add a dialog that your
 settings or auto mode would skip. So these stops are your duty, not only the
 hook's. Do not route around a stop: no bypass variable, no split or encoded
 command, no script file, and no other session.

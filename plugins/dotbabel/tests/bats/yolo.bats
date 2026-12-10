@@ -61,6 +61,36 @@ ask_bash() {
   ask Bash "$(jq -cn --arg c "$1" '{command:$c}')" "${2:-}"
 }
 
+# edit PATH [TOOL] — an edit request for PATH (NotebookEdit sends notebook_path).
+edit() {
+  local tool=${2:-Edit} key=file_path
+  [ "$tool" = NotebookEdit ] && key=notebook_path
+  ask "$tool" "$(jq -cn --arg k "$key" --arg p "$1" '{($k):$p, old_string:"a", new_string:"b"}')"
+}
+
+# passes WHAT / stops WHAT — the last ask was approved / kept its dialog. WHAT
+# names the request when the check fails.
+passes() {
+  [ "$status" -eq 0 ] && [ "$(printf '%s' "$output" | jq -r '.hookSpecificOutput.decision.behavior' 2>/dev/null)" = allow ] || {
+    echo "kept the dialog for: $1"
+    return 1
+  }
+}
+
+stops() {
+  [ "$status" -eq 0 ] && [ -z "$output" ] || {
+    echo "approved: $1"
+    return 1
+  }
+}
+
+# spec_tree — two spec directories, each with a spec file.
+spec_tree() {
+  mkdir -p "$REPO/docs/specs/tifo" "$REPO/docs/specs/other"
+  echo a >"$REPO/docs/specs/tifo/spec.md"
+  echo a >"$REPO/docs/specs/other/spec.md"
+}
+
 # typed ARGS AGE_SECONDS [JQ_FILTER] — append the transcript line Claude Code
 # writes when the owner types `/yolo ARGS`, AGE_SECONDS ago. JQ_FILTER edits
 # the line, to forge one that is not a typed command.
@@ -73,6 +103,13 @@ typed() {
 <command-args>$1</command-args>" \
     '{parentUuid: null, isSidechain: false, type: "user", message: {role: "user", content: $c},
       timestamp: $ts, origin: {kind: "human"}, sessionId: $sid}' | jq -c "${3:-.}" >>"$TRANSCRIPT"
+}
+
+# owner_types ARGS — the owner types `/yolo ARGS`: the grant entry writes the
+# grant, and the transcript holds the typed line.
+owner_types() {
+  expand "$1"
+  typed "$1" 5
 }
 
 # grant_file SID EXPIRES_IN_SECONDS [MERGE] — write a grant directly. For this
@@ -194,6 +231,46 @@ assert_declines() {
   [ "$(jq -r .merge "$GRANT")" = "true" ]
   expand "land phase 7 and merge when green --no-merge --for 4h"
   [ "$(jq -r .merge "$GRANT")" = "false" ]
+}
+
+@test "grant: each --allow-path is stored and named in the context line" {
+  expand "--for 2h --allow-path docs/specs/tifo-app-init/ --allow-path docs/specs/other"
+  [ "$status" -eq 0 ]
+  [ "$(jq -c .allow_paths "$GRANT")" = '["docs/specs/tifo-app-init/","docs/specs/other/"]' ]
+  [ "$(jq -r .scope "$GRANT")" = "the tasks the owner sends in this session" ]
+  ctx=$(printf '%s' "$output" | jq -r '.hookSpecificOutput.additionalContext')
+  [[ "$ctx" == *"allow-path: docs/specs/tifo-app-init/ docs/specs/other/."* ]]
+}
+
+@test "grant: without --allow-path the grant allows no spec path" {
+  expand "fix the flaky test --for 2h"
+  [ "$(jq -c .allow_paths "$GRANT")" = "[]" ]
+  [[ "$(printf '%s' "$output" | jq -r '.hookSpecificOutput.additionalContext')" == *"allow-path: none."* ]]
+}
+
+@test "grant: an --allow-path value never joins the scope or turns merge on" {
+  expand "--for 2h --allow-path docs/specs/merge-queue/"
+  [ "$(jq -r .merge "$GRANT")" = "false" ]
+  [ "$(jq -r .scope "$GRANT")" = "the tasks the owner sends in this session" ]
+}
+
+@test "grant: --allow-path refuses an empty, absolute, outside, or dotted path and writes nothing" {
+  for bad in "--for 2h --allow-path" "--for 2h --allow-path --merge" \
+    "--for 2h --allow-path /abs/docs/specs/x/" "--for 2h --allow-path ~/docs/specs/x/" \
+    "--for 2h --allow-path src/" "--for 2h --allow-path docs/" "--for 2h --allow-path docs/specs/" \
+    "--for 2h --allow-path docs/specs" "--for 2h --allow-path docs/specs-old/x/" \
+    "--for 2h --allow-path docs/specs/x/../y/" "--for 2h --allow-path docs/specs/../../etc/" \
+    "--for 2h --allow-path ./docs/specs/x/" "--for 2h --allow-path docs/specs/./x/" \
+    "--for 2h --allow-path docs/specs//x/" "--for 2h --allow-path docs/specs/x*/" \
+    "--for 2h --allow-path docs/specs/\$X/"; do
+    expand "$bad"
+    [ "$(printf '%s' "$output" | jq -r .decision)" = "block" ] || {
+      echo "accepted: $bad"
+      return 1
+    }
+    [[ "$(printf '%s' "$output" | jq -r .reason)" == *"--allow-path"* ]]
+    [ ! -e "$GRANT" ]
+  done
 }
 
 @test "grant: /yolo off removes the grant" {
@@ -542,6 +619,221 @@ assert_declines() {
   assert_declines
 }
 
+@test "permission: without --allow-path a spec edit keeps its dialog, also through a link" {
+  spec_tree
+  ln -s docs/specs/tifo "$REPO/specs-link"
+  owner_types "--for 2h"
+  edit "$REPO/src/app.js"
+  passes "the ordinary control"
+  for p in "$REPO/docs/specs/tifo/spec.md" "docs/specs/tifo/spec.md" \
+    "$REPO/specs-link/spec.md" "$REPO/specs-link/new.md"; do
+    edit "$p"
+    stops "$p"
+  done
+}
+
+@test "permission: --allow-path lets an edit under the allowed spec directory pass" {
+  spec_tree
+  owner_types "--for 2h --allow-path docs/specs/tifo/"
+  for tool in Edit Write MultiEdit; do
+    edit "$REPO/docs/specs/tifo/spec.md" "$tool"
+    passes "$tool docs/specs/tifo/spec.md"
+  done
+  edit "$REPO/docs/specs/tifo/notes.ipynb" NotebookEdit
+  passes "NotebookEdit docs/specs/tifo/notes.ipynb"
+  edit "$REPO/docs/specs/tifo/new/deeper/plan.md" Write
+  passes "a new file in new directories"
+  edit "docs/specs/tifo/spec.md"
+  passes "a path relative to the session cwd"
+}
+
+@test "permission: --allow-path keeps the dialog for every other spec path" {
+  spec_tree
+  mkdir -p "$REPO/docs/specs/tifo-app-init" "$REPO/docs/specs/TIFO" "$REPO/vendor/lib/docs/specs/tifo"
+  owner_types "--for 2h --allow-path docs/specs/tifo/"
+  edit "$REPO/docs/specs/tifo/spec.md"
+  passes "the allowed control"
+  for p in "$REPO/docs/specs/other/spec.md" "$REPO/docs/specs/tifo-app-init/spec.md" \
+    "$REPO/docs/specs/TIFO/spec.md" "$REPO/docs/specs/spec.md" "$REPO/docs/specs/tifo" \
+    "$REPO/vendor/lib/docs/specs/tifo/spec.md" "docs/specs/other/spec.md"; do
+    edit "$p"
+    stops "$p"
+  done
+}
+
+@test "permission: a .. or a link cannot escape the allowed spec directory" {
+  spec_tree
+  ln -s ../other "$REPO/docs/specs/tifo/dirlink"
+  ln -s ../other/spec.md "$REPO/docs/specs/tifo/filelink.md"
+  ln -s "$HOME/.claude/settings.json" "$REPO/docs/specs/tifo/settings.md"
+  ln -s ../other/new.md "$REPO/docs/specs/tifo/dangling.md"
+  ln "$REPO/docs/specs/other/spec.md" "$REPO/docs/specs/tifo/hard.md"
+  owner_types "--for 2h --allow-path docs/specs/tifo/"
+  edit "$REPO/docs/specs/tifo/spec.md"
+  passes "the allowed control"
+  for p in "$REPO/docs/specs/tifo/../other/spec.md" "$REPO/docs/specs/tifo/../../../src/app.js" \
+    "$REPO/docs/specs/tifo/missing/../../other/spec.md" "$REPO/docs/specs/tifo/dirlink/spec.md" \
+    "$REPO/docs/specs/tifo/dirlink/new.md" "$REPO/docs/specs/tifo/filelink.md" \
+    "$REPO/docs/specs/tifo/settings.md" "$REPO/docs/specs/tifo/dangling.md" \
+    "$REPO/docs/specs/tifo/hard.md"; do
+    edit "$p"
+    stops "$p"
+  done
+}
+
+@test "permission: an allowed spec path counts in a worktree while the session runs in the main checkout" {
+  git -C "$REPO" -c user.email=t@example.com -c user.name=t commit -q --allow-empty -m init
+  git -C "$REPO" worktree add -q -b feat/x "$REPO/.claude/worktrees/x"
+  owner_types "--for 2h --allow-path docs/specs/tifo/"
+  edit "$REPO/.claude/worktrees/x/docs/specs/tifo/spec.md" Write
+  passes "a spec file in a worktree"
+  edit "$REPO/.claude/worktrees/x/docs/specs/other/spec.md" Write
+  stops "another spec in the worktree"
+}
+
+@test "permission: two --allow-path flags allow both directories and nothing else" {
+  spec_tree
+  mkdir -p "$REPO/docs/specs/third"
+  owner_types "--for 2h --allow-path docs/specs/tifo/ --allow-path docs/specs/other/"
+  edit "$REPO/docs/specs/tifo/spec.md"
+  passes "docs/specs/tifo/spec.md"
+  edit "$REPO/docs/specs/other/spec.md"
+  passes "docs/specs/other/spec.md"
+  edit "$REPO/docs/specs/third/spec.md"
+  stops "docs/specs/third/spec.md"
+}
+
+@test "permission: the allowed spec paths come from the typed /yolo, not from the grant file" {
+  spec_tree
+  owner_types "--for 2h --allow-path docs/specs/other/"
+  jq '.allow_paths = ["docs/specs/tifo/"]' "$GRANT" >"$GRANT.tmp" && mv "$GRANT.tmp" "$GRANT"
+  edit "$REPO/docs/specs/other/spec.md"
+  passes "the typed path"
+  edit "$REPO/docs/specs/tifo/spec.md"
+  stops "a path that only the grant file lists"
+}
+
+@test "permission: a Bash write that names docs/specs keeps its dialog" {
+  spec_tree
+  owner_types "--for 2h"
+  local -a writes=(
+    "sed -i s/a/b/ docs/specs/tifo/spec.md"
+    "sed -i.bak -e s/a/b/ docs/specs/tifo/spec.md"
+    "sed -Ei 's/a/b/' docs/specs/tifo/spec.md"
+    "sed --in-place s/a/b/ docs/specs/tifo/spec.md"
+    "perl -pi -e s/a/b/ docs/specs/tifo/spec.md"
+    "echo x > docs/specs/tifo/spec.md"
+    "echo x >>docs/specs/tifo/spec.md"
+    'printf x 1> "docs/specs/tifo/spec.md"'
+    $'cat > docs/specs/tifo/spec.md <<\'EOF\'\nnew text\nEOF'
+    $'cat <<EOF >docs/specs/tifo/spec.md\nnew text\nEOF'
+    "printf x | tee docs/specs/tifo/spec.md"
+    "printf x | tee -a docs/specs/tifo/spec.md >/dev/null"
+    "python3 -c \"open('docs/specs/tifo/spec.md', 'w').write('x')\""
+    $'python3 - <<\'PY\'\nfrom pathlib import Path\nPath("docs/specs/tifo/spec.md").write_text("x")\nPY'
+    "/usr/bin/python3 -c \"open('docs/specs/tifo/spec.md', 'a').write('x')\""
+    "node -e \"require('fs').writeFileSync('docs/specs/tifo/spec.md', 'x')\""
+    "cp /tmp/new.md docs/specs/tifo/spec.md"
+    "mv docs/specs/tifo/spec.md docs/specs/tifo/old.md"
+    "rm docs/specs/tifo/spec.md"
+    "ln -sf /tmp/x docs/specs/tifo/spec.md"
+    "touch docs/specs/tifo/new.md"
+    "truncate -s 0 docs/specs/tifo/spec.md"
+    "git mv docs/specs/tifo docs/specs/renamed"
+    "git rm -q docs/specs/tifo/spec.md"
+    "git checkout origin/main -- docs/specs/tifo/spec.md"
+    "git restore docs/specs/tifo/spec.md"
+    "git apply --include=docs/specs/tifo/spec.md fix.patch"
+    "bash -c \"sed -i s/a/b/ docs/specs/tifo/spec.md\""
+    "cd docs/specs/tifo && sed -i s/a/b/ spec.md"
+    "cd docs/specs/tifo && echo x > spec.md"
+    "git add docs/specs/tifo/spec.md && sed -i s/a/b/ docs/specs/tifo/spec.md"
+    "sed 's|a|b|' -i docs/specs/tifo/spec.md"
+    "sed -e 's/a/b/;s/c/d/' -i docs/specs/tifo/spec.md"
+    'for f in docs/specs/tifo/*.md; do sed -i s/a/b/ "$f"; done'
+    "find docs/specs/tifo -name '*.bak' -exec rm {} +"
+    "ls docs/specs/tifo/*.bak | xargs rm"
+    "sudo tee docs/specs/tifo/spec.md < /tmp/new.md"
+  )
+  for cmd in "${writes[@]}"; do
+    ask_bash "$cmd"
+    stops "$cmd"
+  done
+}
+
+@test "permission: a Bash read of spec text passes, with or without --allow-path" {
+  spec_tree
+  local -a reads=(
+    "cd $REPO && git add docs/specs/tifo/spec.md && git commit -m \"update docs/specs/tifo criteria
+
+Co-Authored-By: Claude <noreply@anthropic.com>\""
+    "gh pr create --body \"edits docs/specs/tifo -> docs/specs/tifo/spec.md\""
+    "git commit -m \"fix the git rm of docs/specs/old\""
+    "grep -rn install docs/specs"
+    "npm install && cat docs/specs/tifo/spec.md"
+    "cat docs/specs/tifo/spec.md"
+    "grep -n foo docs/specs/tifo/spec.md"
+    "grep -rn foo docs/specs 2>/dev/null"
+    "grep -rn foo docs/specs 2>&1 | head -5"
+    "sed -n 1,20p docs/specs/tifo/spec.md"
+    "head -5 docs/specs/tifo/spec.md"
+    "ls docs/specs"
+    "wc -l docs/specs/*/spec.md"
+    "jq . docs/specs/tifo/spec.json"
+    "python3 -m json.tool docs/specs/tifo/spec.json"
+    "cat docs/specs/tifo/spec.md > /tmp/spec-copy.md"
+    "diff docs/specs/tifo/spec.md docs/specs/other/spec.md"
+    "git diff origin/main...HEAD -- docs/specs"
+    "git log --oneline -- docs/specs"
+    "git show HEAD:docs/specs/tifo/spec.md"
+    "git add docs/specs/tifo/spec.md"
+  )
+  for args in "--for 2h" "--for 2h --allow-path docs/specs/tifo/"; do
+    owner_types "$args"
+    for cmd in "${reads[@]}"; do
+      ask_bash "$cmd"
+      passes "$cmd (/yolo $args)"
+    done
+  done
+}
+
+@test "permission: --allow-path lets a Bash write under the allowed directory pass, and only there" {
+  spec_tree
+  ln -s ../other "$REPO/docs/specs/tifo/dirlink"
+  owner_types "--for 2h --allow-path docs/specs/tifo/"
+  local -a allowed=(
+    "sed -i s/a/b/ docs/specs/tifo/spec.md"
+    "python3 -c \"open('docs/specs/tifo/spec.md', 'w').write('x')\""
+    $'cat > docs/specs/tifo/new.md <<\'EOF\'\nnew text\nEOF'
+    "printf x | tee $REPO/docs/specs/tifo/spec.md"
+    "git mv docs/specs/tifo/spec.md docs/specs/tifo/plan.md"
+    "cp /tmp/new.md docs/specs/tifo/spec.md"
+  )
+  local -a denied=(
+    "sed -i s/a/b/ docs/specs/other/spec.md"
+    "sed -i s/a/b/ docs/specs/tifo/spec.md docs/specs/other/spec.md"
+    "sed -i s/a/b/ docs/specs/tifo/../other/spec.md"
+    "sed -i s/a/b/ docs/specs/TIFO/spec.md"
+    "sed -i s/a/b/ docs/specs/tifo-app/spec.md"
+    "sed -i s/a/b/ docs/specs/tifo/*.md"
+    'sed -i s/a/b/ "$D/docs/specs/tifo/spec.md"'
+    "sed -i s/a/b/ docs/specs/tifo/{a,b}.md"
+    "sed -i s/a/b/ docs/specs/tifo/dirlink/spec.md"
+    "sed -i s/a/b/ vendor/lib/docs/specs/tifo/spec.md"
+    "cd docs/specs/tifo && sed -i s/a/b/ spec.md"
+    "cp /tmp/new.md docs/specs/tifo/"
+    "python3 -c \"open('docs/specs/tifo/' + '../other/spec.md', 'w')\""
+  )
+  for cmd in "${allowed[@]}"; do
+    ask_bash "$cmd"
+    passes "$cmd"
+  done
+  for cmd in "${denied[@]}"; do
+    ask_bash "$cmd"
+    stops "$cmd"
+  done
+}
+
 @test "permission: an edit to the session's own permission surface keeps its dialog" {
   grant_file "$SID" 3600
   for path in "$REPO/.claude/settings.json" "$REPO/.claude/settings.local.json" \
@@ -703,6 +995,12 @@ assert_declines() {
   [[ "$msg" == *"YOLO active"* ]]
   [[ "$msg" == *"test scope"* ]]
   [[ "$msg" == *"merge: yes"* ]]
+}
+
+@test "prompt: a live grant shows its allowed spec paths" {
+  owner_types "--for 2h --allow-path docs/specs/tifo/ --allow-path docs/specs/other/"
+  prompt
+  [[ "$(printf '%s' "$output" | jq -r .systemMessage)" == *"allow-path: docs/specs/tifo/ docs/specs/other/"* ]]
 }
 
 @test "prompt: a grant that no typed /yolo backs is reported, not shown as active" {

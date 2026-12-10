@@ -233,6 +233,7 @@ as without the hook.
 /yolo --for 5h --merge
 /yolo --for 4h finish milestone 1.5 phase 7, merge each PR when green
 /yolo --for 2h fix the flaky fleet test
+/yolo --for 12h --merge --allow-path docs/specs/tifo-app-init/
 /yolo off
 ```
 
@@ -258,8 +259,9 @@ It has four entries:
 
 **The grant.** `$XDG_STATE_HOME/dotbabel/yolo/<session_id>.json` (default
 `~/.local/state/dotbabel/yolo/`, override with `DOTBABEL_YOLO_STATE_DIR`), mode
-`0600` in a `0700` directory. It holds the scope, `merge` (true or false), and
-the start and expiry in epoch seconds. `--for` is required: `--for 2h` or
+`0600` in a `0700` directory. It holds the scope, `merge` (true or false),
+`allow_paths` (the `--allow-path` directories), and the start and expiry in
+epoch seconds. `--for` is required: `--for 2h` or
 `--for 90m` sets a positive lifetime up to 24 hours. Scope text is optional;
 without it the scope is "the tasks the owner sends in this session": the task
 already agreed, and each task the owner types while the grant lives. The grant
@@ -267,7 +269,9 @@ does not end when a task ends; it ends at `/yolo off`, at its expiry, or at the
 end of the session. Merges are disabled by
 default. Merges are in the scope when the scope text says "merge" and does not say "do not merge", "don't
 merge", "no merge", or "without merging". `--merge` and `--no-merge` set it
-explicitly. A hook writes the grant because a skill cannot learn its own
+explicitly. `--allow-path <dir>/` (Claude Code only) pre-approves changes
+below one spec directory; see the denylist below. Repeat the flag for more
+directories. A hook writes the grant because a skill cannot learn its own
 session id, and the `UserPromptExpansion` input carries `session_id`,
 `command_name`, and `command_args`.
 
@@ -278,12 +282,13 @@ prompt the owner typed: a `user` line of this `sessionId` whose content is a
 string that starts with the command markup, with `origin.kind` `human`, and
 not from a subagent (`isSidechain`). A tool result is a `user` line too, but
 its content is an array, so a file the agent reads or prints does not count.
-That line, not the file, sets the scope, `merge`, and the expiry (its
-timestamp plus its `--for`). A later `/yolo off` line, a replay of an old line
+That line, not the file, sets the scope, `merge`, the `--allow-path`
+directories, and the expiry (its timestamp plus its `--for`). A later `/yolo off` line, a replay of an old line
 past its lifetime, or no line at all makes the gate decline.
 
 **Seeing a grant.** At each prompt, the `prompt` entry shows the owner a
-one-line `systemMessage`: `YOLO active until 14:30 · merge: yes · scope: …`.
+one-line `systemMessage`: `YOLO active until 14:30 · merge: yes · scope: …`,
+with `allow-path: docs/specs/<id>/` after `merge` when the grant has one.
 If a grant file exists that no typed `/yolo` backs, it shows a warning
 instead, so a grant the owner did not start is visible at once. Each grant
 also writes a notice marker, `<session_id>.notice`, beside it. When the grant
@@ -334,8 +339,33 @@ prefix does not reach the gate.
   `gh release create`, a skill whose name has `deploy`, `release`,
   `rollback`, or `flyctl`, and an MCP tool whose name has `deploy`,
   `promote`, `rollback`, `release`, `publish`, `delete`, or `destroy`.
-- An `Edit`, `Write`, `MultiEdit`, or `NotebookEdit` of a file under
-  `docs/specs/`, which holds owner-approved spec text.
+- A change under `docs/specs/`, which holds owner-approved spec text, outside
+  the `--allow-path` directories of the typed `/yolo`:
+  - An `Edit`, `Write`, `MultiEdit`, or `NotebookEdit` whose path, as typed or
+    resolved, is under `docs/specs/`. A link into `docs/specs/` keeps the dialog.
+  - A Bash command that names `docs/specs` and has a write shape: `sed`,
+    `perl`, or `ruby` `-i`; a `>` or `>>` redirect into `docs/specs`; `tee`;
+    an inline `python`, `node`, `perl`, or `ruby` script (`-c`, `-e`, `-`, or
+    a heredoc); `cp`, `mv`, `rm`, `ln`, `touch`, `truncate`, `install`, `dd`,
+    `rsync`, `patch`, `unlink`, or `find -delete`; or `git mv`, `rm`,
+    `checkout`, `restore`, or `apply`. The command word must be in command
+    position (a line start, after `;`, `&`, `|`, `(`, or a quote, or after
+    `sudo`, `xargs`, `do`, or `-exec`), so `npm install` or `grep rm` is not a
+    write, and a `>` counts only when it starts a word, so `<a@b.c>` in a
+    commit message is not a redirect. A `cd` with a redirect to a file counts
+    too. A read passes: `cat`, `grep`, `sed -n`, `git diff`, `git add`, and a
+    redirect to `/dev/null` or to a file outside `docs/specs`.
+
+  `--allow-path <dir>/` lifts this stop below that directory and nowhere else.
+  The directory is relative to the top of the git work tree that holds the
+  file, so a linked worktree counts too. It must be plain text below
+  `docs/specs/`: not `docs/specs/` itself, not absolute, and with no `.` or
+  `..` part. The gate resolves the path before the match: a `..`, a symlink, or
+  a file with more than one hard link cannot escape the directory, and the
+  match is case-sensitive. A Bash write passes only when each `docs/specs`
+  path in it is plain text below an allowed directory, and the command has no
+  `..` and no `cd`. No other item of this list changes.
+
 - The session's own permission surface: an edit of, or a Bash command that
   names, a `.claude/settings*.json` file, `.claude/hooks/`, `~/.claude/`, or a
   grant file. A change there would outlive the grant. The one exception is
@@ -367,7 +397,10 @@ it cannot fix and for any work outside the scope, which no hook can see.
   is the stop for those.
 - The denylist is textual, like `guard-destructive-git.sh`. A command built
   out of band (a variable, `eval`, a script file) can hide from it. It errs
-  toward a dialog: a doubtful command keeps its prompt.
+  toward a dialog: a doubtful command keeps its prompt. For spec text, a
+  script file (`python3 scripts/x.py docs/specs/…`) or a path built from parts
+  is out of band; the skill stop covers it. An inline script that only reads a
+  spec (`python3 -c "…open('docs/specs/…')…"`) keeps its dialog.
 - The gate reads the session `cwd` from the hook input. A relative `rm -r`
   after a `cd` in an earlier Bash call can resolve to another directory.
 - A subagent's dialog passes only when its request carries the session's

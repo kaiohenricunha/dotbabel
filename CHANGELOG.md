@@ -19,6 +19,12 @@ preserved verbatim because they describe state at the time of release.
   `main`, `master`, the default branch of `origin`, and a deletion whose target the text does not
   show plainly. The gate now also sees a deletion inside a quoted wrapper such as `bash -c`,
   which it approved before. Skill `yolo` 1.6.0.
+- Let the owner pre-approve spec edits in a `/yolo` grant with a repeatable
+  `--allow-path docs/specs/<id>/`. Inside an allowed directory, an edit passes; elsewhere under
+  `docs/specs/`, the dialog stays. The gate resolves the path first, so a `..` or a symlink cannot
+  escape. The gate now also keeps the dialog for a Bash command that names `docs/specs` and
+  writes (`sed -i`, a redirect, `tee`, an inline script, `cp`, `mv`, `rm`, `git mv`, `git rm`,
+  `git checkout`, `git restore`, `git apply`), which it approved before. Skill `yolo` 1.7.0.
 
 ## [4.6.0](https://github.com/kaiohenricunha/dotbabel/compare/v4.5.0...v4.6.0) (2026-12-09)
 
