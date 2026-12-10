@@ -8,8 +8,9 @@
 #   UserPromptSubmit:                     yolo.sh prompt
 #   SessionEnd:                           yolo.sh session-end
 #
-# grant        `/yolo --for 2h [--merge|--no-merge] [scope]` writes
-#              <state>/<session_id>.json: the scope, whether merges are in it,
+# grant        `/yolo --for 2h [--merge|--no-merge] [--allow-path docs/specs/<id>/]...
+#              [scope]` writes <state>/<session_id>.json: the scope, whether
+#              merges are in it, the spec directories the owner pre-approves,
 #              and the start and expiry (required lifetime, at most 24 h). It adds a
 #              context line that tells the skill the grant exists, because a
 #              skill cannot learn its own session id. `/yolo off` removes it.
@@ -17,7 +18,8 @@
 #              dialog, except for the denylist below. The grant file alone is
 #              not enough: the session's transcript must hold the typed /yolo
 #              that backs it (see `typed` below), and that line, not the file,
-#              sets the scope, the expiry, and whether merges are in it. A PermissionRequest
+#              sets the scope, the expiry, whether merges are in it, and the
+#              allowed spec directories. A PermissionRequest
 #              "allow" also clears a dialog from a `permissions.ask` rule and
 #              from a PreToolUse "ask", so the denylist re-runs
 #              guard-destructive-git.sh itself (a branch deletion goes to
@@ -58,7 +60,7 @@ command -v jq >/dev/null 2>&1 || exit 0
 STATE="${DOTBABEL_YOLO_STATE_DIR:-${XDG_STATE_HOME:-${HOME:-}/.local/state}/dotbabel/yolo}"
 SID_RX='^[A-Za-z0-9_-]{1,128}$'
 MAX_SECONDS=86400
-USAGE='Usage: /yolo --for 2h|90m [--merge|--no-merge] [scope], or /yolo off'
+USAGE='Usage: /yolo --for 2h|90m [--merge|--no-merge] [--allow-path docs/specs/<id>/]... [scope], or /yolo off'
 
 # The prompt entry runs at every prompt: with no grant or notice marker on
 # disk, stop before any work.
@@ -92,12 +94,14 @@ context() {
   exit 0
 }
 
-# parse_args ARGS: the /yolo arguments into P_OFF, P_SCOPE, P_SECONDS, and
-# P_MERGE. Returns 1 with the reason in P_ERR when they are not a valid grant.
+# parse_args ARGS: the /yolo arguments into P_OFF, P_SCOPE, P_SECONDS, P_MERGE,
+# and P_ALLOW (each --allow-path directory, with a trailing slash). Returns 1
+# with the reason in P_ERR when they are not a valid grant.
 parse_args() {
   local word i value
   local -a words=()
   P_OFF=0 P_SCOPE="" P_SECONDS="" P_MERGE="" P_ERR=""
+  P_ALLOW=()
   read -r -d '' -a words <<<"$1"
   if [ "${#words[@]}" -eq 1 ] && [ "${words[0]}" = off ]; then
     P_OFF=1
@@ -120,6 +124,18 @@ parse_args() {
         ;;
       --merge) P_MERGE=true ;;
       --no-merge) P_MERGE=false ;;
+      --allow-path)
+        i=$((i + 1))
+        value=${words[$i]:-}
+        # Plain text only: relative, below docs/specs/, and no part that is
+        # empty or starts with a dot, so no `.` or `..`.
+        if [[ $value =~ ^docs/specs(/[A-Za-z0-9_@+-][A-Za-z0-9._@+-]*)+/?$ ]]; then
+          P_ALLOW+=("${value%/}/")
+        else
+          P_ERR="--allow-path needs a directory below docs/specs/, such as docs/specs/<id>/: relative, plain text, and with no . or .. part. $USAGE"
+          return 1
+        fi
+        ;;
       *) P_SCOPE="${P_SCOPE:+$P_SCOPE }$word" ;;
     esac
     i=$((i + 1))
@@ -162,6 +178,7 @@ grant() {
     context "YOLO GRANT REMOVED for session $SID. Every permission default is back: each dialog and each ask rule prompts again."
   fi
   local scope=$P_SCOPE seconds=$P_SECONDS merge=$P_MERGE
+  local -a allow=("${P_ALLOW[@]}")
 
   local now expires tmp
   now=$(date +%s)
@@ -170,17 +187,19 @@ grant() {
   chmod 700 "$STATE" 2>/dev/null
   tmp=$(umask 077 && mktemp "$STATE/.grant.XXXXXX") || block "Cannot write in $STATE, so no grant was written."
   if ! jq -n --arg sid "$SID" --arg scope "$scope" --argjson merge "$merge" \
+    --argjson allow "$(jq -cn '$ARGS.positional' --args "${allow[@]}")" \
     --argjson started "$now" --argjson expires "$expires" --arg cwd "$(field .cwd)" \
-    '{session_id: $sid, scope: $scope, merge: $merge, started: $started, expires: $expires, cwd: $cwd}' >"$tmp" ||
+    '{session_id: $sid, scope: $scope, merge: $merge, allow_paths: $allow, started: $started, expires: $expires, cwd: $cwd}' >"$tmp" ||
     ! mv -f "$tmp" "$file"; then
     rm -f "$tmp"
     block "Cannot write $file, so no grant was written."
   fi
   (umask 077 && : >"$STATE/$SID.notice")
 
-  local yes=no
+  local yes=no paths=none
   [ "$merge" = true ] && yes=yes
-  context "YOLO GRANT ACTIVE for session $SID until $(iso "$expires") ($((seconds / 60)) minutes). Grant file: $file. merge: $yes. Scope: $scope. While it lives, the PermissionRequest hook approves each permission dialog in this session except the denylist (force push, reset --hard, deletion of main, master, or the default branch, a branch deletion whose target is not plain text, remote tag or non-branch ref deletion, repository deletion, rm -r outside the worktree, terraform/tofu destroy, production deploys and releases, edits under docs/specs/, changes to settings files, hooks, ~/.claude, or a grant, and gh pr merge when merge is no)."
+  [ "${#allow[@]}" -gt 0 ] && paths="${allow[*]}"
+  context "YOLO GRANT ACTIVE for session $SID until $(iso "$expires") ($((seconds / 60)) minutes). Grant file: $file. merge: $yes. allow-path: $paths. Scope: $scope. While it lives, the PermissionRequest hook approves each permission dialog in this session except the denylist (force push, reset --hard, deletion of main, master, or the default branch, a branch deletion whose target is not plain text, remote tag or non-branch ref deletion, repository deletion, rm -r outside the worktree, terraform/tofu destroy, production deploys and releases, a change under docs/specs/ outside the allow-path directories, by Edit or Write or by a Bash command that names docs/specs/ and writes, changes to settings files, hooks, ~/.claude, or a grant, and gh pr merge when merge is no)."
 }
 
 # ---------------- the typed /yolo ----------------
@@ -191,8 +210,8 @@ grant() {
 # with the command markup, a human origin, and not from a subagent. A tool
 # result is a user line too, but its content is an array, so a file the agent
 # reads cannot count. That line, not the grant file, sets T_SCOPE, T_MERGE,
-# and T_EXPIRES (its timestamp plus its lifetime). A later `/yolo off` line,
-# or no line, is false.
+# T_ALLOW, and T_EXPIRES (its timestamp plus its lifetime). A later
+# `/yolo off` line, or no line, is false.
 typed() {
   local transcript row ts args
   transcript=$(field .transcript_path)
@@ -212,6 +231,7 @@ typed() {
   parse_args "$args" || return 1
   [ "$P_OFF" = 0 ] || return 1
   T_SCOPE=$P_SCOPE T_MERGE=$P_MERGE T_EXPIRES=$((ts + P_SECONDS))
+  T_ALLOW=("${P_ALLOW[@]}")
   return 0
 }
 
@@ -242,9 +262,10 @@ prompt() {
       rm -f "$file" "$notice"
       message "YOLO grant expired. Every permission default is back."
     fi
-    local yes=no
+    local yes=no paths=""
     [ "$T_MERGE" = true ] && yes=yes
-    message "YOLO active until $(clock "$T_EXPIRES") · merge: $yes · scope: $T_SCOPE · /yolo off to end it"
+    [ "${#T_ALLOW[@]}" -gt 0 ] && paths=" · allow-path: ${T_ALLOW[*]}"
+    message "YOLO active until $(clock "$T_EXPIRES") · merge: $yes$paths · scope: $T_SCOPE · /yolo off to end it"
   fi
   if [[ $expires =~ ^[0-9]+$ ]] && [ "$expires" -le "$now" ]; then
     rm -f "$file" "$notice"
@@ -478,6 +499,109 @@ surface() {
   return 1
 }
 
+# real_path PATH CWD: PATH as an absolute path with no symlink in it. CWD
+# anchors a relative PATH. The deepest part that exists as a directory is
+# resolved with `cd -P`; each part below it must be a plain name that does not
+# exist yet. It fails on a symlink below that directory (a link to a file, or
+# a dangling link), on an empty, `.`, or `..` part there, and on a file with
+# more than one hard link. It needs no GNU `realpath -m`.
+real_path() {
+  local p=$1 dir part tail=""
+  [ -n "$p" ] || return 1
+  if [[ $p != /* ]]; then
+    [[ ${2:-} == /* ]] || return 1
+    p="$2/$p"
+  fi
+  while [[ $p == ?*/ ]]; do p=${p%/}; done
+  dir=$p
+  while [ ! -d "$dir" ]; do
+    [ -L "$dir" ] && return 1
+    part=${dir##*/}
+    case "$part" in '' | . | ..) return 1 ;; esac
+    tail="/$part$tail"
+    dir=${dir%/*}
+    [ -n "$dir" ] || return 1
+  done
+  dir=$(cd -P -- "$dir" 2>/dev/null && pwd -P) || return 1
+  p="${dir%/}$tail"
+  [ -f "$p" ] && [ -n "$(find "$p" -prune -links +1 2>/dev/null)" ] && return 1
+  printf '%s\n' "$p"
+}
+
+# spec_path PATH: true when PATH has docs/specs/ as a path part.
+spec_path() {
+  [[ $1 == docs/specs/* || $1 == */docs/specs/* ]]
+}
+
+# spec_allowed PATH CWD: true when PATH, resolved by real_path, lies below a
+# directory that the typed /yolo allows with --allow-path. The allowed path is
+# relative to the top of the git work tree that holds PATH, so a spec in a
+# linked worktree counts too. It runs in a subshell to compare case by case
+# whatever nocasematch the caller set. Any doubt is false.
+spec_allowed() (
+  shopt -u nocasematch
+  local real dir top allow
+  [ "${#T_ALLOW[@]}" -gt 0 ] || return 1
+  real=$(real_path "$1" "$2") || return 1
+  dir=${real%/*}
+  while [ -n "$dir" ] && [ ! -d "$dir" ]; do dir=${dir%/*}; done
+  top=$(git -C "${dir:-/}" rev-parse --show-toplevel 2>/dev/null) || return 1
+  top=$(cd -P -- "$top" 2>/dev/null && pwd -P) || return 1
+  [[ $real == "$top"/* ]] || return 1
+  surface "$real" && return 1
+  for allow in "${T_ALLOW[@]}"; do
+    [[ ${real#"$top"/} == "$allow"?* ]] && return 0
+  done
+  return 1
+)
+
+# A Bash call that may change a file: an in-place edit, a redirect into
+# docs/specs, tee, an inline interpreter script, a command that copies,
+# moves, links, or removes files, and a git command that rewrites files in the
+# work tree. A quote also counts as a boundary, so a wrapper such as
+# `bash -c "sed -i …"` is seen too.
+QCMD="${QB}([^[:space:];&|\"']*/)?"
+INTERP='(python[0-9.]*|node|nodejs|perl|ruby)'
+SPEC_WRITE_RX=(
+  "${QCMD}(sed|gsed|perl|ruby)[[:space:]]${REST}(-[a-zA-Z]*i[^[:space:]]*|--in-place[^[:space:]]*)${END}"
+  ">[>|]?[[:space:]]*[^[:space:];&|<>()]*docs/specs"
+  "${QCMD}tee${END}"
+  "${QCMD}${INTERP}[[:space:]]${REST}(-[a-zA-Z]*[ce][a-zA-Z]*|--eval|-)${END}"
+  "${QCMD}${INTERP}([[:space:]][^;&|]*)?<<"
+  "${QCMD}(cp|mv|rm|ln|touch|truncate|install|dd|rsync|patch|unlink)${END}"
+  "${QCMD}find[[:space:]]${REST}-delete${END}"
+  "${QGIT}(mv|rm|checkout|restore|apply)${END}"
+)
+
+# spec_write_denied COMMAND CWD: true when a Bash call may change spec text
+# and must keep its dialog: the command names docs/specs and has a write
+# shape, or it changes directory and redirects output to a file. It passes
+# only when each docs/specs path in it is plain text below an --allow-path
+# directory, with no `..` and no `cd` anywhere in the command.
+spec_write_denied() {
+  local cmd=$1 rx hit=0 tok n=0
+  [[ $cmd == *docs/specs* ]] || return 1
+  for rx in "${SPEC_WRITE_RX[@]}"; do
+    printf '%s' "$cmd" | grep -qE -- "$rx" && hit=1 && break
+  done
+  # After a cd, a redirect can write a spec file without naming docs/specs.
+  if [ "$hit" = 0 ] && [[ $cmd =~ ${QB}(cd|pushd)[[:space:]] ]] &&
+    printf '%s' "$cmd" | sed -E 's#[0-9&]?>>?[[:space:]]*/dev/(null|stderr|stdout|tty)##g; s#[0-9]*>&[0-9-]+##g' | grep -q '>'; then
+    hit=1
+  fi
+  [ "$hit" = 1 ] || return 1
+  [ "${#T_ALLOW[@]}" -gt 0 ] || return 0
+  [[ $cmd == *..* ]] && return 0
+  [[ $cmd =~ ${QB}(cd|pushd)[[:space:]] ]] && return 0
+  while IFS= read -r tok; do
+    n=$((n + 1))
+    [[ $tok == *[\$\`~*?\[\]\{\}\\]* ]] && return 0
+    spec_allowed "$tok" "$2" || return 0
+  done < <(printf '%s' "$cmd" | grep -oiE "[^[:space:];&|<>()=,\"']*docs/specs[^[:space:];&|<>()=,\"']*")
+  [ "$n" -gt 0 ] || return 0
+  return 1
+}
+
 # bash_denied MERGE: true when the Bash call must keep its dialog.
 bash_denied() {
   local cmd norm out rx guarded
@@ -507,13 +631,14 @@ bash_denied() {
   if [ "$1" != true ] && printf '%s' "$norm" | grep -qE -- "$MERGE_RX"; then
     return 0
   fi
+  spec_write_denied "$norm" "$(field .cwd)" && return 0
   rm_outside "$norm" "$(field .cwd)" && return 0
   return 1
 }
 
 permission() {
   [[ $SID =~ $SID_RX ]] || exit 0
-  local now file expires merge tool skill path
+  local now file expires merge tool skill path real
   now=$(date +%s)
   prune "$now"
   file="$STATE/$SID.json"
@@ -542,7 +667,13 @@ permission() {
       ;;
     Edit | Write | MultiEdit | NotebookEdit)
       path=$(field '(.tool_input.file_path // .tool_input.notebook_path)')
-      [[ $path == docs/specs/* || $path == */docs/specs/* ]] && exit 0
+      # The stop sees the path as typed and as resolved, so a link into
+      # docs/specs/ keeps the dialog too. Only an --allow-path directory
+      # lifts it.
+      real=$(real_path "$path" "$(field .cwd)") || real=""
+      if spec_path "$path" || spec_path "$real"; then
+        spec_allowed "$path" "$(field .cwd)" || exit 0
+      fi
       surface "$path" && exit 0
       ;;
     mcp__*)

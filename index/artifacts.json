@@ -1,6 +1,6 @@
 {
   "$schema": "https://dotbabel.dev/schemas/index.schema.json",
-  "generatedAt": "2026-12-09T20:48:51.140Z",
+  "generatedAt": "2026-12-10T04:26:33.310Z",
   "version": "4.6.0",
   "artifacts": [
     {
@@ -1114,7 +1114,7 @@
         "task": ["runtime-ops"],
         "maturity": "draft"
       },
-      "version": "1.6.0",
+      "version": "1.7.0",
       "owner": "@kaiohenricunha"
     }
   ]
