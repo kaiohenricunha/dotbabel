@@ -36,7 +36,26 @@ setup() {
   # which degrades how it appears to anyone who installs the plugin.
   command -v claude >/dev/null || skip "claude CLI not installed"
   run claude plugin validate "$REPO_ROOT/plugins/dotbabel"
-  [[ "$output" != *"warning"* ]]
+  # Read only the items under a "⚠ Found N warning(s)" header. Newer CLIs add
+  # two claude.ai catalog warnings that say nothing about frontmatter: files in
+  # bin/ (Claude Code loads them; the catalog does not) and a missing listing
+  # icon. Each other warning still fails this test.
+  warnings=$(printf '%s\n' "$output" | awk '
+    /⚠ Found [0-9]+ .*warning/ { w = 1; next }
+    /^[^[:space:]]/ { w = 0 }
+    w && /❯/ { print }')
+  if [[ "$output" == *"warning"* ]]; then
+    [ -n "$warnings" ] || {
+      echo "the validator reported a warning in a form this test cannot read:"
+      echo "$output"
+      return 1
+    }
+  fi
+  remaining=$(printf '%s\n' "$warnings" | grep -v -e 'bin: claude.ai refuses a plugin with files in its bin/' -e '(ICON_MISSING)' | grep -v '^$' || true)
+  [ -z "$remaining" ] || {
+    echo "plugin validate warnings: $remaining"
+    return 1
+  }
 }
 
 @test "skills entries are directories, never SKILL.md paths" {

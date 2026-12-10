@@ -153,7 +153,9 @@ it("runs a real detached relay, three durable tasks and correlated replies with 
     for (const p of peers) p.kill();
     await Promise.all(servers.map((s) => new Promise((r) => s.close(r))));
   }
-}, 30000);
+  // Each step waits on its own condition (until, 15 s). The case runs many such
+  // steps, so on a busy machine 30 s was too little for their sum.
+}, 120000);
 
 it("forwards a Main Heads Up note once through a real relay process", async () => {
   const root = makeTempDir("peer-e2e-hu-"),
