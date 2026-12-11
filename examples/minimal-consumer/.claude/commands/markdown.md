@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:cbd1fe1aa46b50bd70516099cfbb596df5e7f1c0ddf0496642cc83e822622814 source=commands/markdown.md — do not edit directly
+# dotbabel:generated projection=sha256:00965ad361091c920f1a9cdca018ab42522835aa9c3af41c249839dcc6539547 source=commands/markdown.md — do not edit directly
 argument-hint: "[file | dir]"
 description: |
   Fix markdown formatting and structure across a file or directory. Normalizes headings, tables, code blocks, link references.

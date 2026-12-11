@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:a02057c96a24e005305e12bee4a929cd50d5fc6439b2ac32c621c2231aada45e source=skills/smoke-test/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:019d6652889a1b758e3ebc65f0bc7227cce8a6600b93b0e22560dfc7c990573c source=skills/smoke-test/SKILL.md — do not edit directly
 allowed-tools: Read Grep Glob Bash
 argument-hint: "[--dry-run] [--json]"
 description: |

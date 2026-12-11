@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:a68fa1b247de47426bdcbd00897a92ed4b531df17125c14c8f55116bc9555d9b source=agents/documentation-writer.md — do not edit directly
+# dotbabel:generated projection=sha256:b4cd1a3fe12e80ea1a9080a36022b27d881ddbeadd9c73281ae5794dc5f1dbaa source=agents/documentation-writer.md — do not edit directly
 description: |
   Use when writing or updating documentation: user guides, READMEs, API references, onboarding materials, docstrings, or inline docs. Triggers on: "write docs", "update README", "API documentation", "document this", "user guide", "onboarding guide", "add examples", "explain how". Uses haiku — documentation writing is templated and fast-turnaround; throughput matters more than deep reasoning.
 model: haiku
