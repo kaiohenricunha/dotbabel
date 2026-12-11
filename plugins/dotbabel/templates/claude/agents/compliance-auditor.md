@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:cf890e3dbc178b2db1dc77c8765bb467947757bcf63a2424902e5e5ba1f6d34b source=agents/compliance-auditor.md — do not edit directly
+# dotbabel:generated projection=sha256:2bad6e4ec4e6e73139e7b36fed2dbd32093ad29317fd566e79f74a877273b037 source=agents/compliance-auditor.md — do not edit directly
 description: |
   Use when auditing data quality gates, config-driven checks, or invariant enforcement. Cross-references declaration files against runtime enforcement code to find declared-not-enforced and enforced-not-declared gaps. Read-only — produces a coverage matrix, never modifies code or config. Triggers on: "gate coverage", "quality check audit", "data invariants", "declared vs enforced", "config vs code gaps", "quality gate completeness".
 model: opus

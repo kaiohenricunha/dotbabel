@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:71d358ddc980e00860d3e13c7205c28840a9a7a9adf852006ba23588e4a6e6b0 source=skills/rollback-prod/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:33cee8e732bc88ef153e2ad9e01b4265481ec032bca5f327ae62dc94ae55b49f source=skills/rollback-prod/SKILL.md — do not edit directly
 argument-hint: "[--dry-run]"
 description: |
   Roll back the most recent production release across configured deploy targets after an explicit typed confirmation. Use only when the user directly invokes /rollback-prod during incident response or release recovery.

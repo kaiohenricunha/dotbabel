@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:3a7a2302f0ad1a2209adf269b2b75305e695a50f9a5e0a2cf145fb6cd0cccc57 source=skills/flyctl/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:a2a6d50e05a3f9407364889b2a4ce0721d7856fd8a8c96026397cdd02f45f38f source=skills/flyctl/SKILL.md — do not edit directly
 argument-hint: <subcommand> [-a <app>] [--no-confirm] [...]
 description: |
   Explicit-invocation Fly.io operations wrapper. Run `/flyctl <subcommand>` to deploy (with --image), tail logs, manage secrets, inspect machines, scale, SSH, proxy, check health, list releases, and show status. Auto-discovers the app from fly.toml in the current directory. Side-effectful ops on prod-flavored apps require typed confirmation matching the app name. Rollback is delegated to /rollback-prod; cross-provider SHA reporting is delegated to /deploy-status. Unlisted subcommands require `flyctl <subcommand> --help` first.

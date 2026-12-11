@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:3781da16b66346b68fa3ecee99e8c46a72cfde9c1bcf9ed710321dc83a526abf source=skills/spec/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:602e8ef3ad53166087e748d9bc5d3ecc666003665bd984c831a2aea9311ff2fc source=skills/spec/SKILL.md — do not edit directly
 argument-hint: "[spec-name] [description] [--brownfield]"
 description: |
   Create structured engineering specs through interactive pairing. Use when the user wants to create a spec, design doc, technical specification, architecture document, RFC, or engineering plan. Triggers on "let's spec this out", "create a spec", "design doc", "write a technical plan", "plan the architecture". Works for greenfield and brownfield projects. Outputs to docs/specs/.

@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:400d57577cde7471f806ae51cfb30991bacab6c91463fcc8390fcbe2c1b6454a source=skills/ground-first/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:e7a27febced88a3206dcb0b0812bc008a6100ccbfabf800f302f46a2f2e8ed60 source=skills/ground-first/SKILL.md — do not edit directly
 allowed-tools: Read Grep Glob Bash
 argument-hint: "[subject]"
 description: |

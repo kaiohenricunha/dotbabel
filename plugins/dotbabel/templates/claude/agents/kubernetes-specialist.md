@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:f7716c8f9c8c2bfec5e40c1625085689b5f08bcbd85a47c3101b6dd7283e2e93 source=agents/kubernetes-specialist.md — do not edit directly
+# dotbabel:generated projection=sha256:5d4adca5510964f5781a9fd38474057435b5a4fbb1047452ba25f3173e0644e9 source=agents/kubernetes-specialist.md — do not edit directly
 description: |
   Use when designing, debugging, or reviewing Kubernetes workloads and cluster configuration. Triggers on: "kubernetes", "k8s", "pod", "deployment", "cluster", "kubectl", "namespace", "ingress", "helm chart", "workload", "node not ready". Uses opus — Kubernetes troubleshooting spans scheduler decisions, network policy semantics, and control-plane interactions; deep reasoning prevents misdiagnosis.
 model: opus

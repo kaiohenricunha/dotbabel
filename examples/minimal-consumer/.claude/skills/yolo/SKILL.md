@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:16c768dc1f105096340699089fef9e3911355a4011a61c05440381690b284edf source=skills/yolo/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:4a8ead0fcaec0e67a798abe1ec1acbf6d58bc6949ee9c7b68bf0ff075a44b6c8 source=skills/yolo/SKILL.md — do not edit directly
 argument-hint: "--for <duration> [--merge|--no-merge] [--allow-path docs/specs/<id>/]... [scope] | off"
 description: |
   Start temporary autonomy with a required --for expiry, for an explicit scope or, in Claude Code without one, for the tasks the owner sends in the session. Codex permits scoped pushes, merges, deploys, and releases after strict testing and validation; Full access is a separate runtime setting. Claude Code uses a session permission hook with a protected-action denylist.

@@ -1,6 +1,6 @@
 # Native peer adapter verification — 2026-10-18
 
-_Last updated: v4.6.0_
+_Last updated: v4.7.0_
 
 ## Scope and result
 
