@@ -1096,10 +1096,9 @@ describe("execute diff gating, restore, and PR body", () => {
       ...happy,
       [/pulls\/42\/files/, { stdout: '["elt/requirements.txt"]\n' }],
       [/--json changedFiles/, { stdout: "1\n" }],
-      [/git log -1 --format=%ct HEAD/, { stdout: "1765454400\n" }],
     ];
     const { deps, calls } = makeDeps({ runReplies: replies });
-    deps.mtimeMs = (p) => (p === ".venv" ? 1_000 : null);
+    deps.mtimeMs = (p) => ({ ".venv": 1_000, "elt/requirements.txt": 2_000 })[p] ?? null;
     deps.listDir = () => null;
     const r = await execute(deps, cfg, { prOverride: null, push: false, dryRun: false });
     expect(r.exitCode).toBe(0);

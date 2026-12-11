@@ -167,17 +167,11 @@ describe("environmentUpdatedMs", () => {
 });
 
 describe("warnStaleEnvironments", () => {
-  function deps({ seconds = "1765454400", status = 0, times = {}, dirs = {} } = {}) {
+  function deps(times = {}, dirs = {}) {
     const warned = [];
-    const ran = [];
     return {
       warned,
-      ran,
       deps: {
-        run: (cmd, opts) => {
-          ran.push({ cmd, opts });
-          return { status, stdout: `${seconds}\n`, stderr: "" };
-        },
         warn: (m) => warned.push(m),
         mtimeMs: (p) => (p in times ? times[p] : null),
         listDir: (p) => dirs[p] ?? null,
@@ -185,43 +179,46 @@ describe("warnStaleEnvironments", () => {
     };
   }
 
-  it("warns once per stale file and passes the path only through the environment", () => {
-    const d = deps({ times: { ".venv": 1000 } });
-    const stale = warnStaleEnvironments(d.deps, ["elt/requirements.txt; rm -rf ~"]);
-    expect(stale).toHaveLength(0); // not a dependency basename: never run
-    const d2 = deps({ times: { ".venv": 1000 } });
-    warnStaleEnvironments(d2.deps, ["elt/requirements.txt"]);
-    expect(d2.warned).toHaveLength(1);
-    expect(d2.warned[0]).toMatch(/changes elt\/requirements\.txt, but \.venv was last updated before that change/);
-    expect(d2.ran[0].cmd).not.toContain("elt/requirements.txt");
-    expect(d2.ran[0].opts.env).toEqual({ DOTBABEL_DEP_FILE: "elt/requirements.txt" });
+  it("warns once per stale file, with both times", () => {
+    const d = deps({ ".venv": CHANGE - DAY, "elt/requirements.txt": CHANGE });
+    const stale = warnStaleEnvironments(d.deps, ["elt/requirements.txt", "elt/app.py"]);
+    expect(stale).toHaveLength(1);
+    expect(d.warned).toHaveLength(1);
+    expect(d.warned[0]).toMatch(
+      /changes elt\/requirements\.txt, but \.venv was last updated before this checkout received that change/,
+    );
+    expect(d.warned[0]).toContain(new Date(CHANGE).toISOString());
   });
 
-  it("is silent when git cannot date the change", () => {
-    const d = deps({ status: 128, times: { ".venv": 1000 } });
+  it("is silent when the dependency file cannot be read", () => {
+    const d = deps({ ".venv": 0 });
     expect(warnStaleEnvironments(d.deps, ["requirements.txt"])).toEqual([]);
     expect(d.warned).toEqual([]);
   });
 
   it("skips the check without a file list or file-system deps", () => {
-    const d = deps({ times: { ".venv": 1000 } });
+    const d = deps({ ".venv": 0, "requirements.txt": CHANGE });
     expect(warnStaleEnvironments(d.deps, null)).toEqual([]);
-    expect(warnStaleEnvironments({ run: d.deps.run, warn: d.deps.warn }, ["requirements.txt"])).toEqual([]);
+    expect(warnStaleEnvironments({ warn: d.deps.warn }, ["requirements.txt"])).toEqual([]);
     expect(d.warned).toEqual([]);
+  });
+
+  it("never stops the run when a file-system call throws", () => {
+    const warned = [];
+    const throwing = {
+      warn: (m) => warned.push(m),
+      mtimeMs: () => {
+        throw new Error("EACCES");
+      },
+      listDir: () => null,
+    };
+    expect(warnStaleEnvironments(throwing, ["requirements.txt"])).toEqual([]);
   });
 });
 
 describe("warnStaleEnvironments on a real repository", () => {
   function realFsDeps(cwd, warned) {
     return {
-      run: (cmd, { env } = {}) => {
-        try {
-          const stdout = execFileSync("bash", ["-c", cmd], { cwd, env: { ...process.env, ...env }, encoding: "utf8" });
-          return { status: 0, stdout, stderr: "" };
-        } catch (e) {
-          return { status: e.status ?? 1, stdout: "", stderr: String(e.stderr ?? "") };
-        }
-      },
       warn: (m) => warned.push(m),
       mtimeMs: (p) => {
         try {
@@ -240,9 +237,11 @@ describe("warnStaleEnvironments on a real repository", () => {
     };
   }
 
-  function repoWithVenv(venvAgeMs) {
+  /** A repo whose requirements.txt was received at `fileAt` and whose .venv was updated at `envAt`. */
+  function repo({ commitDate, fileAt, envAt }) {
     const dir = mkdtempSync(join(tmpdir(), "attest-stale-env-"));
-    const git = (...args) => execFileSync("git", args, { cwd: dir, stdio: "pipe" });
+    const env = { ...process.env, GIT_AUTHOR_DATE: commitDate, GIT_COMMITTER_DATE: commitDate };
+    const git = (...args) => execFileSync("git", args, { cwd: dir, stdio: "pipe", env });
     git("init", "-q");
     git("config", "user.email", "t@example.invalid");
     git("config", "user.name", "t");
@@ -250,28 +249,38 @@ describe("warnStaleEnvironments on a real repository", () => {
     writeFileSync(join(dir, "requirements.txt"), "duckdb>=2.0\n");
     git("add", ".");
     git("commit", "-q", "-m", "bump");
+    utimesSync(join(dir, "requirements.txt"), fileAt, fileAt);
     const site = join(dir, ".venv", "lib", "python3.13", "site-packages");
     mkdirSync(site, { recursive: true });
-    const when = new Date(Date.now() - venvAgeMs);
-    utimesSync(site, when, when);
-    utimesSync(join(dir, ".venv"), when, when);
+    utimesSync(site, envAt, envAt);
+    utimesSync(join(dir, ".venv"), envAt, envAt);
     return dir;
   }
 
-  it("warns when .venv is older than the commit that changed requirements.txt", () => {
-    const dir = repoWithVenv(3 * DAY);
+  it("warns for a teammate's older commit checked out after the last install", () => {
+    // Review scenario 1: committed Dec 1, installed Dec 10, checked out Dec 11.
+    const dir = repo({
+      commitDate: "2026-12-01T12:00:00Z",
+      envAt: new Date("2026-12-10T12:00:00Z"),
+      fileAt: new Date("2026-12-11T12:00:00Z"),
+    });
     try {
       const warned = [];
       const stale = warnStaleEnvironments(realFsDeps(dir, warned), ["requirements.txt"]);
       expect(stale.map((s) => s.env)).toEqual([".venv"]);
-      expect(warned[0]).toMatch(/changes requirements\.txt, but \.venv was last updated before that change/);
+      expect(warned).toHaveLength(1);
     } finally {
       rmSync(dir, { recursive: true, force: true });
     }
   });
 
-  it("is silent when .venv was updated after that commit", () => {
-    const dir = repoWithVenv(-60_000);
+  it("is silent after edit, install, then commit", () => {
+    // Review scenario 2: edited 10:00, installed 10:01, committed 10:30.
+    const dir = repo({
+      commitDate: "2026-12-11T10:30:00Z",
+      fileAt: new Date("2026-12-11T10:00:00Z"),
+      envAt: new Date("2026-12-11T10:01:00Z"),
+    });
     try {
       const warned = [];
       expect(warnStaleEnvironments(realFsDeps(dir, warned), ["requirements.txt"])).toEqual([]);

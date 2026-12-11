@@ -141,14 +141,18 @@ which every required leg was skipped verified nothing and is
 A leg that runs in an existing `.venv`, `venv` or `node_modules` tests the
 packages installed there, not the versions that the pull request asks for. When
 the pull request changes a Python or Node dependency file (`requirements*.txt`,
-`pyproject.toml`, a lock file, `package.json`), `local-attest` compares that
-file's last commit with the last update of the nearest environment: the file's
-own directory first, then the repository root. If the environment is older, it
-prints a warning such as:
+`pyproject.toml`, a lock file, `package.json`), `local-attest` compares the
+time this checkout received that file (its modification time, which git sets on
+checkout, merge and pull) with the last update of the nearest environment: the
+file's own directory first, then the repository root. If the environment is
+older, it prints a warning such as:
 
 ```text
-WARNING: this PR changes elt/requirements.txt, but .venv was last updated before that change (...).
+WARNING: this PR changes elt/requirements.txt, but .venv was last updated before this checkout received that change (...).
 ```
+
+A fresh worktree that shares an environment you already rebuilt can warn too,
+because git writes every file at checkout; that errs on the safe side.
 
 The warning does not stop the run, and the attestation does not record it.
 Rebuild the environment and attest again, or make CI run the tests that install

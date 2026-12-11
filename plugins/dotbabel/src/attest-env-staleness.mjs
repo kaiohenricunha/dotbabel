@@ -57,8 +57,8 @@ function isPlainRelativePath(path) {
  *
  * @param {object} args
  * @param {string[]} args.changedFiles  the pull request's changed files
- * @param {(path: string) => number|null} args.changeTimeMs  when the file last
- *   changed in the attested history, or null when unknown
+ * @param {(path: string) => number|null} args.changeTimeMs  when this checkout
+ *   received the file's current content, or null when unknown
  * @param {(dir: string, ecosystem: "python"|"node") => number|null} args.envUpdatedMs
  *   when the environment directory `dir` was last updated, or null when it does
  *   not exist
@@ -133,10 +133,16 @@ export function environmentUpdatedMs(deps, dir, ecosystem) {
 
 /**
  * Warn for each changed dependency file whose environment is older than the
- * change. Best effort: a missing file-system dep or a git error skips the
- * check, because the warning must never stop an attestation.
+ * change. Best effort: a missing file-system dep or an error skips the check,
+ * because the warning must never stop an attestation.
  *
- * @param {{ run: (cmd: string, opts?: object) => { status: number, stdout: string }, warn: (msg: string) => void, mtimeMs?: (path: string) => number|null, listDir?: (path: string) => string[]|null }} deps
+ * The change time is the file's mtime in the working tree, not a commit date.
+ * Git writes the file when a checkout, merge or pull brings new content, so the
+ * mtime says when THIS checkout received the change. A commit date does not: a
+ * teammate's older commit would look older than a recent unrelated install,
+ * and an "install, then commit" sequence would look stale.
+ *
+ * @param {{ warn: (msg: string) => void, mtimeMs?: (path: string) => number|null, listDir?: (path: string) => string[]|null }} deps
  * @param {string[]|null} changedFiles
  * @returns {ReturnType<typeof findStaleEnvironments>}
  */
@@ -146,15 +152,7 @@ export function warnStaleEnvironments(deps, changedFiles) {
   try {
     stale = findStaleEnvironments({
       changedFiles,
-      changeTimeMs: (file) => {
-        // The path goes through the environment, never into the command text.
-        const r = deps.run('git log -1 --format=%ct HEAD -- "$DOTBABEL_DEP_FILE"', {
-          capture: true,
-          env: { DOTBABEL_DEP_FILE: file },
-        });
-        const seconds = Number((r.stdout || "").trim());
-        return r.status === 0 && Number.isFinite(seconds) && seconds > 0 ? seconds * 1000 : null;
-      },
+      changeTimeMs: (file) => deps.mtimeMs(file),
       envUpdatedMs: (dir, ecosystem) => environmentUpdatedMs(deps, dir, ecosystem),
     });
   } catch {
@@ -162,8 +160,8 @@ export function warnStaleEnvironments(deps, changedFiles) {
   }
   for (const s of stale) {
     deps.warn(
-      `WARNING: this PR changes ${s.file}, but ${s.env} was last updated before that change ` +
-        `(${s.env} ${new Date(s.envMs).toISOString()}, change ${new Date(s.changeMs).toISOString()}). ` +
+      `WARNING: this PR changes ${s.file}, but ${s.env} was last updated before this checkout received that change ` +
+        `(${s.env} ${new Date(s.envMs).toISOString()}, ${s.file} ${new Date(s.changeMs).toISOString()}). ` +
         `The legs test the ${s.ecosystem} packages installed there, not the new versions: ` +
         "rebuild the environment, or rely on a CI run that installs it.",
     );
