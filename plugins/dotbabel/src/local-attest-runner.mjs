@@ -35,6 +35,11 @@
  *   manifest; absent in a stub, in which case the run simply records nothing
  * @property {(repoRelativePath: string) => string} [hashFile]  `sha256:<hex>` of a report a leg produced;
  *   throws when unreadable
+ * @property {(path: string) => number|null} [mtimeMs]  last-modified time of a
+ *   repository path (symlinks followed), null when it does not exist; absent in a
+ *   stub, the stale-environment warning is skipped
+ * @property {(path: string) => string[]|null} [listDir]  entries of a directory,
+ *   null when it cannot be read
  * @property {() => string} hostname
  * @property {(msg: string) => void} log
  * @property {(msg: string) => void} warn
@@ -60,7 +65,7 @@
  */
 
 import { spawn, spawnSync } from "node:child_process";
-import { appendFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { appendFileSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import { dirname, join } from "node:path";
 
@@ -70,6 +75,7 @@ import {
   hashGovernanceFiles,
   isGovernablePath,
 } from "./attestation.mjs";
+import { warnStaleEnvironments } from "./attest-env-staleness.mjs";
 import { createRunManifest, recordLeg, sha256File, writeRunManifest } from "./attest-run.mjs";
 import { CHANGED_FILES_ENV, SKIP_FILE_ENV } from "./attest-scope.mjs";
 import {
@@ -271,6 +277,20 @@ export function realDeps() {
         });
         child.on("close", settle);
       });
+    },
+    mtimeMs(path) {
+      try {
+        return statSync(path).mtimeMs;
+      } catch {
+        return null;
+      }
+    },
+    listDir(path) {
+      try {
+        return readdirSync(path);
+      } catch {
+        return null;
+      }
     },
     hostname() {
       return os.hostname();
@@ -1281,6 +1301,9 @@ export async function execute(deps, cfg, flags) {
       }
     }
     if (usesScope) ({ matrix, dir: scopeDir } = attachScope(deps, matrix, changedFiles));
+    // A dependency change tested in an environment built before it proves the
+    // old versions, not the new ones. Warn only: the operator decides.
+    warnStaleEnvironments(deps, changedFiles);
   }
 
   // Every leg learns the pull request's real base branch. A diff-scoped leg

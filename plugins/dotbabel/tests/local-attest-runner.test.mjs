@@ -1088,6 +1088,25 @@ describe("execute diff gating, restore, and PR body", () => {
     expect(calls.run.some((c) => /echo gated/.test(c.cmd))).toBe(true);
   });
 
+  it("warns when the PR changes a dependency file and the environment is older, and still attests", async () => {
+    const cfg = validateConfig({
+      matrix: [{ name: "core", mode: "hard", command: "echo core", skipWhenDiffOnly: ["docs/**"] }],
+    });
+    const replies = [
+      ...happy,
+      [/pulls\/42\/files/, { stdout: '["elt/requirements.txt"]\n' }],
+      [/--json changedFiles/, { stdout: "1\n" }],
+      [/git log -1 --format=%ct HEAD/, { stdout: "1765454400\n" }],
+    ];
+    const { deps, calls } = makeDeps({ runReplies: replies });
+    deps.mtimeMs = (p) => (p === ".venv" ? 1_000 : null);
+    deps.listDir = () => null;
+    const r = await execute(deps, cfg, { prOverride: null, push: false, dryRun: false });
+    expect(r.exitCode).toBe(0);
+    expect(calls.warn.filter((w) => /changes elt\/requirements\.txt, but \.venv/.test(w))).toHaveLength(1);
+    expect(JSON.parse(calls.appendLog[0].line).result).toBe("attested");
+  });
+
   it("restoreFiles: snapshots before the matrix and restores mutated files before the head recheck", async () => {
     const cfg = validateConfig({
       matrix: [{ name: "mutator", mode: "hard", command: "echo mutate" }],
