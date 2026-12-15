@@ -17,6 +17,13 @@ Universal behavior for every Codex CLI session in every repo. Project-level `CLA
 - Do not download large toolchains or browser bundles (Playwright browsers, Go module trees) unless the task needs them. Prefer existing installed versions.
 - Cleanup is automated on the Windows side: the scheduled task `WSL Weekly Maintenance` runs `C:\WSL\wsl-maintenance.ps1 -Weekly` (log: `C:\WSL\maintenance.log`). Monthly compaction is retired. Do not build ad-hoc cleanup scripts; extend that one.
 
+## WSL networking
+
+- This WSL host runs with `networkingMode=mirrored` (`%USERPROFILE%\.wslconfig`, since 2026-12-11). In this mode, a connect to a closed port on `127.0.0.1` is dropped, not refused. The client waits for its full timeout, often 60 s or more, and can then retry.
+- For a test address where nothing listens, use `127.0.0.2` or `[::1]`, not `localhost` or `127.0.0.1`. A connect to a closed port on these addresses is refused at once.
+- When tests or health checks time out with no clear cause, check this setting first.
+- Do not change `.wslconfig` without the owner's approval. Removing the setting stops the hangs everywhere, but it also removes the network gains of mirrored mode.
+
 ## Code Changes
 
 - Before proposing fixes, **read the relevant source files**. Use `Grep` + `Glob` + `Read` to locate current behavior.
