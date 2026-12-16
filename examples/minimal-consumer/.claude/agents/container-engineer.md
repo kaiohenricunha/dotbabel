@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:eb74e14d814f9b1db2b520c108abba7e44ce6dc6de0b17ea45ef677fe2844af3 source=agents/container-engineer.md — do not edit directly
+# dotbabel:generated projection=sha256:5901298a796a699defa87b3f3ab925913c0253a80bb65a740f9ad60f3bbd95ce source=agents/container-engineer.md — do not edit directly
 description: |
   Use when authoring, optimizing, or reviewing container images and build pipelines. Triggers on: "Dockerfile", "container image", "multi-stage build", "image size", "OCI", "Docker Compose", "container registry", "base image", "layer cache". Uses sonnet — container image optimization is structured and pattern-driven; sonnet provides the right depth without excess cost.
 model: sonnet

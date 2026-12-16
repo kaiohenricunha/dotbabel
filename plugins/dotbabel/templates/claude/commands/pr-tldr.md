@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:0512ae7572e288fca4f492c44eac43cff38f3203be2f056e207a799c7b53328f source=commands/pr-tldr.md — do not edit directly
+# dotbabel:generated projection=sha256:c003854cc0205d338b192fb7076601d18d49dd04ab18ede35b047a9917a45fcc source=commands/pr-tldr.md — do not edit directly
 argument-hint: "[PR number | branch] (default: current branch vs origin/main)"
 description: |
   Explain a PR in 2-3 plain-language lines for a PO or PM: what it gives us, not how it works.

@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:757a03439dad4acd23dcf3ea8c7984efa3a0940850ab896e149612c290f6cf29 source=skills/deliver/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:00f3b56128054fd53446d5b402b656ea78e07485a08cb216eae057b4f4ea112f source=skills/deliver/SKILL.md — do not edit directly
 argument-hint: <task contract as JSON or prose> [--draft]
 description: |
   Take one task contract (goal, inputs, constraints, done_when) from a prompt to a reviewable pull request in one run: test first, implement, prove the change works by running it, review the diff once, and open the pull request with the proof. CI on the head is the merge evidence. No review rounds, no local attestation, no merge. Triggers on: "deliver this", "build this and open a PR", "implement this issue and open a PR", "take this task to a PR", or a task contract whose output is a pull request.

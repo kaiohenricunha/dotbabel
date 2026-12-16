@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:238dc70477c15b44d6a92c4d01fbc1119539ca5bf4d8ba18f8bb08daf7d99a99 source=agents/architect-reviewer.md — do not edit directly
+# dotbabel:generated projection=sha256:77a16cd53fb6deab3cab51deb04ed5705058d3741f365babd48f1246347f94e8 source=agents/architect-reviewer.md — do not edit directly
 description: |
   Use when evaluating system design, reviewing architectural decisions, assessing technology choices, or identifying structural anti-patterns. Triggers on: "review architecture", "design review", "architecture concerns", "tech stack", "coupling", "scalability review", "ADR review". Uses opus — cross-cutting architectural analysis requires deep reasoning across large codebases.
 model: opus

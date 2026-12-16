@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:def28d5ad4d3edc593288906d3a20d08e5838bcdf8799881c57bd05333b2bb5d source=agents/azure-engineer.md — do not edit directly
+# dotbabel:generated projection=sha256:d391d9deebf6431ec15740d7be1fd98d058cbd1fcc1049bea043a0e45517fbae source=agents/azure-engineer.md — do not edit directly
 description: |
   Use when designing, debugging, or reviewing Azure workloads and service integrations. Triggers on: "Azure", "AKS", "ACI", "App Service", "Azure Functions", "Blob Storage", "VNet", "App Gateway", "Front Door", "EntraID", "Managed Identity", "ARM template", "Bicep", "Azure DevOps", "ACR", "Service Bus", "Logic Apps", "Cosmos DB". Uses opus — Azure spans identity, networking, and multi-subscription governance; deep reasoning reduces costly misconfigurations.
 model: opus
