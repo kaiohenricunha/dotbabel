@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:2e85698146d80d0be43adde7b99fcced147b0a2540c14c04346ed66f130b539d source=skills/language-review/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:b7bf6747d6b5fbaea802c1be21c9e289b744fa6e525f89a81934bebad699c5c0 source=skills/language-review/SKILL.md — do not edit directly
 allowed-tools: Read Grep Glob
 argument-hint: "[text | path ...] [--lang <tag>] [--region <variant>] [--source <path|tag>] [--audience <who>] [--register <level>] [--preserve <term>] [--format md|json] [--revised]"
 description: |
