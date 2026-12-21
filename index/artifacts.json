@@ -1,6 +1,6 @@
 {
   "$schema": "https://dotbabel.dev/schemas/index.schema.json",
-  "generatedAt": "2026-12-10T06:44:11.196Z",
+  "generatedAt": "2026-12-21T20:15:24.758Z",
   "version": "4.6.0",
   "artifacts": [
     {
@@ -1036,6 +1036,36 @@
         "domain": ["backend", "frontend"],
         "platform": ["none"],
         "task": ["testing", "debugging"],
+        "maturity": "draft"
+      },
+      "version": "1.0.0",
+      "owner": "@kaiohenricunha"
+    },
+    {
+      "id": "tigris-egress-optimizer",
+      "type": "skill",
+      "path": "skills/tigris-egress-optimizer/SKILL.md",
+      "name": "tigris-egress-optimizer",
+      "description": "Find and reduce wasted transfer and requests on Tigris object storage: bill breakdown, cache headers, proxied downloads, repeated listings, and full reads where metadata is enough. Read-only: reports findings and proposes changes. Triggers on: \"Tigris bill\", \"Tigris cost\", \"reduce egress\", \"too many bucket requests\", \"cache headers on the bucket\", \"slow public assets from Tigris\".\n",
+      "facets": {
+        "domain": ["infra"],
+        "platform": ["none"],
+        "task": ["diagnostics", "review"],
+        "maturity": "draft"
+      },
+      "version": "1.0.0",
+      "owner": "@kaiohenricunha"
+    },
+    {
+      "id": "tigris-snapshots-recovery",
+      "type": "skill",
+      "path": "skills/tigris-snapshots-recovery/SKILL.md",
+      "name": "tigris-snapshots-recovery",
+      "description": "Recover deleted or overwritten objects in Tigris object storage from snapshots or a point in time, and plan snapshot or soft-delete protection for a bucket. Read-only until the user approves an exact write. Triggers on: \"restore a Tigris object\", \"recover a deleted object\", \"undo an overwrite in the bucket\", \"Tigris snapshot\", \"enable snapshots on a bucket\", \"point-in-time recovery\".\n",
+      "facets": {
+        "domain": ["infra"],
+        "platform": ["none"],
+        "task": ["diagnostics", "incident-response"],
         "maturity": "draft"
       },
       "version": "1.0.0",
