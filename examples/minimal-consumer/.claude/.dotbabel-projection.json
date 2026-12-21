@@ -854,6 +854,30 @@
       "resolverResultHash": "sha256:b8f33710482cb4380368b664426d5ebbb26089e95177e1f4ecf38047d5394fec",
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
+    "skills/tigris-egress-optimizer/SKILL.md": {
+      "projectionId": "sha256:06d60cdbfbfd91dc55055673eb5b186b6c82a88e7105be0462d0d796263d8a1c",
+      "sourcePath": "skills/tigris-egress-optimizer/SKILL.md",
+      "sourceHash": "sha256:3b509d7c7c3ed68f3e180bfa55063c499787f67a6b25e58ef8c17f0e6c0bf63e",
+      "inputsHash": "sha256:1978e4c1afaa2557f10c873734ff4566b75a22c81fcad1f66c2c3999e411eaa9",
+      "outputHash": "sha256:d542744febbfcb1b131e7e0eb3d326a5be56c6057ba1321bc3bc056dfff34b81",
+      "runtimeId": "claude",
+      "artifactKind": "skill",
+      "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
+      "resolverResultHash": "sha256:6afeed774bfa2334e9074f1767eda45c50bcf8f0a7d0971dce4e2f6078cb0511",
+      "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
+    },
+    "skills/tigris-snapshots-recovery/SKILL.md": {
+      "projectionId": "sha256:af01b3c99391234eab451d990de36ba4eaa4ccb22cc0eca3829de56b1b8fb2c8",
+      "sourcePath": "skills/tigris-snapshots-recovery/SKILL.md",
+      "sourceHash": "sha256:3ce103200b602317f3050be2d885a383b3c4ff0cb2559dac9527a4e276ce2d8e",
+      "inputsHash": "sha256:b7dd6876950eb79c8b85ec781e7da6eb69a08e46e9b6584e29da00dac8e090c7",
+      "outputHash": "sha256:28881bc5817816473a10300a7f43fd6c2db231cfd8eec478d7cc559a1fae4477",
+      "runtimeId": "claude",
+      "artifactKind": "skill",
+      "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
+      "resolverResultHash": "sha256:6afeed774bfa2334e9074f1767eda45c50bcf8f0a7d0971dce4e2f6078cb0511",
+      "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
+    },
     "skills/validate-spec/SKILL.md": {
       "projectionId": "sha256:32b0df628a3236fe17004f54daee5525f5911372daec14ef1bcc3ef92b9b1598",
       "sourcePath": "skills/validate-spec/SKILL.md",

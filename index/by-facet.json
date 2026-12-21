@@ -75,7 +75,9 @@
       "smoke-test",
       "terraform-specialist",
       "terragrunt-engineer",
-      "terragrunt-specialist"
+      "terragrunt-specialist",
+      "tigris-egress-optimizer",
+      "tigris-snapshots-recovery"
     ],
     "backend": ["backend-developer", "test-engineer"],
     "writing": [
@@ -136,6 +138,8 @@
       "security-review",
       "spec",
       "test-engineer",
+      "tigris-egress-optimizer",
+      "tigris-snapshots-recovery",
       "tldr",
       "validate-spec",
       "veracity-audit",
@@ -249,6 +253,7 @@
       "security-review",
       "terraform-specialist",
       "terragrunt-specialist",
+      "tigris-egress-optimizer",
       "validate-spec",
       "veracity-audit"
     ],
@@ -294,7 +299,9 @@
       "kubernetes-specialist",
       "security-audit",
       "security-auditor",
-      "smoke-test"
+      "smoke-test",
+      "tigris-egress-optimizer",
+      "tigris-snapshots-recovery"
     ],
     "testing": [
       "deliver",
@@ -321,7 +328,7 @@
       "smoke-test",
       "yolo"
     ],
-    "incident-response": ["flyctl", "rollback-prod"]
+    "incident-response": ["flyctl", "rollback-prod", "tigris-snapshots-recovery"]
   },
   "maturity": {
     "validated": [
@@ -397,6 +404,8 @@
       "smoke-test",
       "terragrunt-engineer",
       "test-engineer",
+      "tigris-egress-optimizer",
+      "tigris-snapshots-recovery",
       "tldr",
       "veracity-audit",
       "workflow-orchestrator",

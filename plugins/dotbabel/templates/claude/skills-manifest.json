@@ -325,6 +325,20 @@
       "lastValidated": null
     },
     {
+      "name": "tigris-egress-optimizer",
+      "path": ".claude/skills/tigris-egress-optimizer/SKILL.md",
+      "checksum": "",
+      "dependencies": [],
+      "lastValidated": null
+    },
+    {
+      "name": "tigris-snapshots-recovery",
+      "path": ".claude/skills/tigris-snapshots-recovery/SKILL.md",
+      "checksum": "",
+      "dependencies": [],
+      "lastValidated": null
+    },
+    {
       "name": "tldr",
       "path": ".claude/commands/tldr.md",
       "checksum": "",

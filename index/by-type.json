@@ -66,6 +66,8 @@
     "spec",
     "terraform-specialist",
     "terragrunt-specialist",
+    "tigris-egress-optimizer",
+    "tigris-snapshots-recovery",
     "validate-spec",
     "veracity-audit",
     "yolo"
