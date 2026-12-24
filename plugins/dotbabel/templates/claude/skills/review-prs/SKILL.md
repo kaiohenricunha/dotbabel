@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:e2fbdc0231f4e9d27fe0ee8a9d483565d19701a172be887d1885d6dfc638c220 source=skills/review-prs/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:d40e7dc82e8a15d3fe2d6e5aa35a3645b3dcbc6af6903318cebf881f81e1e9cc source=skills/review-prs/SKILL.md — do not edit directly
 argument-hint: <N1> [N2 N3 ...] — space-separated PR numbers
 description: |
   Batch-review multiple PRs in parallel: dispatch one sub-agent per PR in an isolated worktree, aggregate results into a summary table. Triggers on: "review all PRs", "check my PRs", "PR status".
