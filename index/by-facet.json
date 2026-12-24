@@ -44,6 +44,7 @@
       "security-review",
       "smoke-test",
       "spec",
+      "status-report",
       "tldr",
       "validate-spec",
       "veracity-audit",
@@ -137,6 +138,7 @@
       "security-auditor",
       "security-review",
       "spec",
+      "status-report",
       "test-engineer",
       "tigris-egress-optimizer",
       "tigris-snapshots-recovery",
@@ -289,6 +291,7 @@
       "markdown",
       "plan-grader",
       "spec",
+      "status-report",
       "tldr"
     ],
     "diagnostics": [
@@ -300,6 +303,7 @@
       "security-audit",
       "security-auditor",
       "smoke-test",
+      "status-report",
       "tigris-egress-optimizer",
       "tigris-snapshots-recovery"
     ],
@@ -402,6 +406,7 @@
       "security-auditor",
       "security-engineer",
       "smoke-test",
+      "status-report",
       "terragrunt-engineer",
       "test-engineer",
       "tigris-egress-optimizer",

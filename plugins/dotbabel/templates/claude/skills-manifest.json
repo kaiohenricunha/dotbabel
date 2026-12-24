@@ -311,6 +311,13 @@
       "lastValidated": null
     },
     {
+      "name": "status-report",
+      "path": ".claude/skills/status-report/SKILL.md",
+      "checksum": "",
+      "dependencies": [],
+      "lastValidated": null
+    },
+    {
       "name": "terraform-specialist",
       "path": ".claude/skills/terraform-specialist/SKILL.md",
       "checksum": "",
