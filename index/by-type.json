@@ -64,6 +64,7 @@
     "security-review",
     "smoke-test",
     "spec",
+    "status-report",
     "terraform-specialist",
     "terragrunt-specialist",
     "tigris-egress-optimizer",

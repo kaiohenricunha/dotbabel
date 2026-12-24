@@ -75,6 +75,7 @@
     "./templates/claude/skills/security-review",
     "./templates/claude/skills/smoke-test",
     "./templates/claude/skills/spec",
+    "./templates/claude/skills/status-report",
     "./templates/claude/skills/terraform-specialist",
     "./templates/claude/skills/terragrunt-specialist",
     "./templates/claude/skills/tigris-egress-optimizer",

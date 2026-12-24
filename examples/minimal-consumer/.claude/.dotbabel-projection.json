@@ -830,6 +830,18 @@
       "resolverResultHash": "sha256:2a25cc7729cd1a3d55bba6dcd508a00fe99ca5135e21f88e3b15cf8b2b5080f5",
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
+    "skills/status-report/SKILL.md": {
+      "projectionId": "sha256:1b92fc73308ef1fa2de5f0922e736681a3f48b128e681dc769d1dc6a81573bf9",
+      "sourcePath": "skills/status-report/SKILL.md",
+      "sourceHash": "sha256:cff27379c1b9d8a741afd1fd88e14e58fd2e0c1edba147868e0f678f03772404",
+      "inputsHash": "sha256:88addd5dd279480d013a82d1e35737ccebfb8e477f678398225a555305ac5670",
+      "outputHash": "sha256:317b3afa8bd4dac13b259f7286ca6f3536f0cd7159505511ff8f21e5a3d62177",
+      "runtimeId": "claude",
+      "artifactKind": "skill",
+      "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",
+      "resolverResultHash": "sha256:b8f33710482cb4380368b664426d5ebbb26089e95177e1f4ecf38047d5394fec",
+      "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
+    },
     "skills/terraform-specialist/SKILL.md": {
       "projectionId": "sha256:02a09554fe8207321304a1c3191ee3de5ce27ad1d905572d6705ff90b226a385",
       "sourcePath": "skills/terraform-specialist/SKILL.md",
