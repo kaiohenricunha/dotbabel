@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:305276a9ddd83fadc6ea2393e50e1992cba9e0e8ca358231e11fb882ab7f7a59 source=skills/audit-and-fix/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:4ac1ed3b599c88b0e9935de23bd538e098a649834e8ab2041f3ef6ed05fd8376 source=skills/audit-and-fix/SKILL.md — do not edit directly
 argument-hint: "[domain]"
 description: |
   Run an audit-then-implement pipeline: produce an audit, cluster findings into PR-sized chunks, and spawn parallel subagents to implement fixes as draft PRs. Triggers on: "audit and fix", "clean up domain", "overnight cleanup".

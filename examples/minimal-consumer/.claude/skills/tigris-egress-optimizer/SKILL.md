@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:06d60cdbfbfd91dc55055673eb5b186b6c82a88e7105be0462d0d796263d8a1c source=skills/tigris-egress-optimizer/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:72f495d78254ec35ecfae251601e8fba6ef992ccbcac34eca46fa62b9c734bcb source=skills/tigris-egress-optimizer/SKILL.md — do not edit directly
 argument-hint: "[bucket or code path]"
 description: |
   Find and reduce wasted transfer and requests on Tigris object storage: bill breakdown, cache headers, proxied downloads, repeated listings, and full reads where metadata is enough. Read-only: reports findings and proposes changes. Triggers on: "Tigris bill", "Tigris cost", "reduce egress", "too many bucket requests", "cache headers on the bucket", "slow public assets from Tigris".

@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:b7f1f391e18b4fa90ad1318c52d92730ac8c7ab30c4ba3dc017fff711fa4753d source=agents/deployment-engineer.md — do not edit directly
+# dotbabel:generated projection=sha256:ace23313fc1d9f513595663f2935897feef173511b158bb6d0728f1a9b116366 source=agents/deployment-engineer.md — do not edit directly
 description: |
   Use when planning or executing deployment strategies, release coordination, traffic shifting, or rollback procedures. Triggers on: "deployment strategy", "blue/green", "canary release", "rolling update", "traffic shifting", "rollback", "release coordination", "feature flag", "progressive delivery", "deploy to production". Uses sonnet — deployment strategy execution is structured; sonnet handles the reasoning without over-provisioning cost.
 model: sonnet

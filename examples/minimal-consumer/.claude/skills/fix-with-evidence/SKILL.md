@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:0242151aee3f0dfdc3916300369efd5f75a6d1b8010ef50686f8ff4584442274 source=skills/fix-with-evidence/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:e487cccd2f90f5f98aafb096feb64b3c76f72c59137cfdaf7a0ac01d21f173a3 source=skills/fix-with-evidence/SKILL.md — do not edit directly
 argument-hint: "[issue]"
 description: |
   Fix a bug using a strict Reproduce -> Fix -> Verify -> PR loop. Triggers on: "fix this", "apply fix", "solve issue".

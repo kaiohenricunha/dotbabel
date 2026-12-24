@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:1b92fc73308ef1fa2de5f0922e736681a3f48b128e681dc769d1dc6a81573bf9 source=skills/status-report/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:1b48721284e72042b91aa6fc1308662f18ce3be2e2faa2f95733be1ac184bbda source=skills/status-report/SKILL.md — do not edit directly
 allowed-tools: Read Grep Glob Bash
 argument-hint: "[session-name | task-slug | latest] [--from <cli>]"
 description: |
