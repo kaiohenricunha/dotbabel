@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:7c0b2299aeee80c52680706db87c9902dec4dd165173b0cb756d135b61f9eb01 source=skills/reproduce-bug/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:321bf59e7fb0593359ddcff4caad810bd188a75e7a19b8229d705f50180310af source=skills/reproduce-bug/SKILL.md — do not edit directly
 argument-hint: "[bug or symptom]"
 description: |
   Reproduce a bug in an isolated, production-mirroring sandbox and capture a failing regression test as the objective baseline to fix against. Saves a report to docs/reproductions/. Triggers on: "reproduce this bug", "can't reproduce", "make it fail reliably", "repro".

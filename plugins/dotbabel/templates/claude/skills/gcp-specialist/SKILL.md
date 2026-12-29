@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:83ec4e048753e529849cd6de8c462c199c2713aa4ed95e93c16fddd51ec86492 source=skills/gcp-specialist/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:bc83f6852b869086c40d3991eb3d8903b9b78c79bdda4546e7e6240d44b0f439 source=skills/gcp-specialist/SKILL.md — do not edit directly
 allowed-tools: Read Grep Glob Bash
 argument-hint: <project context, service, or problem description>
 description: |

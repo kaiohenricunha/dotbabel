@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:a581ef884e514bf30b9c51c7c26b4ea4da0ea3a7dbb72b3a3599e7d66f383284 source=skills/crossplane-specialist/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:69ef9d28c32099ef9f453b7a473305fe9ee38d54679a38d0edf75e7a3c24d3bc source=skills/crossplane-specialist/SKILL.md — do not edit directly
 allowed-tools: Read Grep Glob Bash
 argument-hint: <XRD name, Claim name, or problem description>
 description: |

@@ -32,6 +32,29 @@ preserved verbatim because they describe state at the time of release.
   writes (`sed -i`, a redirect, `tee`, an inline script, `cp`, `mv`, `rm`, `git mv`, `git rm`,
   `git checkout`, `git restore`, `git apply`), which it approved before. Skill `yolo` 1.7.0.
 
+## [4.7.0](https://github.com/kaiohenricunha/dotbabel/compare/v4.6.0...v4.7.0) (2026-12-29)
+
+
+### Added
+
+* **handoff:** support Antigravity CLI sessions ([#612](https://github.com/kaiohenricunha/dotbabel/issues/612)) ([1a0e130](https://github.com/kaiohenricunha/dotbabel/commit/1a0e1300c9e7de1c882746ff5f46c513b4f99a2e))
+* **local-attest:** warn when a dependency change meets an older environment ([#602](https://github.com/kaiohenricunha/dotbabel/issues/602)) ([06f6fcb](https://github.com/kaiohenricunha/dotbabel/commit/06f6fcb740622c067d3517bd3935d2f6a43195a0))
+* **skills:** add status-report skill ([#611](https://github.com/kaiohenricunha/dotbabel/issues/611)) ([10196de](https://github.com/kaiohenricunha/dotbabel/commit/10196de2bb01c0bc8d447ff7d4719a734725e90d))
+* **skills:** add two Tigris object storage skills ([#610](https://github.com/kaiohenricunha/dotbabel/issues/610)) ([da3c7ef](https://github.com/kaiohenricunha/dotbabel/commit/da3c7efff0b4c42228d8e736c3b83dd39e645da5))
+* **yolo:** let the owner pre-approve docs/specs edits with --allow-path ([#597](https://github.com/kaiohenricunha/dotbabel/issues/597)) ([9af1c08](https://github.com/kaiohenricunha/dotbabel/commit/9af1c083be82f33fcd715f85b22113ed13941b44))
+
+
+### Fixed
+
+* **yolo:** keep the spec dialog for a script run and a cd into docs or specs ([#601](https://github.com/kaiohenricunha/dotbabel/issues/601)) ([bb27f46](https://github.com/kaiohenricunha/dotbabel/commit/bb27f46fe5e974aeed12fae1b1b49791bd4e6e6d))
+* **yolo:** name --allow-path as Claude Code only in the Codex launcher ([#599](https://github.com/kaiohenricunha/dotbabel/issues/599)) ([c1e07a0](https://github.com/kaiohenricunha/dotbabel/commit/c1e07a01fad5735e6bd2d027f788fbff9e1ac26d))
+
+
+### Documentation
+
+* **graph-engineering:** pin the OpenTelemetry agent spans link ([#613](https://github.com/kaiohenricunha/dotbabel/issues/613)) ([6eb323b](https://github.com/kaiohenricunha/dotbabel/commit/6eb323baf23b0e6c252ff52ee85d55edef1cd701))
+* **rules:** add the WSL mirrored-networking loopback fact to the rule floor ([#606](https://github.com/kaiohenricunha/dotbabel/issues/606)) ([93bde95](https://github.com/kaiohenricunha/dotbabel/commit/93bde95715b499ae7832ec3baf6151b51f0e10ba))
+
 ## [4.6.0](https://github.com/kaiohenricunha/dotbabel/compare/v4.5.0...v4.6.0) (2026-12-09)
 
 

@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:6b43efa0c6f9d49bed99543e868a7eb2cb807a7ec1208139ed61432d9ba0a31d source=skills/handoff/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:0705ce99989799aea0b62da5d6af8e3b14c5f65f7f37ac8aeae0d7daa0dd2979 source=skills/handoff/SKILL.md — do not edit directly
 argument-hint: "[pull|push|fetch|list|search|prune|doctor] [args...]"
 description: |
   Transfer conversation context between agentic CLIs (Claude Code, GitHub Copilot CLI, OpenAI Codex CLI, Gemini CLI, Antigravity CLI) locally and across machines. Reads a source session transcript by UUID and produces either an inline summary, a paste-ready handoff digest, a written markdown file, or a branch in a user-owned private git repo that another machine can fetch. Use when switching agents mid-task, recovering context, or moving between Windows/Linux/macOS setups. Triggers on: "handoff", "transfer context", "continue in codex", "continue in claude", "continue in copilot", "continue in antigravity", "switch to codex", "switch to claude", "switch to antigravity", "what was that session about", "claude --resume", "copilot --resume", "codex resume", "agy --conversation", "find the session where", "search sessions", "which session did I", "push handoff", "fetch handoff", "handoff to other machine", "resume on my other laptop".

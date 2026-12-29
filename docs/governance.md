@@ -1,6 +1,6 @@
 # dotbabel Taxonomy Governance
 
-_Last updated: v4.6.0_
+_Last updated: v4.7.0_
 
 ## Ownership
 

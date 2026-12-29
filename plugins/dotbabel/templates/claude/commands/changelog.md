@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:5a41dd88e8feba5ded90d5cf464de3657736e874b33d182c781db0b0eb6ff487 source=commands/changelog.md — do not edit directly
+# dotbabel:generated projection=sha256:d2a473df691a5457b5743d2c124f91455907e0a86906ecf6adcb79d651f55d75 source=commands/changelog.md — do not edit directly
 argument-hint: "[ref-range|count|since-deploy]"
 description: |
   Generate a changelog entry from git history. Defaults to commits since the last tag or the last 20 commits.

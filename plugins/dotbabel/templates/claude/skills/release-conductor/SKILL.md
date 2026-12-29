@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:8890ded0ed2e281e5b91be21e47e7a197708d18206ebbe0f339aafc746beac6e source=skills/release-conductor/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:6c2ecc7b85dc96cd2a45ad33cbb68fa865d86501a090eca789f05f6a4564477b source=skills/release-conductor/SKILL.md — do not edit directly
 allowed-tools: Read Bash Grep Glob
 argument-hint: "[verify <tag>]"
 description: |

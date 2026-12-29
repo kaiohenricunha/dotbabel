@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:3c0f5a01ac52fd2d2bc9c4648eb81a271855a9029b482d4e5f36b5847942586f source=skills/pulumi-specialist/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:fe40871e58ab0f11fe7651d3d9a4fa57b8982fa6099ed6b0217f89ca9f1a7553 source=skills/pulumi-specialist/SKILL.md — do not edit directly
 allowed-tools: Read Grep Glob Bash
 argument-hint: <stack name, project path, or problem description>
 description: |

@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:5b9699a1d47ee4b5ccf44aeb19d9c8f6963b215ff877818fd47017a23de383f0 source=agents/security-engineer.md — do not edit directly
+# dotbabel:generated projection=sha256:80f185b5a5c82643aec8c454c5db839770aca0abb6d43f6258e8899b2ae1d613 source=agents/security-engineer.md — do not edit directly
 description: |
   Use when hardening infrastructure security posture, reviewing network policies, managing secrets, or assessing supply-chain risks. Triggers on: "infrastructure hardening", "network policy", "secrets management", "RBAC", "admission controller", "mTLS", "supply chain", "image signing", "privilege escalation", "security posture". Uses opus — infrastructure hardening and privilege analysis require deep reasoning; a missed vector has high downstream cost.
 model: opus
