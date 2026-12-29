@@ -18,6 +18,6 @@
 - **DOC-10**: [`graph-engineering-wiring-2026-10-12.md`](graph-engineering-wiring-2026-10-12.md) — the three-layer shape and the genericity constraints. A copy of the audit written on 2026-10-12. Feeds: §1, §2, §3.
 - **DOC-11**: TypeSafe AI, [Introduction](https://docs.typesafe.ai/introduction) — Jev's question types: `choice` and `score` return probabilities and a confidence, and `noul` returns a value from 0 to 1. Feeds: §5.
 - **DOC-12**: [A2A Protocol specification](https://a2a-protocol.org/latest/specification/), version 1.0.0 — the `TaskState` values, with four terminal and two interrupted states. Feeds: §5.
-- **DOC-13**: OpenTelemetry, [GenAI agent spans](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-agent-spans.md) — the agent operations, with status Development. Feeds: §5, §8.
+- **DOC-13**: OpenTelemetry, [GenAI agent spans](https://github.com/open-telemetry/semantic-conventions-genai/blob/cb10b70c15c099ccab144e8316d934c9699da0fd/docs/gen-ai/gen-ai-agent-spans.md) — the agent operations, with status Development. Feeds: §5, §8.
 - **DOC-14**: [Host and platform capabilities](phase-2-0-hosts.md), verified 2026-10-16 — implemented fleet capabilities, upstream hook evidence, and explicit unsupported backends. Feeds: §3, §5, §6.
 - **DOC-15**: [Model adapter adoption](adoption-status.md), updated 2026-10-20 — the locked result of each judgment step's experiment, and why no step is adopted. Feeds: §6, §8.

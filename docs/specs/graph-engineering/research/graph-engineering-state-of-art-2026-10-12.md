@@ -32,11 +32,11 @@ An evidence-based survey of what the agent community treats as the standard for 
 
 ### 3. Open protocols for the cross-agent layer
 
-| Item                          | Status                       | Details                                                                                                                                                                                                                                                                                  |
-| ----------------------------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Agent-to-agent task lifecycle | Standard, v1.0.0             | A2A defines `SUBMITTED`, `WORKING`, `INPUT_REQUIRED`, `AUTH_REQUIRED`, `COMPLETED`, `FAILED`, `CANCELED`, `REJECTED`. Four are terminal and two are "interrupted" states. Bindings: JSON-RPC, gRPC, HTTP+JSON ([A2A spec](https://a2a-protocol.org/latest/specification/)).              |
-| A2A vs MCP split              | Consensus                    | A2A is agent-to-agent coordination, MCP is agent-to-tool access (secondary explainers).                                                                                                                                                                                                  |
-| Trace vocabulary              | Emerging, Development status | OpenTelemetry GenAI defines `create_agent`, `invoke_agent`, `invoke_workflow`, `plan`, and `execute_tool` operations ([OTel agent spans](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-agent-spans.md)). It is marked "Status: Development". |
+| Item                          | Status                       | Details                                                                                                                                                                                                                                                                                                                      |
+| ----------------------------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Agent-to-agent task lifecycle | Standard, v1.0.0             | A2A defines `SUBMITTED`, `WORKING`, `INPUT_REQUIRED`, `AUTH_REQUIRED`, `COMPLETED`, `FAILED`, `CANCELED`, `REJECTED`. Four are terminal and two are "interrupted" states. Bindings: JSON-RPC, gRPC, HTTP+JSON ([A2A spec](https://a2a-protocol.org/latest/specification/)).                                                  |
+| A2A vs MCP split              | Consensus                    | A2A is agent-to-agent coordination, MCP is agent-to-tool access (secondary explainers).                                                                                                                                                                                                                                      |
+| Trace vocabulary              | Emerging, Development status | OpenTelemetry GenAI defines `create_agent`, `invoke_agent`, `invoke_workflow`, `plan`, and `execute_tool` operations ([OTel agent spans](https://github.com/open-telemetry/semantic-conventions-genai/blob/cb10b70c15c099ccab144e8316d934c9699da0fd/docs/gen-ai/gen-ai-agent-spans.md)). It is marked "Status: Development". |
 
 ### 4. Concurrent coding agents on one repository
 
@@ -90,7 +90,7 @@ The community has no single graph-engineering standard. It has converged on expl
 - [LangGraph, Interrupts](https://docs.langchain.com/oss/python/langgraph/interrupts)
 - [Google ADK, Multi-agent systems](https://google.github.io/adk-docs/agents/multi-agents/)
 - [A2A Protocol specification](https://a2a-protocol.org/latest/specification/)
-- [OpenTelemetry GenAI agent spans](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-agent-spans.md)
+- [OpenTelemetry GenAI agent spans](https://github.com/open-telemetry/semantic-conventions-genai/blob/cb10b70c15c099ccab144e8316d934c9699da0fd/docs/gen-ai/gen-ai-agent-spans.md)
 - [Xu et al. 2026, AI Agent Pull Requests on GitHub (arXiv:2607.04697)](https://arxiv.org/abs/2607.04697)
 - [Secondary summary of Xu et al. 2026, with practitioner defences](https://codex.danielvaughan.com/2026/07/28/agent-pr-merge-conflicts-concurrent-coding-agents-codex-cli-worktree-isolation-coordination-defence/)
 - [Anthropic, Harness design for long-running application development](https://www.anthropic.com/engineering/harness-design-long-running-apps)
