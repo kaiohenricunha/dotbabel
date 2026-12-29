@@ -4,7 +4,7 @@
 # Usage:
 #   handoff-resolve.sh <cli> <identifier>
 #
-# cli:          claude | copilot | codex | gemini | any
+# cli:          claude | copilot | codex | gemini | antigravity | any
 # identifier:   full UUID (36 chars), short UUID (first 8 hex),
 #               the literal word `latest` (case-insensitive), or an alias:
 #                 - claude:  customTitle (`claude --resume "<name>"`) or aiTitle
@@ -12,6 +12,7 @@
 #                 - codex:   thread_name (user-set, `event_msg.thread_name`)
 #                 - copilot: workspace.yaml:name (auto-generated session label)
 #                 - gemini:  checkpoint tag (`/chat save <name>`)
+#               antigravity has no alias: its titles live only in a SQLite file.
 #               Aliases: case-insensitive exact match. Decision 4 precedence:
 #               UUID > short-UUID > latest > alias (no fall-through on miss).
 #
@@ -37,13 +38,14 @@ die_runtime() { printf 'handoff-resolve: %s\n' "$1" >&2; exit 2; }
 
 usage() {
   cat <<'EOF' >&2
-usage: handoff-resolve.sh <any|claude|copilot|codex|gemini> <uuid|short-uuid|latest|alias>
+usage: handoff-resolve.sh <any|claude|copilot|codex|gemini|antigravity> <uuid|short-uuid|latest|alias>
 
-  any       probe all four CLIs; on collision, exit 2 with TSV candidates on stderr
+  any       probe all five CLIs; on collision, exit 2 with TSV candidates on stderr
   claude    resolve in ~/.claude/projects only
   copilot   resolve in ~/.copilot/session-state only
   codex     resolve in ~/.codex/sessions only
   gemini    resolve in ~/.gemini/tmp only
+  antigravity  resolve in ~/.gemini/antigravity-cli/brain only (no alias form)
 EOF
   exit 64
 }
@@ -691,6 +693,50 @@ resolve_gemini() {
   die_runtime "gemini session not found for identifier: $id"
 }
 
+# Newest Antigravity session that a user started. `agy` gives each subagent its
+# own conversation directory with the same layout, and subagents outnumber user
+# sessions, so an unfiltered newest-by-mtime would pick one. Only a user session
+# has a USER_INPUT record. The fixed string cannot match quoted text: quotes
+# inside a JSON string are escaped. Prints nothing when there is no match.
+newest_antigravity_session() {
+  local f
+  find_sessions "$1" -maxdepth 4 -type f -path '*/.system_generated/logs/transcript_full.jsonl' \
+    | while IFS= read -r f; do
+        if grep -qF '"type":"USER_INPUT"' "$f" 2>/dev/null; then printf '%s\n' "$f"; fi
+      done \
+    | pick_newest
+}
+
+# Antigravity CLI (`agy`), measured on 1.6.4. The conversation id is the
+# directory name. `transcript_full.jsonl` is the source; its `transcript.jsonl`
+# sibling truncates long fields. An explicit id can still name a subagent.
+resolve_antigravity() {
+  local id="$1"
+  local root="${HOME}/.gemini/antigravity-cli/brain"
+  local hit field
+  [[ -d "$root" ]] || die_runtime "antigravity session root not found: $root"
+
+  if [[ "$id" == [Ll][Aa][Tt][Ee][Ss][Tt] ]]; then
+    hit="$(newest_antigravity_session "$root")"
+    [[ -n "$hit" ]] || die_runtime "no antigravity sessions found under $root"
+    id=latest field=latest
+  elif [[ "$id" =~ $UUID_RE ]]; then
+    hit="${root}/${id}/.system_generated/logs/transcript_full.jsonl"
+    [[ -f "$hit" ]] || die_runtime "antigravity session not found for uuid: $id"
+    field=uuid
+  elif [[ "$id" =~ $SHORT_UUID_RE ]]; then
+    hit="$(find_sessions "$root" -maxdepth 4 -type f \
+      -path "*/brain/${id}-*/.system_generated/logs/transcript_full.jsonl" | pick_newest)"
+    [[ -n "$hit" ]] || die_runtime "antigravity session not found for short-uuid: $id"
+    field=short-uuid
+  else
+    die_runtime "antigravity session not found for identifier: $id"
+  fi
+
+  printf '%s\n' "$hit"
+  printf 'matched-field=%s\nmatched-value=%s\n' "$field" "$id" >&2
+}
+
 # Extract a session id from a resolved path, per-CLI convention.
 session_id_from_path() {
   local cli="$1" path="$2"
@@ -710,10 +756,13 @@ session_id_from_path() {
     gemini)
       gemini_session_id_from_file "$path"
       ;;
+    antigravity)
+      basename "${path%/.system_generated/logs/*}"
+      ;;
   esac
 }
 
-# `any` mode: probe all four CLIs. On exactly-one match emit single path on stdout
+# `any` mode: probe all five CLIs. On exactly-one match emit single path on stdout
 # plus matched-field=/matched-value= metadata on stderr (mirroring per-CLI single-hit
 # contract). On multi-match (intra-CLI alias collision passed through, OR cross-CLI
 # union of single hits with the same alias), emit 5-column TSV via emit_collision_tsv.
@@ -728,16 +777,24 @@ session_id_from_path() {
 resolve_any() {
   local id="$1"
 
-  # Special case: `any latest` picks the newest jsonl across all four roots.
+  # Special case: `any latest` picks the newest session across all five roots.
   if [[ "$id" == [Ll][Aa][Tt][Ee][Ss][Tt] ]]; then
     local roots=()
     [[ -d "${HOME}/.claude/projects" ]]       && roots+=("${HOME}/.claude/projects")
     [[ -d "${HOME}/.copilot/session-state" ]] && roots+=("${HOME}/.copilot/session-state")
     [[ -d "${HOME}/.codex/sessions" ]]        && roots+=("${HOME}/.codex/sessions")
     [[ -d "${HOME}/.gemini/tmp" ]]            && roots+=("${HOME}/.gemini/tmp")
-    [[ ${#roots[@]} -gt 0 ]] || die_runtime "no session roots found under \$HOME"
+    # Antigravity is a separate source, not one more root: its tree also holds
+    # truncated copies and subagent transcripts that must not compete.
+    local agy_root="${HOME}/.gemini/antigravity-cli/brain"
+    [[ ${#roots[@]} -gt 0 || -d "$agy_root" ]] || die_runtime "no session roots found under \$HOME"
     local hit
-    hit="$(find_sessions "${roots[@]}" -maxdepth 4 -type f -name '*.jsonl' | pick_newest)"
+    hit="$({
+      if [[ ${#roots[@]} -gt 0 ]]; then
+        find_sessions "${roots[@]}" -maxdepth 4 -type f -name '*.jsonl'
+      fi
+      if [[ -d "$agy_root" ]]; then newest_antigravity_session "$agy_root"; fi
+    } | pick_newest)"
     [[ -n "$hit" ]] || die_runtime "no sessions found across any root"
     printf '%s\n' "$hit"
     printf 'matched-field=latest\n' >&2
@@ -753,7 +810,7 @@ resolve_any() {
   local hits=()
   local tsv=()
   local cli path sid matched_field matched_value first_field row_path row err_tmp
-  for cli in claude copilot codex gemini; do
+  for cli in claude copilot codex gemini antigravity; do
     err_tmp=$(mktemp) || die_runtime "mktemp failed"
     if path=$("resolve_$cli" "$id" 2>"$err_tmp"); then
       # Single-hit case: extract metadata, build 5-column row.
@@ -783,7 +840,7 @@ resolve_any() {
         [[ "$row" == *$'\t'* ]] || continue
         first_field="${row%%$'\t'*}"
         case "$first_field" in
-          claude|copilot|codex|gemini)
+          claude|copilot|codex|gemini|antigravity)
             tsv+=("$row")
             row_path=$(printf '%s' "$row" | cut -f3)
             hits+=("$row_path")
@@ -831,7 +888,8 @@ main() {
     copilot) resolve_copilot "$id" ;;
     codex)   resolve_codex "$id" ;;
     gemini)  resolve_gemini "$id" ;;
-    *)       die_usage "cli must be one of: any, claude, copilot, codex, gemini (got: $cli)" ;;
+    antigravity) resolve_antigravity "$id" ;;
+    *)       die_usage "cli must be one of: any, claude, copilot, codex, gemini, antigravity (got: $cli)" ;;
   esac
 }
 

@@ -591,11 +591,11 @@
       "runtimeContractHash": "sha256:7b769a2a96cc17a85472eec582d7052defcb18769786cdd4a3917654ff9af784"
     },
     "skills/handoff/SKILL.md": {
-      "projectionId": "sha256:f0f61b955726bd9300962eede3f414a0d14144551b3f873badfe909df9594c67",
+      "projectionId": "sha256:6b43efa0c6f9d49bed99543e868a7eb2cb807a7ec1208139ed61432d9ba0a31d",
       "sourcePath": "skills/handoff/SKILL.md",
-      "sourceHash": "sha256:f90ad3fb319ea1618f53118d8537055625ed729810bf73e84043360970579da1",
-      "inputsHash": "sha256:961c8352165ed5a74403bfe04df8b1d1a771cd76155287430558785ffbfc3bc8",
-      "outputHash": "sha256:02cfc86a203b44488f4dafd0cba5aeb3e8ce7a54f1d8ca5665f301c085aeeb15",
+      "sourceHash": "sha256:71d9f2cf5ed5b9597ce9dc7e12ca0822407e358d42a28dbe854769ff84505ad8",
+      "inputsHash": "sha256:5f71085615d74b269f3c816aab81de590ba0525eb51d1c25597fea3f5f117bd2",
+      "outputHash": "sha256:9ff95e37db500c57e1c240c5291a01007750ef0c82228eec396925c4d5c319e3",
       "runtimeId": "claude",
       "artifactKind": "skill",
       "snapshotId": "sha256:317fb43d5a6c5b5d461820367c7104f7d9c09106d1c259485d10405220d0db91",

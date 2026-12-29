@@ -16,10 +16,10 @@
  *   dotbabel handoff prune --older-than <30d|6m|1y|YYYY-MM-DD> [--yes] [--dry-run]
  *   dotbabel handoff doctor
  *
- * `<id>` / `<query>` resolves across all four CLIs (claude, copilot, codex, gemini):
+ * `<id>` / `<query>` resolves across all five CLIs (claude, copilot, codex, gemini, antigravity):
  * full UUID, short UUID (first 8 hex), `latest`, or a named alias
  * (Claude customTitle/aiTitle, Codex thread_name, Copilot workspace.yaml:name,
- * Gemini checkpoint).
+ * Gemini checkpoint; Antigravity has no alias).
  * Aliases use case-insensitive exact match. `latest` is host-scoped (#85).
  * Resolution precedence: UUID > short-UUID > latest > alias (no fall-through).
  *
@@ -98,14 +98,14 @@ import { dirname, join, resolve as resolvePath } from "node:path";
 import { existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, statSync, writeFileSync } from "node:fs";
 import { createInterface } from "node:readline";
 
-const CLIS = new Set(["claude", "copilot", "codex", "gemini"]);
+const CLIS = new Set(["claude", "copilot", "codex", "gemini", "antigravity"]);
 
 const META = {
   name: "dotbabel-handoff",
   synopsis:
     "dotbabel handoff [pull|fetch|list|search|push|prune|doctor] [args...] [--from <cli>] [--summary] [-o <path>] [--tag <label>...] [--tags] [--since <ISO>] [--limit <N>] [--verify] [--dry-run] [--older-than <30d|6m|1y|YYYY-MM-DD>] [--yes]",
   description:
-    "Cross-agent and cross-machine session handoff. `pull <id>` renders a local session as <handoff> block (or --summary / -o <path>). push/fetch handle the remote transport (a user-owned private git repo named by DOTBABEL_HANDOFF_REPO). push/fetch auto-run a preflight check (cached 5 min); --verify forces re-run.\n\nFor push without a query, --from <cli> is required. Omitting --from exits 64 with a usage hint.\n\nA `<query>` resolves by full UUID, short UUID (first 8 hex), `latest`, or a deliberate-label alias: claude `customTitle`/`aiTitle`, codex `thread_name`, copilot `workspace.yaml:name`, or gemini `checkpoint`. Aliases match case-insensitively. Resolution precedence: UUID > short-UUID > `latest` > alias (no fall-through on miss).",
+    "Cross-agent and cross-machine session handoff. `pull <id>` renders a local session as <handoff> block (or --summary / -o <path>). push/fetch handle the remote transport (a user-owned private git repo named by DOTBABEL_HANDOFF_REPO). push/fetch auto-run a preflight check (cached 5 min); --verify forces re-run.\n\nFor push without a query, --from <cli> is required. Omitting --from exits 64 with a usage hint.\n\nA `<query>` resolves by full UUID, short UUID (first 8 hex), `latest`, or a deliberate-label alias: claude `customTitle`/`aiTitle`, codex `thread_name`, copilot `workspace.yaml:name`, or gemini `checkpoint` (antigravity sessions have no alias). Aliases match case-insensitively. Resolution precedence: UUID > short-UUID > `latest` > alias (no fall-through on miss).",
   flags: {
     // #91 Gap 7: tag is multi-valued for push (--tag foo --tag bar) and a
     // single-value filter on `list --remote --tag <name>`. argv.mjs always
@@ -349,6 +349,7 @@ function cliFromPath(path) {
   if (path.includes("/.copilot/session-state/")) return "copilot";
   if (path.includes("/.codex/sessions/")) return "codex";
   if (path.includes("/.gemini/tmp/")) return "gemini";
+  if (path.includes("/.gemini/antigravity-cli/brain/")) return "antigravity";
   return "claude";
 }
 
@@ -469,7 +470,28 @@ const CLI_LAYOUTS = {
     walk: 2,
     match: (name) => name.startsWith("session-") && name.endsWith(".jsonl"),
   },
+  antigravity: {
+    root: (home) => join(home, ".gemini", "antigravity-cli", "brain"),
+    walk: 3,
+    match: (name) => name === "transcript_full.jsonl",
+    // A subagent conversation has the same layout but no USER_INPUT record.
+    // Keep in step with newest_antigravity_session in handoff-resolve.sh.
+    accept: (file) => readFileSync(file, "utf8").includes('"type":"USER_INPUT"'),
+  },
 };
+
+/** Session files of one CLI, without the files its layout rejects by content. */
+function sessionFiles(layout, root) {
+  const files = collectSessionFiles(root, layout.walk, layout.match);
+  if (!layout.accept) return files;
+  return files.filter((file) => {
+    try {
+      return layout.accept(file);
+    } catch {
+      return false; // removed or unreadable since the walk
+    }
+  });
+}
 
 function collectSessionFiles(root, walk, match) {
   const files = [];
@@ -537,7 +559,7 @@ function listLocalSessions(cli) {
   const root = layout.root(process.env.HOME ?? "");
   if (!existsSync(root)) return [];
   const rows = [];
-  for (const file of collectSessionFiles(root, layout.walk, layout.match)) {
+  for (const file of sessionFiles(layout, root)) {
     let mtime;
     try {
       mtime = statSync(file).mtimeMs / 1000;
@@ -560,6 +582,7 @@ function listAllLocalSessions() {
     ...listLocalSessions("copilot"),
     ...listLocalSessions("codex"),
     ...listLocalSessions("gemini"),
+    ...listLocalSessions("antigravity"),
   ].sort((a, b) => b.mtime - a.mtime);
 }
 
@@ -567,7 +590,7 @@ function listAllLocalSessions() {
 
 /**
  * Best-effort identification of the agentic CLI the binary is running
- * inside. Returns "claude" | "copilot" | "codex" | "gemini" | "unknown".
+ * inside. Returns "claude" | "copilot" | "codex" | "gemini" | "antigravity" | "unknown".
  *
  * The claude, codex, and copilot probes below remain heuristic — neither
  * the repo nor the upstream CLIs document stable env-var contracts for
@@ -579,7 +602,7 @@ function listAllLocalSessions() {
  * falls back to "unknown" and the union resolver.
  *
  * Probe order matters when multiple probes fire: claude probes run
- * first, then codex, then copilot, then gemini. The realistic multi-signal case
+ * first, then codex, then copilot, then gemini, then antigravity. The realistic multi-signal case
  * is env inheritance — e.g. `dotbabel-handoff` invoked inside a
  * Codex session that was launched from a Claude Code bash shell
  * inherits `CLAUDECODE=1`. In that case "claude wins", which is a
@@ -587,7 +610,7 @@ function listAllLocalSessions() {
  * of truth; callers who want the inner CLI should pass `--from`.
  *
  * @param {NodeJS.ProcessEnv} [env]
- * @returns {"claude" | "copilot" | "codex" | "gemini" | "unknown"}
+ * @returns {"claude" | "copilot" | "codex" | "gemini" | "antigravity" | "unknown"}
  */
 function detectHost(env = process.env) {
   // UNCONFIRMED: Claude Code is widely believed to set CLAUDECODE=1
@@ -618,6 +641,9 @@ function detectHost(env = process.env) {
   for (const k in env) {
     if (k.startsWith("GEMINI_CLI_")) return "gemini";
   }
+  // Antigravity CLI: `agy` 1.6.4 gives both variables to its shell tool. Match
+  // exact names: ANTIGRAVITY_CONFIG_HOME is a user setting, not a host signal.
+  if (env.ANTIGRAVITY_CONVERSATION_ID || env.ANTIGRAVITY_LS_ADDRESS) return "antigravity";
   return "unknown";
 }
 
@@ -652,7 +678,7 @@ function searchSessions({ query, cli, since, limit, fixed }) {
     if (!layout) continue;
     const root = layout.root(process.env.HOME ?? "");
     if (!existsSync(root)) continue;
-    for (const file of collectSessionFiles(root, layout.walk, layout.match)) {
+    for (const file of sessionFiles(layout, root)) {
       let stat;
       try {
         stat = statSync(file);
@@ -873,15 +899,15 @@ async function main() {
       process.exit(EXIT_CODES.OK);
     }
     process.stdout.write(
-      "| CLI     | Short UUID | cwd                                   | Last modified       | Match                                    |\n",
+      "| CLI         | Short UUID | cwd                                   | Last modified       | Match                                    |\n",
     );
     process.stdout.write(
-      "| ------- | ---------- | ------------------------------------- | ------------------- | ---------------------------------------- |\n",
+      "| ----------- | ---------- | ------------------------------------- | ------------------- | ---------------------------------------- |\n",
     );
     for (const h of hits) {
       const when = new Date(h.mtime).toISOString().replace("T", " ").slice(0, 19);
       process.stdout.write(
-        `| ${h.cli.padEnd(7)} | ${h.short_id.padEnd(10)} | ${(h.cwd ?? "").padEnd(37)} | ${when.padEnd(19)} | ${h.match_snippet.padEnd(40)} |\n`,
+        `| ${h.cli.padEnd(11)} | ${h.short_id.padEnd(10)} | ${(h.cwd ?? "").padEnd(37)} | ${when.padEnd(19)} | ${h.match_snippet.padEnd(40)} |\n`,
       );
     }
     process.stdout.write("\nDrill in with `dotbabel handoff pull <short-uuid> --summary`.\n");
@@ -996,11 +1022,11 @@ async function main() {
       process.stdout.write("No sessions found\n");
       process.exit(EXIT_CODES.OK);
     }
-    process.stdout.write("| Location | CLI     | Short UUID | When             |\n");
-    process.stdout.write("| -------- | ------- | ---------- | ---------------- |\n");
+    process.stdout.write("| Location | CLI         | Short UUID | When             |\n");
+    process.stdout.write("| -------- | ----------- | ---------- | ---------------- |\n");
     for (const r of capped) {
       process.stdout.write(
-        `| ${r.location.padEnd(8)} | ${(r.cli ?? "").padEnd(7)} | ${(r.short_id ?? "").padEnd(10)} | ${(r.when ?? "").padEnd(16)} |\n`,
+        `| ${r.location.padEnd(8)} | ${(r.cli ?? "").padEnd(11)} | ${(r.short_id ?? "").padEnd(10)} | ${(r.when ?? "").padEnd(16)} |\n`,
       );
     }
     process.exit(EXIT_CODES.OK);
