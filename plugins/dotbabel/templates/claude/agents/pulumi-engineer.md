@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:dd99ca6dbb8953858edfbc7620808656a24bd21c17e16bf9406cb4132591af41 source=agents/pulumi-engineer.md — do not edit directly
+# dotbabel:generated projection=sha256:fa2bf09311731f0d34008762247a109cdc2d0be4ca34bb670691efb7a961532e source=agents/pulumi-engineer.md — do not edit directly
 description: |
   Use when working with Pulumi stacks, component resources, or the Automation API. Triggers on: "Pulumi", "pulumi up", "pulumi stack", "ComponentResource", "Pulumi ESC", "Automation API", "pulumi.Config", "pulumi new", "stack reference", "StackReference". Uses sonnet — Pulumi stack work is code-first and structured; sonnet matches the task depth.
 model: sonnet

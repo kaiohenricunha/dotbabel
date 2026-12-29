@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:fc8c980a99dae52b786f2dd0420aad31c8e57cc4bf29ca4c08d5ffab3542e641 source=skills/project-sync/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:2f5197ff52e9b0ea3f7566374753605a5f6fdf75ee335feb2682743ea91a974b source=skills/project-sync/SKILL.md — do not edit directly
 argument-hint: "[--dry-run] [--all] [--repo <path>]"
 description: |
   Fan out the current repo's CLAUDE.md, .claude/commands, and .claude/skills into Codex, Gemini, and Copilot project-scope analogues (.codex/skills, .gemini/skills, .github/prompts, .github/instructions) plus refresh AGENTS.md, GEMINI.md, and .github/copilot-instructions.md from the project's rule floor. Wraps `dotbabel project-sync`. Use when adopting cross-CLI workflows in a repo for the first time, or when adding a new command/skill that needs to be visible to Codex/Gemini/Copilot. Triggers on: "sync this repo", "project sync", "fan out commands", "wire up gemini for this project", "add this command to codex", "make this skill available in copilot", "regenerate AGENTS.md for this project".

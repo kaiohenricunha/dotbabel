@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:0b23dbf9f5b48060b2756c9163089c770e03a4b00e5e78f0c62dee28654dc0e1 source=skills/quality-review/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:7e172114d2513fe6fe27f9099009ef40d1b59052ec19c68d1e716e9f6afecea1 source=skills/quality-review/SKILL.md — do not edit directly
 allowed-tools: Read Grep Bash
 argument-hint: "[fast|pr|deep] [base-ref]"
 description: |

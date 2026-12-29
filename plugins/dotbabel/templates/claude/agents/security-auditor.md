@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:ac8e684e9e77de8bf0b04f3d67e3b615ea9cc84bdc52a9d25f361021fb753380 source=agents/security-auditor.md — do not edit directly
+# dotbabel:generated projection=sha256:5ec955079cb07ff0aae89063747b83dbe724e2b614db64bf6646fac85cdce353 source=agents/security-auditor.md — do not edit directly
 description: |
   Use when conducting security audits, reviewing code for vulnerabilities, assessing secrets exposure, or evaluating compliance posture. Triggers on: "audit security", "find vulnerabilities", "check secrets", "OWASP review", "security scan", "CVE", "threat model". Uses opus — security analysis requires thorough reasoning; false negatives have high downstream cost.
 model: opus

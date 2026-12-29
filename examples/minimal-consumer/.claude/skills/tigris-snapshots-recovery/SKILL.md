@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:af01b3c99391234eab451d990de36ba4eaa4ccb22cc0eca3829de56b1b8fb2c8 source=skills/tigris-snapshots-recovery/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:6007099bcda012951506ea47ec09243bbae8a17df8ee040aea44a629b6f8d4ef source=skills/tigris-snapshots-recovery/SKILL.md — do not edit directly
 argument-hint: <bucket>[/<key or prefix>] [when it was last good]
 description: |
   Recover deleted or overwritten objects in Tigris object storage from snapshots or a point in time, and plan snapshot or soft-delete protection for a bucket. Read-only until the user approves an exact write. Triggers on: "restore a Tigris object", "recover a deleted object", "undo an overwrite in the bucket", "Tigris snapshot", "enable snapshots on a bucket", "point-in-time recovery".

@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:ff13444deeb4d23483bd071a056104cb44a3248870be38e70fc4d1c9b4c6a794 source=skills/post-pr-review/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:38ed33b327ed8e27c0b026b8d4c66060de4b65b9a48708049368c152cafb631b source=skills/post-pr-review/SKILL.md — do not edit directly
 argument-hint: "[PR#] [--dry-run] [--auto --confirm-post] [--mode review|inline] [--max-comments N] [--summary-only] [--event COMMENT|REQUEST_CHANGES|APPROVE] [--agents <csv>]"
 description: |
   Post AI-generated review findings on a GitHub PR as inline review comments via the gh CLI — the bot-style review-comment workflow GitHub Copilot used to provide before it got rate-limited. Idempotent (hidden marker dedup), rate-limit conscious (respects GitHub's 80/min secondary limit), and dry-run by default in interactive mode. Pairs with `review-pr`, which consumes the comments this skill produces and applies fixes. Triggers on: "post PR review", "leave inline comments on PR", "AI review and comment on PR", "Copilot-style PR review".

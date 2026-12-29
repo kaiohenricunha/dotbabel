@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:eeaee4b81c0b42a5cda98d14bc1a53db99890476aee5e831da4c23ce0305e6e0 source=skills/terragrunt-specialist/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:f2b3bd632a30f0d62f3d9ce086011c35f467c69093c830277326ec92a3ef0145 source=skills/terragrunt-specialist/SKILL.md — do not edit directly
 allowed-tools: Read Grep Glob Bash
 argument-hint: <repo root or terragrunt.hcl path>
 description: |

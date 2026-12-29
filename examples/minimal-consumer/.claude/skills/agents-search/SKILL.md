@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:03b358c03fde82a371dd09d5797c29fcb4d78d1312767235ee0db8728b42ff27 source=skills/agents-search/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:88341dcbb429fe4b286075d8be62753c21f606a2c2e8e1b8334f58544a4f626e source=skills/agents-search/SKILL.md — do not edit directly
 argument-hint: search <query> | list | fetch <name> | invalidate [--fetch]
 description: |
   Discover, search, and manage Claude Code agents. Use when you want to find available agents, list installed agents, or refresh the agent catalog. Triggers on: "search agents", "list agents", "find agent", "what agents", "agent catalog".

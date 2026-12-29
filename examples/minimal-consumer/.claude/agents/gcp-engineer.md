@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:533c14f1ad6a18c573d311108627397c4a6fc15e3b166f409a17996685788b88 source=agents/gcp-engineer.md — do not edit directly
+# dotbabel:generated projection=sha256:fc3a1b22b29fb84e0f023ee71f45dce39f7764a32e57b09974e1f8a10f65bdd4 source=agents/gcp-engineer.md — do not edit directly
 description: |
   Use when designing, debugging, or reviewing Google Cloud workloads and service integrations. Triggers on: "GCP", "Google Cloud", "GKE", "Cloud Run", "GCE", "Cloud Functions", "Pub/Sub", "GCS", "BigQuery", "Cloud Build", "Workload Identity", "Service Account", "VPC", "Cloud Armor", "Cloud CDN", "Deployment Manager", "Config Connector". Uses opus — GCP architecture across Workload Identity, VPC networks, and IAM hierarchies requires deep reasoning to avoid security gaps.
 model: opus

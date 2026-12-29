@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:65e3598a8a8b9cfe2e0e58182089f3f3be1082829ae831dc7c64e61ea858227a source=skills/security-review/SKILL.md — do not edit directly
+# dotbabel:generated projection=sha256:2aac3685cdc3d389cf8584d2b8fea5afda8813ec870e9477031fbd3874a45c56 source=skills/security-review/SKILL.md — do not edit directly
 allowed-tools: Read Grep Bash
 argument-hint: "[PR# | path | staged]"
 description: |

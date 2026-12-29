@@ -1,5 +1,5 @@
 ---
-# dotbabel:generated projection=sha256:f48684ad3a49d6f5236dcc7ab580d0164d3036fdf8f7d34444043194499a3c97 source=commands/merge-pr.md — do not edit directly
+# dotbabel:generated projection=sha256:7923da901d3e12a4a59a77c1556f7ffd5bfbc322424b9914b9400eb16c867e28 source=commands/merge-pr.md — do not edit directly
 argument-hint: "[PR#]"
 description: |
   Merge a pull request only after verifying that trusted evidence covers its exact head SHA.
