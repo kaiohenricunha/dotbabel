@@ -35,7 +35,7 @@ error message is unclear, they bounce.
 
 **Mitigation.** Exit-64 stderr template (per §5.3.3) reads:
 `dotbabel-handoff: push: --from required when no <query> is given` +
-usage block listing `--from claude|copilot|codex|gemini`. `docs/handoff-guide.md`
+usage block listing `--from claude|copilot|codex|gemini|antigravity`. `docs/handoff-guide.md`
 calls this out as the #1 gotcha in the migration section. CHANGELOG entry
 for the major bump (per §6.5) lists `--from` mandatory as its own line.
 
@@ -330,6 +330,10 @@ actual workflow**; spec amendment is the channel for additions
 when demand is concrete. §2 already lists this as out-of-scope;
 restated here so "we should add Cursor support, it's small" can't
 slip in as a one-liner PR.
+
+**Amended 2026-12-29.** Antigravity CLI is now a supported source and host:
+the owner uses it daily and asked for it. Cursor, Aider, and Continue stay
+rejected on the reasoning above.
 
 ## Cross-references
 

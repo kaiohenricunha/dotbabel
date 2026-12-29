@@ -110,7 +110,7 @@ handoff-description: malformed v2: <reason>
 ```
 
 where `<reason>` is one of: `too many colon segments`, `missing required
-segment`, `cli not one of claude|copilot|codex|gemini (<got>)`, `month not YYYY-MM
+segment`, `cli not one of claude|copilot|codex|gemini|antigravity (<got>)`, `month not YYYY-MM
 (<got>)`, `short-id not 8 hex chars`, `<segment> slug fails charset`,
 `tag segment fails charset`. The decoder also accepts v1 legacy input
 (`handoff:v1:<cli>:<short>:<project>:<host>[:<tag>]`) for read-only paths
@@ -346,7 +346,7 @@ Frozen across `pull`, `push`, `fetch`, `describe`:
 
 **Resolution precedence** (input-shape-driven): when a query lexically matches multiple forms, precedence is UUID > short-UUID > `latest` > alias. UUID-shaped queries are not consulted as aliases (no fall-through on miss). The `latest` keyword check is case-insensitive (`latest`/`Latest`/`LATEST` all preempt alias matching); a session whose alias case-folds to `latest` remains reachable via UUID or short-UUID.
 
-**`latest` resolution precedence** (`--from` > detected host > cross-root union): when `--from` is omitted, the binary checks environment signals (`CLAUDECODE=1`, any `COPILOT_*`, `CODEX_*`, `GEMINI_CLI*`) to detect the host CLI and narrows to that root. When the host is undetectable, it falls back to cross-root union — the newest session by mtime across all four roots.
+**`latest` resolution precedence** (`--from` > detected host > cross-root union): when `--from` is omitted, the binary checks environment signals (`CLAUDECODE=1`, any `COPILOT_*`, `CODEX_*`, `GEMINI_CLI*`, `ANTIGRAVITY_CONVERSATION_ID`, `ANTIGRAVITY_LS_ADDRESS`) to detect the host CLI and narrows to that root. When the host is undetectable, it falls back to cross-root union — the newest session by mtime across all five roots.
 
 ## 5.5 SKILL.md auto-trigger contract (testable)
 

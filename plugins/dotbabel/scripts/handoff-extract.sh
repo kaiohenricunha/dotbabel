@@ -6,7 +6,7 @@
 #   handoff-extract.sh prompts <cli> <file>
 #   handoff-extract.sh turns   <cli> <file> [N]
 #
-# cli:   claude | copilot | codex | gemini; meta also accepts antigravity | opencode
+# cli:   claude | copilot | codex | gemini | antigravity; meta also accepts opencode
 # file:  absolute path to the session JSONL (from handoff-resolve.sh)
 # N:     optional limit for `turns` (default: 20)
 #
@@ -33,7 +33,7 @@ die_runtime() { printf 'handoff-extract: %s\n' "$1" >&2; exit 2; }
 usage() {
   cat <<'EOF' >&2
 usage: handoff-extract.sh <meta|prompts|turns> <claude|copilot|codex|gemini> <file> [N]
-meta also accepts antigravity and opencode, reporting unsupported observation.
+meta also accepts opencode, reporting unsupported observation.
 EOF
   exit 64
 }
@@ -399,6 +399,69 @@ turns_gemini() {
   ' "$file" 2>/dev/null | awk 'prev != $0 { print; prev = $0 }' | tail -n "$tail_arg"
 }
 
+# -- antigravity ----------------------------------------------------------
+
+# `agy` 1.6.4 transcript records carry no session id or workspace. The id is the
+# conversation directory name. The workspace comes from the sibling
+# history.jsonl, which records interactive prompts only: a print-mode or
+# managed session has no row there, so its cwd is null. The model can change
+# during a session; report the last one.
+meta_antigravity() {
+  local file="$1"
+  local conversation_dir id history cwd=""
+  conversation_dir="${file%/.system_generated/logs/*}"
+  id=$(basename "$conversation_dir")
+  [[ "$id" =~ $UUID_RE ]] || id=""
+  history="$(dirname "$(dirname "$conversation_dir")")/history.jsonl"
+  if [[ -n "$id" && -f "$history" ]]; then
+    cwd=$(jq -n -r --arg id "$id" \
+      'first(inputs | select(.conversationId == $id) | .workspace // empty) // empty' \
+      "$history" 2>/dev/null || true)
+  fi
+
+  jq -n -c --arg id "$id" --arg cwd "$cwd" '
+    def nn(x): if (x // "") == "" then null else x end;
+    reduce inputs as $r ({model: null, started_at: null};
+      .started_at //= $r.created_at
+      | if ($r.type == "PLANNER_RESPONSE") and ($r.model // "") != "" then .model = $r.model else . end)
+    | {
+        cli: "antigravity",
+        session_id: nn($id),
+        short_id: nn($id[:8]),
+        cwd: nn($cwd),
+        model: .model,
+        started_at: .started_at
+      }
+  ' "$file" 2>/dev/null
+}
+
+# `agy` wraps each prompt in <USER_REQUEST> and appends metadata, settings
+# notes and expanded skill bodies after it. Keep the request text only.
+prompts_antigravity() {
+  local file="$1"
+  jq -c '
+    select(.type == "USER_INPUT")
+    | (.content // "")
+    | if startswith("<USER_REQUEST>\n") then
+        ltrimstr("<USER_REQUEST>\n") | split("\n</USER_REQUEST>")[0]
+      else . end
+    | select(length > 0)
+  ' "$file" 2>/dev/null
+}
+
+# A retried step is written twice with the same text, so drop adjacent copies.
+turns_antigravity() {
+  local file="$1"
+  local limit="${2:-20}"
+  local tail_arg="$limit"
+  [[ "$limit" == "0" ]] && tail_arg="+1"
+  jq -c '
+    select(.type == "PLANNER_RESPONSE")
+    | (.content // "")
+    | select(length > 0)
+  ' "$file" 2>/dev/null | awk 'prev != $0 { print; prev = $0 }' | tail -n "$tail_arg"
+}
+
 # -- dispatch -------------------------------------------------------------
 
 main() {
@@ -407,9 +470,9 @@ main() {
   [[ $# -ge 2 ]] || usage
   local cli="$2"
   case "$cli" in
-    claude|copilot|codex|gemini) ;;
-    antigravity|opencode) [[ "$sub" == meta ]] || die_usage "only metadata observation is supported for this runtime" ;;
-    *) die_usage "cli must be one of: claude, copilot, codex, gemini (got: $cli)" ;;
+    claude|copilot|codex|gemini|antigravity) ;;
+    opencode) [[ "$sub" == meta ]] || die_usage "only metadata observation is supported for this runtime" ;;
+    *) die_usage "cli must be one of: claude, copilot, codex, gemini, antigravity (got: $cli)" ;;
   esac
 
   [[ $# -ge 3 ]] || usage
@@ -425,13 +488,14 @@ main() {
         copilot) meta_copilot "$file" ;;
         codex)   meta_codex "$file" ;;
         gemini)  meta_gemini "$file" ;;
-        antigravity|opencode) jq -nc --arg cli "$cli" '{cli:$cli,session_id:null,short_id:null,cwd:null,model:null,started_at:null}' ;;
+        antigravity) meta_antigravity "$file" ;;
+        opencode) jq -nc --arg cli "$cli" '{cli:$cli,session_id:null,short_id:null,cwd:null,model:null,started_at:null}' ;;
       esac)
       case "$cli" in
         claude|codex|antigravity|opencode)
           script_dir=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
           observation=$(node "$script_dir/handoff-observe.mjs" "$cli" "$file")
-          jq -nc --argjson metadata "$metadata" --argjson observation "$observation" '$metadata + {model:($observation.evidence.axes.model // null),provider:($observation.evidence.provider // null),observation:$observation}'
+          jq -nc --argjson metadata "$metadata" --argjson observation "$observation" '$metadata + {model:($observation.evidence.axes.model // (if $metadata.cli == "antigravity" then $metadata.model else null end)),provider:($observation.evidence.provider // null),observation:$observation}'
           ;;
         *) printf '%s\n' "$metadata" ;;
       esac
@@ -442,6 +506,7 @@ main() {
         copilot) prompts_copilot "$file" ;;
         codex)   prompts_codex "$file" ;;
         gemini)  prompts_gemini "$file" ;;
+        antigravity) prompts_antigravity "$file" ;;
       esac
       ;;
     turns)
@@ -450,6 +515,7 @@ main() {
         copilot) turns_copilot "$file" "$limit" ;;
         codex)   turns_codex "$file" "$limit" ;;
         gemini)  turns_gemini "$file" "$limit" ;;
+        antigravity) turns_antigravity "$file" "$limit" ;;
       esac
       ;;
     todos)

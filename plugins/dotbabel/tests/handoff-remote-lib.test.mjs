@@ -112,6 +112,15 @@ describe("v2BranchName", () => {
 });
 
 describe("parseHandoffBranch", () => {
+  it("parses antigravity v2 branch names", () => {
+    expect(lib.parseHandoffBranch("handoff/dotbabel/antigravity/2026-12/9999aaaa")).toEqual({
+      version: 2,
+      cli: "antigravity",
+      shortId: "9999aaaa",
+      yearMonth: "2026-12",
+    });
+  });
+
   it("parses gemini v2 and legacy v1 branch names", () => {
     expect(lib.parseHandoffBranch("handoff/dotbabel/gemini/2026-05/9999aaaa")).toEqual({
       version: 2,

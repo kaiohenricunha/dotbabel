@@ -36,7 +36,7 @@ one transport (a user-owned private git repo), one scrubbed digest.
 
 ## Quick start — machine-to-machine handoff
 
-**On machine A**, from any Claude / Copilot / Codex session:
+**On machine A**, from any Claude / Copilot / Codex / Gemini / Antigravity session:
 
 ```
 /handoff push --tag finishing-auth-refactor --tag shipping
@@ -143,7 +143,7 @@ Sub-commands that render content accept `--summary` (terse inline) and `-o <path
 Every `<query>` can be a full UUID, short UUID (first 8 hex), `latest`,
 or a deliberate-label alias: Claude `customTitle`/`aiTitle`, Codex
 `thread_name`, Copilot `workspace.yaml:name`, or Gemini `checkpoint`
-(`/chat save <tag>`). Aliases match case-insensitively. Resolution
+(`/chat save <tag>`). Antigravity sessions have no alias. Aliases match case-insensitively. Resolution
 precedence: UUID > short-UUID > `latest` > alias (no fall-through on miss).
 
 ---
@@ -239,5 +239,12 @@ The full `observation` field records the basis and sources. Recommendation consu
 observation schema. This explicit metadata read is available without enabling automatic routing.
 
 Copilot and Gemini retain their existing metadata readers until their separate adapters arrive.
-`meta antigravity` and `meta opencode` return unsupported observation without failing; this does not
-add prompt/turn extraction for those runtimes. Other operations for those names remain unsupported.
+`meta antigravity` reads the session identity and the last recorded model from the transcript, and its
+`observation` field stays unsupported. `meta opencode` returns unsupported observation without failing;
+other operations for `opencode` remain unsupported.
+
+## Antigravity sessions
+
+`pull`, `push`, `fetch`, `list`, `search`, and `prune` accept `--from antigravity`. `latest`, `list`, and
+`search` skip subagent conversations. See the
+[Antigravity reference](../skills/handoff/references/antigravity.md) for the transcript layout and limits.

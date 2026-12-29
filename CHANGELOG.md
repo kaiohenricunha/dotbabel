@@ -10,6 +10,12 @@ preserved verbatim because they describe state at the time of release.
 
 ## Unreleased
 
+### Added
+
+- Support Antigravity CLI (`agy`) sessions in `dotbabel handoff`: `pull`, `push`, `fetch`, `list`,
+  `search`, and `prune` accept `--from antigravity`, and a run inside `agy` selects its own latest
+  session. `latest`, `list`, and `search` skip subagent conversations.
+
 ### Changed
 
 - Prefer Antigravity CLI for new Google runtime installations. New project fan-out defaults

@@ -51,6 +51,12 @@ describe("cliFromPath", () => {
     ).toBe("gemini");
   });
 
+  it("recognises antigravity paths", () => {
+    expect(
+      cliFromPath("/home/u/.gemini/antigravity-cli/brain/x/.system_generated/logs/transcript_full.jsonl"),
+    ).toBe("antigravity");
+  });
+
   it("falls back to claude for unrecognised paths (documented default)", () => {
     // The function returns "claude" for anything it can't identify. Locked in
     // here so a future refactor does not silently change the default.
@@ -171,7 +177,7 @@ describe("mechanicalSummary", () => {
 
 describe("CLI_LAYOUTS", () => {
   it("exposes root/walk/match triples for each CLI", () => {
-    for (const cli of ["claude", "copilot", "codex", "gemini"]) {
+    for (const cli of ["claude", "copilot", "codex", "gemini", "antigravity"]) {
       expect(CLI_LAYOUTS[cli]).toBeDefined();
       expect(typeof CLI_LAYOUTS[cli].root).toBe("function");
       expect(typeof CLI_LAYOUTS[cli].walk).toBe("number");
@@ -199,6 +205,12 @@ describe("CLI_LAYOUTS", () => {
     expect(CLI_LAYOUTS.gemini.match("session-2026-05-06T14-11-9999aaaa.jsonl")).toBe(true);
     expect(CLI_LAYOUTS.gemini.match("logs.json")).toBe(false);
     expect(CLI_LAYOUTS.gemini.match("checkpoint-test.json")).toBe(false);
+  });
+
+  it("antigravity.match takes only the full transcript, not the truncated copy", () => {
+    expect(CLI_LAYOUTS.antigravity.root("/h")).toBe("/h/.gemini/antigravity-cli/brain");
+    expect(CLI_LAYOUTS.antigravity.match("transcript_full.jsonl")).toBe(true);
+    expect(CLI_LAYOUTS.antigravity.match("transcript.jsonl")).toBe(false);
   });
 });
 
@@ -248,6 +260,18 @@ describe("detectHost", () => {
     expect(detectHost({ GEMINI_CLI_IDE_SERVER_PORT: "9123" })).toBe("gemini");
     expect(detectHost({ GEMINI_CLI_ACTIVITY_LOG_TARGET: "stdout" })).toBe("gemini");
     expect(detectHost({ GEMINI_CLI_SYSTEM_SETTINGS_PATH: "/etc/gemini" })).toBe("gemini");
+  });
+
+  it("returns 'antigravity' on the variables agy gives its shell", () => {
+    expect(detectHost({ ANTIGRAVITY_CONVERSATION_ID: "x" })).toBe("antigravity");
+    expect(detectHost({ ANTIGRAVITY_LS_ADDRESS: "localhost:1" })).toBe("antigravity");
+    // An outer CLI still wins, as it does for every other host.
+    expect(detectHost({ CLAUDECODE: "1", ANTIGRAVITY_CONVERSATION_ID: "x" })).toBe("claude");
+    expect(detectHost({ GEMINI_CLI: "1", ANTIGRAVITY_CONVERSATION_ID: "x" })).toBe("gemini");
+  });
+
+  it("does not read the ANTIGRAVITY_CONFIG_HOME user setting as a host signal", () => {
+    expect(detectHost({ ANTIGRAVITY_CONFIG_HOME: "/x" })).toBe("unknown");
   });
 
   it("prioritises claude > codex > copilot > gemini when multiple signals fire", () => {

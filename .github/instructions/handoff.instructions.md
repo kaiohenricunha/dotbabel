@@ -3,17 +3,18 @@
 name: handoff
 description: >
   Transfer conversation context between agentic CLIs (Claude Code, GitHub
-  Copilot CLI, OpenAI Codex CLI) locally and across machines. Reads a source
-  session transcript by UUID and produces either an inline summary, a
-  paste-ready handoff digest, a written markdown file, or a branch in a
-  user-owned private git repo that another machine can fetch. Use when switching
-  agents mid-task, recovering context, or moving between Windows/Linux/macOS
-  setups. Triggers on: "handoff", "transfer context", "continue in codex",
-  "continue in claude", "continue in copilot", "switch to codex", "switch to
-  claude", "what was that session about", "claude --resume", "copilot --resume",
-  "codex resume", "find the session where", "search sessions", "which session
-  did I", "push handoff", "fetch handoff", "handoff to other machine", "resume
-  on my other laptop".
+  Copilot CLI, OpenAI Codex CLI, Gemini CLI, Antigravity CLI) locally and across
+  machines. Reads a source session transcript by UUID and produces either an
+  inline summary, a paste-ready handoff digest, a written markdown file, or a
+  branch in a user-owned private git repo that another machine can fetch. Use
+  when switching agents mid-task, recovering context, or moving between
+  Windows/Linux/macOS setups. Triggers on: "handoff", "transfer context",
+  "continue in codex", "continue in claude", "continue in copilot", "continue in
+  antigravity", "switch to codex", "switch to claude", "switch to antigravity",
+  "what was that session about", "claude --resume", "copilot --resume", "codex
+  resume", "agy --conversation", "find the session where", "search sessions",
+  "which session did I", "push handoff", "fetch handoff", "handoff to other
+  machine", "resume on my other laptop".
 applyTo: "**"
 ---
 
@@ -36,10 +37,10 @@ the right invocation.
 
 Extract `<id>` from the user message (UUID, short UUID, or a deliberate-label
 alias: claude `customTitle`/`aiTitle`, codex `thread_name`, copilot
-`workspace.yaml:name`, or gemini `checkpoint`). Aliases match
+`workspace.yaml:name`, or gemini `checkpoint`; antigravity has none). Aliases match
 case-insensitively. Resolution precedence: UUID > short-UUID > `latest` >
 alias (no fall-through on miss).
-The resolver probes Claude / Copilot / Codex / Gemini roots automatically. If the
+The resolver probes Claude / Copilot / Codex / Gemini / Antigravity roots automatically. If the
 query is missing or ambiguous, ask one clarifying question before proceeding.
 
 ## The `--from` filling rule
@@ -47,7 +48,8 @@ query is missing or ambiguous, ask one clarifying question before proceeding.
 When invoking `dotbabel handoff push` without a query positional,
 include `--from <your-cli>` where `<your-cli>` is the agent the host LLM
 is running in (`claude` for Claude Code, `copilot` for GitHub Copilot CLI,
-`codex` for Codex). The flag is required in that mode; the binary exits
+`codex` for Codex, `gemini` for Gemini CLI, `antigravity` for Antigravity
+CLI `agy`). The flag is required in that mode; the binary exits
 64 without it.
 
 ## Layered fidelity (Approach A and Approach B)
@@ -98,7 +100,7 @@ distinguish a hand-rolled block from a real one.
 Brief reference. `dotbabel handoff --help` is authoritative.
 
 - `--from <cli>` narrows source-CLI auto-detection on `push`, `fetch`, `pull`; filters `list`, `search`, and `prune`.
-  For `pull latest`, omitting `--from` triggers host auto-detection: `CLAUDECODE=1` / `COPILOT_*` / `CODEX_*` / `GEMINI_CLI*` env signals → narrowed to that CLI's root; host undetectable → cross-root union (newest mtime across all four roots).
+  For `pull latest`, omitting `--from` triggers host auto-detection: `CLAUDECODE=1` / `COPILOT_*` / `CODEX_*` / `GEMINI_CLI*` / `ANTIGRAVITY_CONVERSATION_ID` / `ANTIGRAVITY_LS_ADDRESS` env signals → narrowed to that CLI's root; host undetectable → cross-root union (newest mtime across all five roots).
 - `--summary` is `pull`-only; `fetch --summary` exits 64 because `fetch` retrieves the rendered remote `handoff.md`.
 - `-o <path>` (on `pull`) controls output: `-` forces stdout; `auto` writes to `<repo>/docs/handoffs/<date>-<cli>-<short>.md`; any other string is a literal path.
 - `--since <ISO>` cuts off `list` and `search` (default 30 days for `search`).
@@ -118,5 +120,6 @@ Brief reference. `dotbabel handoff --help` is authoritative.
 
 - `dotbabel handoff --help` — authoritative flag and sub-command list.
 - `references/prerequisites.md` — install matrix and remote-transport setup.
+- `references/antigravity.md` — Antigravity transcript layout and limits.
 - `references/from-codex.md` — Codex-specific notes.
 - `references/redaction.md` — scrubber behavior.
